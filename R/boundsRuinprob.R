@@ -1,10 +1,3 @@
-#------------------------------------------------------------------------------+
-# FILE: boundsRuinprob.R                                                       |
-# DATE: 2012-02-25, 16:36:11                                                   |
-#------------------------------------------------------------------------------;
-
-require(conv)
-
 boundsRuinprob <- function(riskproc, interval, maxreserve){
 
     myp <- riskproc$p

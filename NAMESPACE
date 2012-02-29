@@ -1,2 +1,2 @@
 export(conv, convpow)
-import(stats, utils)
+import(stats, utils, numDeriv, polynom)

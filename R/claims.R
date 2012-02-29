@@ -1,10 +1,3 @@
-#------------------------------------------------------------------------------+
-# FILE: claims.R                                                               |
-# DATE: 2012-02-25, 16:34:02                                                   |
-#------------------------------------------------------------------------------;
-
-require(numDeriv)
-
 claims <- function(...){
     arglist <- list(...)
     if("hypoexp" %in% names(arglist) && is.numeric(arglist$hypoexp$rates)){
@@ -19,17 +12,4 @@ claims <- function(...){
         arglist,
         class   = c('claiminfo', 'list')
     )
-}
-
-is.hypoexp <- function(claims){
-    stopifnot(inherits(claims, 'claiminfo'))
-    return('hypoexp' %in% names(claims))
-}
-
-adjcoef <- function(riskproc){
-    if(is.hypoexp(riskproc$claims)){
-        NULL
-    } else {
-        NULL
-    }
 }

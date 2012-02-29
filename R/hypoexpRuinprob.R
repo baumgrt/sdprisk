@@ -1,10 +1,3 @@
-#------------------------------------------------------------------------------+
-# FILE: hypoexpRuinprob.R                                                      |
-# DATE: 2012-02-25, 16:36:35                                                   |
-#------------------------------------------------------------------------------;
-
-require(polynom)
-
 hypoexpRuinprob <- function(riskproc){
     stopifnot(is.hypoexp(riskproc$claims))
 

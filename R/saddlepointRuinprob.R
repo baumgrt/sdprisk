@@ -1,11 +1,4 @@
-#------------------------------------------------------------------------------+
-# FILE: saddlepointRuinprob.R                                                  |
-# DATE: 2012-02-25, 16:36:21                                                   |
-#------------------------------------------------------------------------------;
-
-
 saddlepointRuinprob <- function(riskproc, type = c('lugannani-rice', 'jensen'), interval, maxreserve, normalize = FALSE){
-
     type <- match.arg(type)
 
     myq <- riskproc$q
@@ -84,5 +77,4 @@ saddlepointRuinprob <- function(riskproc, type = c('lugannani-rice', 'jensen'), 
             corrconst = corrconst
         )
     )
-
 }

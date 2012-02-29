@@ -6,4 +6,3 @@ convpow <- function(x, power){
     cv <- Re(fft(fft(x)^power, inverse = TRUE)) / n
     return(cv[1:nmax])
 }
-
