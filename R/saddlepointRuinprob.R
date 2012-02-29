@@ -1,0 +1,88 @@
+#------------------------------------------------------------------------------+
+# FILE: saddlepointRuinprob.R                                                  |
+# DATE: 2012-02-25, 16:36:21                                                   |
+#------------------------------------------------------------------------------;
+
+
+saddlepointRuinprob <- function(riskproc, type = c('lugannani-rice', 'jensen'), interval, maxreserve, normalize = FALSE){
+
+    type <- match.arg(type)
+
+    myq <- riskproc$q
+    myp <- riskproc$p
+    myzeta <- riskproc$zeta
+
+    mu <- riskproc$claims$mu
+
+    mgf <- riskproc$claims$mgf
+    dMX <- riskproc$claims$mgf.d1
+    ddMX <- riskproc$claims$mgf.d2
+
+    reserve <- seq(0, maxreserve, interval)
+
+    KL <- function(x){
+        val <- myp * x / (x - x^2 / myzeta + myq / mu * (1 - mgf(x)))
+        val[which(x == 0)] <- 1
+        return(log(val))
+    }
+
+    dKL <- function(x){
+        (x^2*mu+myq*myzeta-myq*myzeta*mgf(x)+x*dMX(x)*myq*myzeta)/(x*myzeta*mu-x^2*mu+myq*myzeta-myq*myzeta*mgf(x))/x
+    }
+
+    ddKL <- function(x){
+        -(-2*x*myzeta^2*mu*myq*mgf(x)+2*x^2*myzeta^2*mu*dMX(x)*myq+4*x^2*mu*myq*myzeta*mgf(x)-4*x^3*mu*dMX(x)*myq*myzeta-2*myq^2*myzeta^2*mgf(x)+myq^2*myzeta^2*mgf(x)^2-ddMX(x)*myq*myzeta^2*x^3*mu+ddMX(x)*myq*myzeta*x^4*mu+x^2*ddMX(x)*myq^2*myzeta^2*mgf(x)+2*x*myzeta^2*mu*myq-4*x^2*mu*myq*myzeta-x^2*dMX(x)^2*myq^2*myzeta^2-x^2*ddMX(x)*myq^2*myzeta^2-x^4*mu^2+myq^2*myzeta^2)/(-x*myzeta*mu+x^2*mu-myq*myzeta+myq*myzeta*mgf(x))^2/x^2
+    }
+
+    vu <- sapply(reserve, function(u){
+        optimize(function(x) abs(dKL(x) - u), interval = c(-1e+10, 10))$minimum
+    })
+
+    ru <- sapply(vu, function(elem){
+        sign(elem) * sqrt(2 * (elem * dKL(elem) - KL(elem)))
+    })
+
+    su <- sapply(vu, function(elem){
+        elem * sqrt(ddKL(elem))
+    })
+
+    if(normalize){
+        corrconst <- integrate(
+            f = function(x){
+                exp(KL(x) - x * dKL(x)) * ddKL(x) / sqrt(2 * pi * ddKL(x))
+            },
+            lower = -Inf,
+            upper = optimize(function(x) abs(dKL(x) - 1e+10), interval=c(-100000, 100))$minimum,
+            subdivisions = length(reserve)
+        )$value
+    } else {
+        corrconst <- 1
+    }
+
+    return(
+        structure(
+            switch(type,
+                `lugannani-rice` = data.frame(
+                    x = reserve,
+                    psi = pnorm(ru, lower.tail = FALSE) - dnorm(ru) * (1/ru - 1/su),
+                    psi.osc = dnorm(ru) * vu / (su * myp * myzeta * corrconst),
+                    psi.claims = pnorm(ru, lower.tail = FALSE) - dnorm(ru) * (1/ru - 1/su * (1 - vu/(myp * myzeta * corrconst)))
+                ),
+                `jensen` = data.frame(
+                    x = reserve,
+                    psi = pnorm(ru + log(su / ru) / ru, lower.tail = FALSE),
+                    psi.osc = pnorm(ru + log(su / ru) / ru, lower.tail = FALSE) - pnorm(ru + log(su / (ru * (1 - vu / (myp * myzeta)))) / ru, lower.tail = FALSE),
+                    psi.claims = pnorm(ru + log(su / (ru * (1 - vu / (myp * myzeta)))) / ru, lower.tail = FALSE)
+                )
+            ),
+            class = c("ruinprob.approx.saddlepoint", "data.frame"),
+            reserve = maxreserve,
+            interval = interval,
+            sp.r = ru,
+            sp.s = su,
+            vu = vu,
+            corrconst = corrconst
+        )
+    )
+
+}
