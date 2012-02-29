@@ -14,8 +14,8 @@ myprocess <- riskproc(
     variance = 0.4
 )
 
-# fftRuinprob(myprocess, 0.1, 10)
-# boundsRuinprob(myprocess, 0.1, 10)
-# saddlepointRuinprob(myprocess, type = 'jensen', 0.1, 10)
-# saddlepointRuinprob(myprocess, type = 'lugannani-rice', 0.1, 10)
-# hypoexpRuinprob(myprocess)
+# ruinprob(myprocess, method = 'fft', interval = 0.1, maxreserve = 10)
+# ruinprob(myprocess, method = 'bounds', interval = 0.1, maxreserve = 10)
+# ruinprob(myprocess, method = 'saddlepoint', type = 'jensen', interval = 0.1, maxreserve = 10)
+# ruinprob(myprocess, method = 'saddlepoint', type = 'lugannani-rice', interval = 0.1, maxreserve = 10)
+# ruinprob(myprocess, method = 'hypoexp')

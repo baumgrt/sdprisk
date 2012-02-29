@@ -1,11 +1,11 @@
 ruinprob <- function(riskproc, method = c('saddlepoint', 'fft', 'bounds', 'hypoexp'), ...){
-    stopifnot(is(riskproc, 'riskproc'), exists(riskproc$claims$mu))
+    stopifnot(is(riskproc, 'riskproc'))
     method <- match.arg(method)
 
     switch(method,
-        saddlepoint = rp.saddlepoint(riskproc, ...),
-        fft = rp.fft(riskproc, ...),
-        bounds = rp.bounds(riskproc, ...),
-        hypoexp = rp.hypoexp(riskproc, ...)
+        saddlepoint = saddlepointRuinprob(riskproc, ...),
+        fft = fftRuinprob(riskproc, ...),
+        bounds = boundsRuinprob(riskproc, ...),
+        hypoexp = hypoexpRuinprob(riskproc, ...)
     )
 }
