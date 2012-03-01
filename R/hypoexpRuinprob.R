@@ -41,17 +41,23 @@ hypoexpRuinprob <- function(riskproc){
 
     myC2 <- myC - myC1
 
-    return(
-        structure(
-            list(
-                psi   = Vectorize(function(x){Re(drop(myC  %*% exp(-myr * x)))}),
-                psi.1 = Vectorize(function(x){Re(drop(myC1 %*% exp(-myr * x)))}),
-                psi.2 = Vectorize(function(x){Re(drop(myC2 %*% exp(-myr * x)))})
-            ),
-            C = myC,
-            C1 = myC1,
-            C2 = myC2,
-            r = myr
-        )
+    psi <- function(x){
+        x[which(x < 0)] <- 0
+        Re(drop(exp(outer(x, -myr)) %*% myC))
+    }
+
+    psi.1 <- function(x){
+        x[which(x < 0)] <- 0
+        Re(drop(exp(outer(x, -myr)) %*% myC1))
+    }
+
+    psi.2 <- function(x){
+        x[which(x < 0)] <- 0
+        Re(drop(exp(outer(x, -myr)) %*% myC2))
+    }
+
+    structure(
+        list(psi = psi, psi.1 = psi.1, psi.2 = psi.2),
+        C = myC, C1 = myC1, C2 = myC2, r = myr
     )
 }
