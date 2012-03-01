@@ -16,6 +16,15 @@ boundsRuinprob <- function(riskproc, interval, maxreserve){
     hl <- conv(h1l, h2l)[1:n]
     hu <- c(0, 0, hl[1:(n-2)])
 
+#     .C(
+#         'rplimits',
+#         as.double(h1l),
+#         as.double(h2l),
+#         as.double(NULL),
+#         as.integer(n),
+#         double(n)
+#     )$rp
+
     fl <- numeric(n)
     fu <- numeric(n)
 
