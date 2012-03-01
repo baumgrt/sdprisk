@@ -19,7 +19,7 @@ myprocess <- riskproc(
 # ruinprob(myprocess, method = 'saddlepoint', type = 'lugannani-rice', interval = 0.1, maxreserve = 10)
 
 psi <- ruinprob(myprocess, method = 'hypoexp')
-psi.b <- ruinprob(myprocess, method = 'bounds', interval = 0.1, maxreserve = 10)
+psi.b <- ruinprob(myprocess, method = 'bounds', interval = 0.1, maxreserve = 2)
 
 x <- psi.b$x
 lower <- psi.b$lower
@@ -29,6 +29,8 @@ rm(psi.b)
 psi.lower <- stepfun(x, c(lower, 0), right = TRUE)
 psi.upper <- stepfun(x, c(1, upper), right = FALSE)
 
-plot(psi.lower, col = 1)
-plot(psi.lower, col = 1, add = TRUE)
-curve(psi, col = 2, add = TRUE)
+par(mai = c(0.55, 0.55, 0.05, 0.05))
+plot(psi.lower, col = 1, pch = 16, main = NA, xlab = NA, ylab = NA, las = 1)
+plot(psi.upper, col = 1, pch = 16, add = TRUE)
+curve(psi$psi(x), col = 2, add = TRUE, lwd = 2, from = 0, to = 2.5)
+box()
