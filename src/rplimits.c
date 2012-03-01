@@ -1,5 +1,5 @@
 #include <R.h>
-void rplimits(double *hl1, double *hl2, double *psizero, int *num, double *rp)
+void rplimits(double *h1l, double *hl, double *psizero, int *num, double *rp)
 {
     double fl[*num], fu[*num];
     double facl = *psizero / (1 - *psizero * hl[0]);

@@ -10,8 +10,8 @@ boundsRuinprob <- function(riskproc, interval, maxreserve){
     h1l <- diff(sapply(seq(0, reserve, interval), pexp, rate = riskproc$zeta))
     h2l <- diff(sapply(seq(0, reserve, interval), recordcdf))
 
-    h1u <- c(0, h1l[-n])
-    h2u <- c(0, h2l[-n])
+#     h1u <- c(0, h1l[-n])
+#     h2u <- c(0, h2l[-n])
 
     hl <- conv(h1l, h2l)[1:n]
     hu <- c(0, 0, hl[1:(n-2)])
@@ -19,7 +19,7 @@ boundsRuinprob <- function(riskproc, interval, maxreserve){
 #     .C(
 #         'rplimits',
 #         as.double(h1l),
-#         as.double(h2l),
+#         as.double(hl),
 #         as.double(NULL),
 #         as.integer(n),
 #         double(n)
@@ -28,12 +28,14 @@ boundsRuinprob <- function(riskproc, interval, maxreserve){
     fl <- numeric(n)
     fu <- numeric(n)
 
-    fl[1] <- h1l[1] * myp / (1 - myq * h1l[1] * h2l[1])
+    fl[1] <- h1l[1] * myp / (1 - myq * hl[1])
+#     fl[1] <- h1l[1] * myp / (1 - myq * h1l[1] * h2l[1])
     fu[1] <- 0
 
-    fac.l <- myq / (1 - myq * h1l[1] * h2l[1])
-    sum.l <- h1l * myp / (1 - myq * h1l[1] * h2l[1])
-    sum.u <- h1u * myp
+    fac.l <- myq / (1 - myq * hl[1])
+#     fac.l <- myq / (1 - myq * h1l[1] * h2l[1])
+    sum.l <- h1l * myp / (1 - myq * hl[1])
+    sum.u <- c(0, h1l[-n]) * myp       # h1u * myp
 
     for(i in 2:n){
         fl[i] <- sum.l[i] + fac.l * hl[i:2] %*% fl[1:(i-1)]
