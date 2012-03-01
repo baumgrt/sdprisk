@@ -15,7 +15,20 @@ myprocess <- riskproc(
 )
 
 # ruinprob(myprocess, method = 'fft', interval = 0.1, maxreserve = 10)
-# ruinprob(myprocess, method = 'bounds', interval = 0.1, maxreserve = 10)
 # ruinprob(myprocess, method = 'saddlepoint', type = 'jensen', interval = 0.1, maxreserve = 10)
 # ruinprob(myprocess, method = 'saddlepoint', type = 'lugannani-rice', interval = 0.1, maxreserve = 10)
-# ruinprob(myprocess, method = 'hypoexp')
+
+psi <- ruinprob(myprocess, method = 'hypoexp')
+psi.b <- ruinprob(myprocess, method = 'bounds', interval = 0.1, maxreserve = 10)
+
+x <- psi.b$x
+lower <- psi.b$lower
+upper <- psi.b$upper
+rm(psi.b)
+
+psi.lower <- stepfun(x, c(lower, 0), right = TRUE)
+psi.upper <- stepfun(x, c(1, upper), right = FALSE)
+
+plot(psi.lower, col = 1)
+plot(psi.lower, col = 1, add = TRUE)
+curve(psi, col = 2, add = TRUE)
