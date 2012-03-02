@@ -7,7 +7,7 @@ for(filename in dir(pattern = "[^example].*\\.R")){
     source(filename)
 } ; rm(filename)
 
-dyn.load("../src/rplimits.dll")
+dyn.load(paste('../src/rplimits', .Platform$dynlib.ext, sep = '.'))
 
 myprocess <- riskproc(
     claims   = claims(hypoexp = list(rates = c(3, 4))),
@@ -44,4 +44,4 @@ psi.b <- ruinprob(myprocess, method = 'bounds', interval = 0.1, maxreserve = 2)
 # 
 # box()
 
-dyn.unload("../src/rplimits.dll")
+dyn.unload(paste('../src/rplimits', .Platform$dynlib.ext, sep = '.'))
