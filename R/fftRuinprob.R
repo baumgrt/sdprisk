@@ -1,28 +1,33 @@
-fftRuinprob <- function(riskproc, interval, maxreserve){
+fftRuinprob <- function(riskproc, interval, maxreserve, use.splines = FALSE){
 
     myq <- riskproc$q
     myp <- riskproc$p
-    recordcdf <- riskproc$claims$cdf.tailarea
 
-    n <- nextn(maxreserve / interval + 2)
-    umax <- n * interval
+    n <- nextn(maxreserve / interval + 1)
+    xi <- n * interval
 
-    a <- diff(sapply(seq(0, umax, length = n + 1), pexp, rate = riskproc$zeta))
-    b <- diff(sapply(seq(0, umax, length = n + 1), recordcdf))
+    myseq <- seq(0, by = interval, length.out = n + 1)
+
+    a <- diff(pexp(q = myseq, rate = riskproc$zeta))
+    b <- diff(sapply(myseq, riskproc$claims$cdf.tailarea))
 
     a.fft <- fft(a)
-
     w <- Re(fft(myp * a.fft / (1 - myq * a.fft * fft(b)), inverse = TRUE) / n)
+
+    myseq <- myseq[1:n]
+
+    if(use.splines){
+        psi <- splinefun(myseq, rev(cumsum(rev(w))))
+        psi.1 <- splinefun(myseq, w / (riskproc$zeta * myp * interval))
+    } else {
+        psi <- approxfun(myseq, rev(cumsum(rev(w))), method = 'linear', rule = 2)
+        psi.1 <- approxfun(myseq, w / (riskproc$zeta * myp * interval), method = 'linear', rule = 2)
+    }
 
     return(
         structure(
-            data.frame(
-                x = seq(0, by = interval, length = n),
-                psi = rev(cumsum(rev(w))),
-                psi.osc = w / (riskproc$zeta * myp * interval)
-            ),
-            interval = interval,
-            reserve = umax
+            list(psi = psi, psi.1 = psi.1, psi.2 = function(x){psi(x) - psi.1(x)}),
+            interval = interval, reserve = xi, w = w
         )
     )
 }
