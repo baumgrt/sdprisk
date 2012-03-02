@@ -7,6 +7,8 @@ for(filename in dir(pattern = "[^example].*\\.R")){
     source(filename)
 } ; rm(filename)
 
+dyn.load("../src/rplimits.dll")
+
 myprocess <- riskproc(
     claims   = claims(hypoexp = list(rates = c(3, 4))),
     premium  = 1,
@@ -19,7 +21,7 @@ psi.fft <- ruinprob(myprocess, method = 'fft', interval = 0.1, maxreserve = 10)
 # ruinprob(myprocess, method = 'saddlepoint', type = 'jensen', interval = 0.1, maxreserve = 10)
 # ruinprob(myprocess, method = 'saddlepoint', type = 'lugannani-rice', interval = 0.1, maxreserve = 10)
 
-# psi.b <- ruinprob(myprocess, method = 'bounds', interval = 0.1, maxreserve = 2)
+psi.b <- ruinprob(myprocess, method = 'bounds', interval = 0.1, maxreserve = 2)
 # type = 'richardson'
 # use.splines = FALSE
 
@@ -41,3 +43,5 @@ psi.fft <- ruinprob(myprocess, method = 'fft', interval = 0.1, maxreserve = 10)
 # points(x1, psi.b$psi.1(x1), col = 'blue', pch = 17)
 # 
 # box()
+
+dyn.unload("../src/rplimits.dll")

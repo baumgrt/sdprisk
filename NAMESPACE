@@ -1,2 +1,3 @@
 export(conv, convpow)
 import(stats, utils, numDeriv, polynom)
+useDynLib(sdprisk, rplimits)
