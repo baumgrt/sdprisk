@@ -1,9 +1,10 @@
 hypoexpRuinprob <- function(riskproc){
-    stopifnot(is.hypoexp(riskproc$claims))
+    stopifnot(is.hypoexp(riskproc))
+    myclaims <- get('claims', eval(substitute(riskproc)))
 
-    mycoef <- riskproc$claims$hypoexp$coef
-    myrates <- riskproc$claims$hypoexp$rates
-    mymu <- riskproc$claims$mu
+    mycoef <- myclaims$hypoexp$coef
+    myrates <- myclaims$hypoexp$rates
+    mymu <- myclaims$mu
 
     myp <- riskproc$p
     myzeta <- riskproc$zeta

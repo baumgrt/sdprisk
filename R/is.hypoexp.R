@@ -1,8 +1,8 @@
 is.hypoexp <- function(x){
-    if(inherits(x, 'riskproc')){
+    if(is.riskproc(x)){
         Recall(get('claims', x))
     } else {
-        stopifnot(inherits(x, 'claiminfo'))
+        stopifnot(is.claiminfo(x))
         return('hypoexp' %in% names(x))
     }
 }

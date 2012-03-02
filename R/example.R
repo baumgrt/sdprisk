@@ -7,7 +7,7 @@ for(filename in dir(pattern = "[^example].*\\.R")){
     source(filename)
 } ; rm(filename)
 
-dyn.load(paste('../src/rplimits', .Platform$dynlib.ext, sep = '.'))
+dyn.load(paste('../src/rplimits', .Platform$dynlib.ext, sep = ''))
 
 myprocess <- riskproc(
     claims   = claims(hypoexp = list(rates = c(3, 4))),
@@ -16,12 +16,12 @@ myprocess <- riskproc(
     variance = 0.4
 )
 
-psi <- ruinprob(myprocess, method = 'hypoexp')
-psi.fft <- ruinprob(myprocess, method = 'fft', interval = 0.1, maxreserve = 10)
-# ruinprob(myprocess, method = 'saddlepoint', type = 'jensen', interval = 0.1, maxreserve = 10)
-# ruinprob(myprocess, method = 'saddlepoint', type = 'lugannani-rice', interval = 0.1, maxreserve = 10)
+psi <- ruinprob(riskproc = myprocess, method = 'hypoexp')
+# psi.fft <- ruinprob(riskproc = myprocess, method = 'fft', interval = 0.1, maxreserve = 10)
+# ruinprob(riskproc = myprocess, method = 'saddlepoint', type = 'jensen', interval = 0.1, maxreserve = 10)
+# ruinprob(riskproc = myprocess, method = 'saddlepoint', type = 'lugannani-rice', interval = 0.1, maxreserve = 10)
 
-psi.b <- ruinprob(myprocess, method = 'bounds', interval = 0.1, maxreserve = 2)
+psi.b <- ruinprob(riskproc = myprocess, method = 'bounds', interval = 0.1, maxreserve = 2)
 # type = 'richardson'
 # use.splines = FALSE
 
@@ -44,4 +44,4 @@ psi.b <- ruinprob(myprocess, method = 'bounds', interval = 0.1, maxreserve = 2)
 # 
 # box()
 
-dyn.unload(paste('../src/rplimits', .Platform$dynlib.ext, sep = '.'))
+dyn.unload(paste('../src/rplimits', .Platform$dynlib.ext, sep = ''))

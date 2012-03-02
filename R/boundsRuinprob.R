@@ -4,12 +4,15 @@ boundsRuinprob <- function(riskproc, interval, maxreserve, type = c("richardson"
     myp <- riskproc$p
     myq <- riskproc$q
     myzeta <- riskproc$zeta
+    myclaims <- get('claims', eval(substitute(riskproc)))
 
     reserve <- maxreserve + 2 * interval
     n <- reserve / interval + 1
 
     h1l <- diff(sapply(seq(0, by = interval, length.out = n + 1), pexp, rate = myzeta))
-    h2l <- diff(sapply(seq(0, by = interval, length.out = n + 1), riskproc$claims$cdf.tailarea))
+    h2l <- diff(sapply(seq(0, by = interval, length.out = n + 1), myclaims$cdf.tailarea))
+
+
 
 #     hl <- conv(h1l, h2l)[1:n]
 #     hu <- c(0, 0, hl[1:(n-2)])

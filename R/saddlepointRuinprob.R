@@ -4,12 +4,13 @@ saddlepointRuinprob <- function(riskproc, type = c('lugannani-rice', 'jensen'), 
     myq <- riskproc$q
     myp <- riskproc$p
     myzeta <- riskproc$zeta
+    myclaims <- get('claims', eval(substitute(riskproc)))
 
-    mu <- riskproc$claims$mu
+    mu <- myclaims$mu
 
-    mgf <- riskproc$claims$mgf
-    dMX <- riskproc$claims$mgf.d1
-    ddMX <- riskproc$claims$mgf.d2
+    mgf <- myclaims$mgf
+    dMX <- myclaims$mgf.d1
+    ddMX <- myclaims$mgf.d2
 
     reserve <- seq(0, maxreserve, interval)
 

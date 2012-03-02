@@ -1,9 +1,8 @@
 riskproc <- function(claims, premium, freq, variance){
     stopifnot(
-        is.numeric(premium),            premium > 0,
-        is.numeric(freq),               freq > 0,
-        is.numeric(variance),           variance >= 0,
-        inherits(claims, 'claiminfo'),  "mu" %in% names(claims)
+        is.numeric(premium), premium > 0, is.numeric(freq), freq > 0,
+        is.numeric(variance), variance >= 0, "mu" %in% names(claims),
+        is.claiminfo(claims)
     )
 
     structure(
