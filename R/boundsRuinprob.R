@@ -17,11 +17,11 @@ boundsRuinprob <- function(riskproc, interval, maxreserve, type = c("richardson"
 
 #     .C(
 #         'rplimits',
-#         as.double(h1l),
-#         as.double(hl),
-#         as.double(NULL),
-#         as.integer(n),
-#         double(n)
+#         h1l = as.double(h1l),
+#         hl = as.double(hl),
+#         q = as.double(myq),
+#         n = as.integer(n),
+#         rp = double(n)
 #     )$rp
 
     fl <- numeric(n)
