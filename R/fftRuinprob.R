@@ -1,7 +1,10 @@
 fftRuinprob <- function(riskproc, interval, maxreserve, use.splines = FALSE){
-
-    myq <- riskproc$q
-    myp <- riskproc$p
+#     myp <- riskproc$p
+#     myq <- riskproc$q
+#     myzeta <- riskproc$zeta
+    myp <- get('p', eval(substitute(riskproc)))
+    myq <- get('q', eval(substitute(riskproc)))
+    myzeta <- get('zeta', eval(substitute(riskproc)))
     myclaims <- get('claims', eval(substitute(riskproc)))
 
     n <- nextn(maxreserve / interval + 1)
@@ -9,7 +12,7 @@ fftRuinprob <- function(riskproc, interval, maxreserve, use.splines = FALSE){
 
     myseq <- seq(0, by = interval, length.out = n + 1)
 
-    a <- diff(pexp(q = myseq, rate = riskproc$zeta))
+    a <- diff(pexp(q = myseq, rate = myzeta))
     b <- diff(sapply(myseq, myclaims$cdf.tailarea))
 
     a.fft <- fft(a)
@@ -19,16 +22,19 @@ fftRuinprob <- function(riskproc, interval, maxreserve, use.splines = FALSE){
 
     if(use.splines){
         psi <- splinefun(myseq, rev(cumsum(rev(w))))
-        psi.1 <- splinefun(myseq, w / (riskproc$zeta * myp * interval))
+        psi.1 <- splinefun(myseq, w / (myzeta * myp * interval))
     } else {
         psi <- approxfun(myseq, rev(cumsum(rev(w))), method = 'linear', rule = 2)
-        psi.1 <- approxfun(myseq, w / (riskproc$zeta * myp * interval), method = 'linear', rule = 2)
+        psi.1 <- approxfun(myseq, w / (myzeta * myp * interval), method = 'linear', rule = 2)
     }
 
     return(
         structure(
             list(psi = psi, psi.1 = psi.1, psi.2 = function(x){psi(x) - psi.1(x)}),
-            interval = interval, reserve = xi, w = w
+            compmethod  = 'fft',
+            riskproc    = eval(substitute(riskproc)),
+            parameters  = list(interval = interval, maxreserve = maxreserve),
+            diagnostics = list(reserve = xi, w = w, n = n)
         )
     )
 }

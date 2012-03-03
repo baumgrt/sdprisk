@@ -1,9 +1,12 @@
 boundsRuinprob <- function(riskproc, interval, maxreserve, type = c("richardson", "standard"), use.splines = FALSE){
     type <- match.arg(type)
 
-    myp <- riskproc$p
-    myq <- riskproc$q
-    myzeta <- riskproc$zeta
+#     myp <- riskproc$p
+#     myq <- riskproc$q
+#     myzeta <- riskproc$zeta
+    myp <- get('p', eval(substitute(riskproc)))
+    myq <- get('q', eval(substitute(riskproc)))
+    myzeta <- get('zeta', eval(substitute(riskproc)))
     myclaims <- get('claims', eval(substitute(riskproc)))
 
     reserve <- maxreserve + 2 * interval
@@ -11,8 +14,6 @@ boundsRuinprob <- function(riskproc, interval, maxreserve, type = c("richardson"
 
     h1l <- diff(sapply(seq(0, by = interval, length.out = n + 1), pexp, rate = myzeta))
     h2l <- diff(sapply(seq(0, by = interval, length.out = n + 1), myclaims$cdf.tailarea))
-
-
 
 #     hl <- conv(h1l, h2l)[1:n]
 #     hu <- c(0, 0, hl[1:(n-2)])
@@ -90,21 +91,13 @@ rp <- .C(
     return(
         structure(
             list(
-                psi = psi,
-                psi.1 = psi.1,
-#                 psi.1.alt = psi.1.alt,
-                psi.lower = psi.lower,
-                psi.upper = psi.upper
+                 psi = psi, psi.1 = psi.1, psi.2 = function(x){psi(x) - psi.1(x)},
+                 psi.lower = psi.lower, psi.upper = psi.upper
             ),
-            compmethod = 'bounds',
-            riskproc   = myprocess,
-            parameters = list(
-                interval   = interval,
-                maxreserve = maxreserve
-            ),
-            diagnostics = list(
-                rp = rp
-            )
+            compmethod  = 'bounds',
+            riskproc    = eval(substitute(riskproc)),
+            parameters  = list(interval = interval, maxreserve = maxreserve),
+            diagnostics = list(rp = rp)
         )
     )
 }

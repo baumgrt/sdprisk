@@ -1,9 +1,12 @@
 saddlepointRuinprob <- function(riskproc, type = c('lugannani-rice', 'jensen'), interval, maxreserve, normalize = FALSE){
     type <- match.arg(type)
 
-    myq <- riskproc$q
-    myp <- riskproc$p
-    myzeta <- riskproc$zeta
+#     myp <- riskproc$p
+#     myq <- riskproc$q
+#     myzeta <- riskproc$zeta
+    myp <- get('p', eval(substitute(riskproc)))
+    myq <- get('q', eval(substitute(riskproc)))
+    myzeta <- get('zeta', eval(substitute(riskproc)))
     myclaims <- get('claims', eval(substitute(riskproc)))
 
     mu <- myclaims$mu
@@ -58,18 +61,20 @@ saddlepointRuinprob <- function(riskproc, type = c('lugannani-rice', 'jensen'), 
             switch(type,
                 `lugannani-rice` = data.frame(
                     x = reserve,
-                    psi = pnorm(ru, lower.tail = FALSE) - dnorm(ru) * (1/ru - 1/su),
+                    psi = pnorm(ru, lower.tail = FALSE)
+                        - dnorm(ru) * (1/ru - 1/su),
                     psi.osc = dnorm(ru) * vu / (su * myp * myzeta * corrconst),
-                    psi.claims = pnorm(ru, lower.tail = FALSE) - dnorm(ru) * (1/ru - 1/su * (1 - vu/(myp * myzeta * corrconst)))
+                    psi.claims = pnorm(ru, lower.tail = FALSE)
+                        - dnorm(ru) * (1/ru - 1/su * (1 - vu/(myp * myzeta * corrconst)))
                 ),
                 `jensen` = data.frame(
                     x = reserve,
                     psi = pnorm(ru + log(su / ru) / ru, lower.tail = FALSE),
-                    psi.osc = pnorm(ru + log(su / ru) / ru, lower.tail = FALSE) - pnorm(ru + log(su / (ru * (1 - vu / (myp * myzeta)))) / ru, lower.tail = FALSE),
+                    psi.osc = pnorm(ru + log(su / ru) / ru, lower.tail = FALSE)
+                        - pnorm(ru + log(su / (ru * (1 - vu / (myp * myzeta)))) / ru, lower.tail = FALSE),
                     psi.claims = pnorm(ru + log(su / (ru * (1 - vu / (myp * myzeta)))) / ru, lower.tail = FALSE)
                 )
             ),
-            class = c("ruinprob.approx.saddlepoint", "data.frame"),
             reserve = maxreserve,
             interval = interval,
             sp.r = ru,
@@ -78,4 +83,15 @@ saddlepointRuinprob <- function(riskproc, type = c('lugannani-rice', 'jensen'), 
             corrconst = corrconst
         )
     )
+
+#     return(
+#         structure(
+#             list(psi = psi, psi.1 = psi.1, psi.2 = psi.2),
+#             compmethod  = 'saddlepoint',
+#             riskproc    = eval(substitute(riskproc)),
+#             parameters  = list(interval = interval, maxreserve = maxreserve, type = type),
+#             diagnostics = list(corrconst = corrconst)
+#         )
+#     )
+
 }

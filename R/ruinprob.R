@@ -3,9 +3,9 @@ ruinprob <- function(riskproc, method = c('saddlepoint', 'fft', 'bounds', 'hypoe
     method <- match.arg(method)
 
     switch(method,
-        saddlepoint = saddlepointRuinprob(riskproc = riskproc, ...),
-        fft = fftRuinprob(riskproc = riskproc, ...),
-        bounds = boundsRuinprob(riskproc = riskproc, ...),
-        hypoexp = hypoexpRuinprob(riskproc = riskproc, ...)
+        `saddlepoint` = saddlepointRuinprob(riskproc = riskproc, ...),
+        `fft`         = fftRuinprob(riskproc = riskproc, ...),
+        `bounds`      = boundsRuinprob(riskproc = riskproc, ...),
+        `hypoexp`     = hypoexpRuinprob(riskproc = riskproc, ...)
     )
 }
