@@ -61,7 +61,8 @@ rp <- .C(
     if(use.splines){
         psi <- splinefun(x = x, y = (lowerbound + upperbound) / 2)
     } else {
-        psi <- function(x) (psi.lower(x) + psi.upper(x)) / 2
+#         psi <- function(x) (psi.lower(x) + psi.upper(x)) / 2
+        psi <- approxfun(x = x, y = (lowerbound + upperbound) / 2, method = 'linear', rule = 2)
     }
 
 #     psi.x <- psi(x)
