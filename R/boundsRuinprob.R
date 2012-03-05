@@ -5,16 +5,30 @@ boundsRuinprob <- function(riskproc, interval, maxreserve, type = c("richardson"
     myq <- get('q', eval(substitute(riskproc)))
     myzeta <- get('zeta', eval(substitute(riskproc)))
     myclaims <- get('claims', eval(substitute(riskproc)))
-    mytailarea <- tailarea(myclaims)
 
     reserve <- maxreserve + 2 * interval
     n <- reserve / interval + 1
 
-    h1l <- diff(sapply(seq(0, by = interval, length.out = n + 1), pexp, rate = myzeta))
-    h2l <- diff(sapply(seq(0, by = interval, length.out = n + 1), mytailarea))
+    try({ mytailarea <- get('cdf.tailarea', myclaims) }, silent = TRUE)
+    if(exists('mytailarea')){
+        h2l <- diff(sapply(seq(0, by = interval, length.out = n + 1), mytailarea))
+    } else {
+        warning('Integrated tail area distribution function not supplied.\n',
+                'Trying to use a rough approximation based on the CDF.\n',
+                immediate. = TRUE, call. = FALSE)
+        mymu <- mean(myclaims)
+        try({ mycdf <- myclaims$cdf })
+        if(!is.na(mymu) & exists('mycdf')){
+            h2l <- sapply(
+                seq(interval, by = interval, length.out = n),
+                function(x) 1 - mycdf(x)
+            ) * interval / mymu
+        } else{
+            stop('Claim CDF or mean claim size not available. Please refer to the help.', call. = FALSE)
+        }
+    }
 
-#     hl <- conv(h1l, h2l)[1:n]
-#     hu <- c(0, 0, hl[1:(n-2)])
+    h1l <- diff(sapply(seq(0, by = interval, length.out = n + 1), pexp, rate = myzeta))
 
 rp <- .C(
     'rplimits',
@@ -29,6 +43,9 @@ rp <- .C(
     lowerbound = double(n),
     upperbound = double(n)
 )
+
+#     hl <- conv(h1l, h2l)[1:n]
+#     hu <- c(0, 0, hl[1:(n-2)])
 
 #     fl <- numeric(n)
 #     fu <- numeric(n)
@@ -49,9 +66,6 @@ rp <- .C(
 #     lowerbound <- 1 - cumsum(fl)
 #     upperbound <- 1 - cumsum(fu)
 
-#     lowerbound <- rp$lowerbound
-#     upperbound <- rp$upperbound
-
     x <- seq(0, reserve, interval)
 
     psi.lower <- stepfun(x, c(rp$lowerbound, 0), right = TRUE)
@@ -59,13 +73,10 @@ rp <- .C(
     if(use.splines){
         psi <- splinefun(x = x, y = (rp$lowerbound + rp$upperbound) / 2)
     } else {
-#         psi <- function(x) (psi.lower(x) + psi.upper(x)) / 2
         psi <- approxfun(x = x, y = (rp$lowerbound + rp$upperbound) / 2, method = 'linear', rule = 2)
     }
 
-#     psi.x <- psi(x)
     psi.x <- (rp$lowerbound + rp$upperbound) / 2
-
     diff1 <- -diff(psi.x) / (interval * myzeta * myp)
 
     if(type == 'richardson'){
@@ -76,15 +87,11 @@ rp <- .C(
         ))
     }
 
-#     diff.alt <- c(rp$fu[1:(n-2)] + c(0, rp$fl[1:(n-3)])) / (2 * interval * myzeta * myp)
-
     x.1 <- c(0, x[1:(n-3)] + interval / 2)
     if(use.splines){
         psi.1 <- splinefun(x = x.1, y = c(1, diff1[1:(n-3)]))
-#         psi.1.alt <- splinefun(x = x.1, y = diff.alt)
     } else {
         psi.1 <- approxfun(x = x.1, y = c(1, diff1[1:(n-3)]), method = 'linear', rule = 2)
-#         psi.1.alt <- approxfun(x = x.1, y = diff.alt, method = 'linear', rule = 1:2)
     }
 
     return(

@@ -16,6 +16,8 @@ myprocess <- riskproc(
     variance = 0.4
 )
 
+myprocess$claims$cdf.tailarea <- NULL
+
 psi <- ruinprob(riskproc = myprocess, method = 'hypoexp')
 # psi.fft <- ruinprob(riskproc = myprocess, method = 'fft', interval = 0.1, maxreserve = 10)
 # ruinprob(riskproc = myprocess, method = 'saddlepoint', type = 'jensen', interval = 0.1, maxreserve = 10)

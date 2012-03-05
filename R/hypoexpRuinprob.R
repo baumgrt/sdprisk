@@ -43,18 +43,15 @@ hypoexpRuinprob <- function(riskproc){
     myC2 <- myC - myC1
 
     psi <- function(x){
-        x[which(x < 0)] <- 1
-        Re(drop(exp(outer(x, -myr)) %*% myC))
+        pmin.int(1, Re(drop(exp(outer(x, -myr)) %*% myC)))
     }
 
     psi.1 <- function(x){
-        x[which(x < 0)] <- 1
-        Re(drop(exp(outer(x, -myr)) %*% myC1))
+        pmin.int(1, Re(drop(exp(outer(x, -myr)) %*% myC1)))
     }
 
     psi.2 <- function(x){
-        x[which(x < 0)] <- 0
-        Re(drop(exp(outer(x, -myr)) %*% myC2))
+        pmin.int(1, Re(drop(exp(outer(x, -myr)) %*% myC2)))
     }
 
     return(
