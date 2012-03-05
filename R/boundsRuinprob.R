@@ -1,19 +1,17 @@
 boundsRuinprob <- function(riskproc, interval, maxreserve, type = c("richardson", "standard"), use.splines = FALSE){
     type <- match.arg(type)
 
-#     myp <- riskproc$p
-#     myq <- riskproc$q
-#     myzeta <- riskproc$zeta
     myp <- get('p', eval(substitute(riskproc)))
     myq <- get('q', eval(substitute(riskproc)))
     myzeta <- get('zeta', eval(substitute(riskproc)))
     myclaims <- get('claims', eval(substitute(riskproc)))
+    mytailarea <- tailarea(myclaims)
 
     reserve <- maxreserve + 2 * interval
     n <- reserve / interval + 1
 
     h1l <- diff(sapply(seq(0, by = interval, length.out = n + 1), pexp, rate = myzeta))
-    h2l <- diff(sapply(seq(0, by = interval, length.out = n + 1), myclaims$cdf.tailarea))
+    h2l <- diff(sapply(seq(0, by = interval, length.out = n + 1), mytailarea))
 
 #     hl <- conv(h1l, h2l)[1:n]
 #     hu <- c(0, 0, hl[1:(n-2)])
@@ -51,22 +49,22 @@ rp <- .C(
 #     lowerbound <- 1 - cumsum(fl)
 #     upperbound <- 1 - cumsum(fu)
 
-    lowerbound <- rp$lowerbound
-    upperbound <- rp$upperbound
+#     lowerbound <- rp$lowerbound
+#     upperbound <- rp$upperbound
 
     x <- seq(0, reserve, interval)
 
-    psi.lower <- stepfun(x, c(lowerbound, 0), right = TRUE)
-    psi.upper <- stepfun(x, c(1, upperbound), right = FALSE)
+    psi.lower <- stepfun(x, c(rp$lowerbound, 0), right = TRUE)
+    psi.upper <- stepfun(x, c(1, rp$upperbound), right = FALSE)
     if(use.splines){
-        psi <- splinefun(x = x, y = (lowerbound + upperbound) / 2)
+        psi <- splinefun(x = x, y = (rp$lowerbound + rp$upperbound) / 2)
     } else {
 #         psi <- function(x) (psi.lower(x) + psi.upper(x)) / 2
-        psi <- approxfun(x = x, y = (lowerbound + upperbound) / 2, method = 'linear', rule = 2)
+        psi <- approxfun(x = x, y = (rp$lowerbound + rp$upperbound) / 2, method = 'linear', rule = 2)
     }
 
 #     psi.x <- psi(x)
-    psi.x <- (lowerbound + upperbound) / 2
+    psi.x <- (rp$lowerbound + rp$upperbound) / 2
 
     diff1 <- -diff(psi.x) / (interval * myzeta * myp)
 

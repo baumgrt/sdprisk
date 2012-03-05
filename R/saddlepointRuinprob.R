@@ -1,9 +1,6 @@
 saddlepointRuinprob <- function(riskproc, type = c('lugannani-rice', 'jensen'), interval, maxreserve, normalize = FALSE){
     type <- match.arg(type)
 
-#     myp <- riskproc$p
-#     myq <- riskproc$q
-#     myzeta <- riskproc$zeta
     myp <- get('p', eval(substitute(riskproc)))
     myq <- get('q', eval(substitute(riskproc)))
     myzeta <- get('zeta', eval(substitute(riskproc)))
