@@ -1,9 +1,9 @@
 tailarea <- function(claims){
-    if('cdf.tailarea' %in% names(myclaims)){
-        return(myclaims$cdf.tailarea)
+    if('cdf.tailarea' %in% names(claims)){
+        return(claims$cdf.tailarea)
     }
 
-    if('cdf' %in% names(myclaims)){
+    if('cdf' %in% names(claims)){
         mytailarea <- function(x){
             NULL
         }
