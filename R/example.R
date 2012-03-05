@@ -21,7 +21,7 @@ psi <- ruinprob(riskproc = myprocess, method = 'hypoexp')
 # ruinprob(riskproc = myprocess, method = 'saddlepoint', type = 'jensen', interval = 0.1, maxreserve = 10)
 # ruinprob(riskproc = myprocess, method = 'saddlepoint', type = 'lugannani-rice', interval = 0.1, maxreserve = 10)
 
-psi.b <- ruinprob(riskproc = myprocess, method = 'bounds', interval = 0.1, maxreserve = 2)
+psi.b <- ruinprob(riskproc = myprocess, method = 'bounds', interval = 0.1, maxreserve = 5)
 # type = 'richardson'
 # use.splines = FALSE
 
@@ -29,8 +29,8 @@ psi.b <- ruinprob(riskproc = myprocess, method = 'bounds', interval = 0.1, maxre
 # par(mai = c(0.55, 0.55, 0.05, 0.05), las = 1)
 # plot(0, 0, type = 'n', ylim = c(0, 1), xlim = c(0, 2.5), main = NA, xlab = NA, ylab = NA)
 # 
-# x <- seq(0, attr(psi.b, 'reserve'), attr(psi.b, 'interval'))
-# x1 <- (x - attr(psi.b, 'interval')/2)[-1]
+# x <- seq.int(0, attr(psi.b, 'parameters')$maxreserve, attr(psi.b, 'parameters')$interval)
+# x1 <- (x - attr(psi.b, 'parameters')$interval / 2)[-1]
 # 
 # curve(psi$psi(x),   col = 'red', lwd = 2, from = 0, to = 2.5, lty = 1, add = TRUE)
 # curve(psi$psi.1(x), col = 'red', lwd = 2, from = 0, to = 2.5, lty = 2, add = TRUE)
