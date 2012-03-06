@@ -1,6 +1,8 @@
-ratetoalpha <- function(rate){
-    sapply(1:length(rate),
-           function(i){
+ratetoalpha <- function(rate) {
+    stopifnot(is.numeric(rate), all(!is.na(rate)))
+
+    sapply(seq.int(along.with = rate),
+           function(i) {
                prod(rate[-i] / (rate[-i] - rate[i]))
            }
     )

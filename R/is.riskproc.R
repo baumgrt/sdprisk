@@ -1,3 +1,3 @@
-is.riskproc <- function(x){
+is.riskproc <- function(x) {
     inherits(x, 'riskproc')
 }

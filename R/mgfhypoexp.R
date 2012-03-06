@@ -1,4 +1,5 @@
-mgfhypoexp <- function(x, rate, difforder = 0){
+mgfhypoexp <- function(x, rate, difforder = 0) {
+    stopifnot(difforder %in% c(0, 1, 2))
     inv.diff <- 1 / outer(rate, x, '-')
     prod(rate) * apply(inv.diff, 2, prod) * switch(difforder + 1,
         1,

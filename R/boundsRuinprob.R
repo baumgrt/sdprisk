@@ -1,4 +1,4 @@
-boundsRuinprob <- function(riskproc, interval, maxreserve, type = c("richardson", "standard"), use.splines = FALSE){
+boundsRuinprob <- function(riskproc, interval, maxreserve, type = c("richardson", "standard"), use.splines = FALSE) {
     type <- match.arg(type)
 
     myp <- get('p', eval(substitute(riskproc)))
@@ -9,7 +9,7 @@ boundsRuinprob <- function(riskproc, interval, maxreserve, type = c("richardson"
     reserve <- maxreserve + 2 * interval
     n <- reserve / interval + 1
 
-    try({ mytailarea <- get('cdf.tailarea', myclaims) }, silent = TRUE)
+    try(mytailarea <- get('cdf.tailarea', myclaims), silent = TRUE)
     if (exists('mytailarea')) {
         h2l <- diff(sapply(seq(0, by = interval, length.out = n + 1), mytailarea))
     } else {
@@ -17,11 +17,11 @@ boundsRuinprob <- function(riskproc, interval, maxreserve, type = c("richardson"
                 'Trying to use a rough approximation based on the CDF.\n',
                 immediate. = TRUE, call. = FALSE)
         mymu <- mean(myclaims)
-        try({ mycdf <- myclaims$cdf })
+        try(mycdf <- myclaims$cdf, silent = TRUE)
         if (!is.na(mymu) & exists('mycdf')) {
             h2l <- sapply(seq(interval, by = interval, length.out = n),
-                          function(x) 1 - mycdf(x)) * interval / mymu
-        } else{
+                          function(x) { 1 - mycdf(x) }) * interval / mymu
+        } else {
             stop('Claim CDF or mean claim size not available. Please refer to the help.',
                  call. = FALSE)
         }
@@ -95,7 +95,7 @@ boundsRuinprob <- function(riskproc, interval, maxreserve, type = c("richardson"
 
     return(
         structure(
-            list(psi = psi, psi.1 = psi.1, psi.2 = function(x){psi(x) - psi.1(x)},
+            list(psi = psi, psi.1 = psi.1, psi.2 = function(x) { psi(x) - psi.1(x) },
                  psi.lower = psi.lower, psi.upper = psi.upper),
             compmethod  = 'bounds',
             riskproc    = eval(substitute(riskproc)),

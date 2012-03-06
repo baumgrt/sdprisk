@@ -1,4 +1,4 @@
-hypoexpRuinprob <- function(riskproc){
+hypoexpRuinprob <- function(riskproc) {
     stopifnot(is.hypoexp(riskproc))
 
     myp <- get('p', eval(substitute(riskproc)))
@@ -8,7 +8,7 @@ hypoexpRuinprob <- function(riskproc){
 
     mycoef <- myclaims$hypoexp$coef
     myrates <- myclaims$hypoexp$rates
-    mymu <- myclaims$mu
+    mymu <- mean(myclaims)
 
     mypoly.factors <- polynom::as.polylist(
         lapply(myrates, function(arg) { c(arg, -1) })
@@ -16,8 +16,8 @@ hypoexpRuinprob <- function(riskproc){
 
     mypoly.rhs <- mymu * polynom::polynomial(c(myzeta, -1)) * prod(mypoly.factors)
     mypoly.lhs <- myzeta * myq * sum(polynom::as.polylist(lapply(
-        1:length(mypoly.factors),
-        function(ind){
+        seq.int(along.with = mypoly.factors),
+        function(ind) {
             mycoef[ind] * prod(mypoly.factors[-ind])
         }
     )))
@@ -25,7 +25,7 @@ hypoexpRuinprob <- function(riskproc){
     myr <- polynom:::solve.polynomial(mypoly.lhs - mypoly.rhs)
 
     myC <- solve(
-        a = rbind(outer(myrates, myr, function(beta, r){beta / (beta - r)}),
+        a = rbind(outer(myrates, myr, function(.rates, .r) { .rates / (.rates - .r) }),
                   rep.int(1, length(myr))),
         b = rep.int(1, length(myr))
     )
@@ -33,15 +33,15 @@ hypoexpRuinprob <- function(riskproc){
     myC1 <- myr * myC / (myp * myzeta)
     myC2 <- myC - myC1
 
-    psi <- function(x){
+    psi <- function(x) {
         pmin.int(1, Re(drop(exp(outer(x, -myr)) %*% myC)))
     }
 
-    psi.1 <- function(x){
+    psi.1 <- function(x) {
         pmin.int(1, Re(drop(exp(outer(x, -myr)) %*% myC1)))
     }
 
-    psi.2 <- function(x){
+    psi.2 <- function(x) {
         pmin.int(1, Re(drop(exp(outer(x, -myr)) %*% myC2)))
     }
 

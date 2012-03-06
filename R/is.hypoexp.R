@@ -1,4 +1,4 @@
-is.hypoexp <- function(x){
+is.hypoexp <- function(x) {
     if (is.riskproc(x)) {
         Recall(get('claims', x))
     } else {

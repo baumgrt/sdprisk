@@ -1,4 +1,4 @@
-fftRuinprob <- function(riskproc, interval, maxreserve, use.splines = FALSE){
+fftRuinprob <- function(riskproc, interval, maxreserve, use.splines = FALSE) {
     myp <- get('p', eval(substitute(riskproc)))
     myq <- get('q', eval(substitute(riskproc)))
     myzeta <- get('zeta', eval(substitute(riskproc)))

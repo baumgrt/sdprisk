@@ -6,7 +6,7 @@ saddlepointRuinprob <- function(riskproc, type = c('lugannani-rice', 'jensen'), 
     myzeta <- get('zeta', eval(substitute(riskproc)))
     myclaims <- get('claims', eval(substitute(riskproc)))
 
-    mu <- myclaims$mu
+    mu <- mean(myclaims)
 
     mgf <- myclaims$mgf
     dMX <- myclaims$mgf.d1
@@ -21,33 +21,44 @@ saddlepointRuinprob <- function(riskproc, type = c('lugannani-rice', 'jensen'), 
     }
 
     dKL <- function(x) {
-        (x^2*mu+myq*myzeta-myq*myzeta*mgf(x)+x*dMX(x)*myq*myzeta)/(x*myzeta*mu-x^2*mu+myq*myzeta-myq*myzeta*mgf(x))/x
+        (x^2 * mu + myq * myzeta - myq * myzeta * mgf(x) + x * dMX(x) * myq * myzeta
+        ) / (x * myzeta * mu - x^2 * mu + myq * myzeta - myq * myzeta * mgf(x)) / x
     }
 
     ddKL <- function(x) {
-        -(-2*x*myzeta^2*mu*myq*mgf(x)+2*x^2*myzeta^2*mu*dMX(x)*myq+4*x^2*mu*myq*myzeta*mgf(x)-4*x^3*mu*dMX(x)*myq*myzeta-2*myq^2*myzeta^2*mgf(x)+myq^2*myzeta^2*mgf(x)^2-ddMX(x)*myq*myzeta^2*x^3*mu+ddMX(x)*myq*myzeta*x^4*mu+x^2*ddMX(x)*myq^2*myzeta^2*mgf(x)+2*x*myzeta^2*mu*myq-4*x^2*mu*myq*myzeta-x^2*dMX(x)^2*myq^2*myzeta^2-x^2*ddMX(x)*myq^2*myzeta^2-x^4*mu^2+myq^2*myzeta^2)/(-x*myzeta*mu+x^2*mu-myq*myzeta+myq*myzeta*mgf(x))^2/x^2
+        -(-2 * x * myzeta^2 * mu * myq * mgf(x) + 2 * x^2 * myzeta^2 * mu * dMX(x) * myq + 4 *
+          x^2 * mu * myq * myzeta * mgf(x) - 4 * x^3 * mu * dMX(x) * myq * myzeta - 2 * myq^2
+          * myzeta^2 * mgf(x) + myq^2 * myzeta^2 * mgf(x)^2 - ddMX(x) * myq * myzeta^2 * x^3 *
+          mu + ddMX(x) * myq * myzeta * x^4 * mu + x^2 * ddMX(x) * myq^2 * myzeta^2 * mgf(x) +
+          2 * x * myzeta^2 * mu * myq - 4 * x^2 * mu * myq * myzeta - x^2 * dMX(x)^2 * myq^2 *
+          myzeta^2 - x^2 * ddMX(x) * myq^2 * myzeta^2 - x^4 * mu^2 + myq^2 * myzeta^2
+        ) / ( - x * myzeta * mu + x^2 * mu - myq * myzeta + myq * myzeta * mgf(x))^2 / x^2
     }
 
-    vu <- sapply(reserve, function(u) {
-        optimize(function(x) abs(dKL(x) - u), interval = c(-1e+10, 10))$minimum
+    vu <- sapply(reserve, function(.x) {
+        optimize(function(.u) abs(dKL(.u) - .x), interval = c(-1e+10, 10))$minimum
     })
 
-    ru <- sapply(vu, function(elem) {
-        sign(elem) * sqrt(2 * (elem * dKL(elem) - KL(elem)))
+    ru <- sapply(vu, function(.v) {
+        sign(.v) * sqrt(2 * (.v * dKL(.v) - KL(.v)))
     })
 
-    su <- sapply(vu, function(elem) {
-        elem * sqrt(ddKL(elem))
+    su <- sapply(vu, function(.v) {
+        .v * sqrt(ddKL(.v))
     })
 
-    if(normalize){
+    if (normalize) {
         corrconst <- integrate(
             f = function(x) {
                 exp(KL(x) - x * dKL(x)) * ddKL(x) / sqrt(2 * pi * ddKL(x))
             },
             lower = -Inf,
-            upper = optimize(function(x) abs(dKL(x) - 1e+10),
-                             interval = c(-100000, 100))$minimum,
+            upper = optimize(
+                function(.x){
+                    abs(dKL(.x) - 1e+10)  
+                },
+                interval = c(-100000, 100)
+            )$minimum,
             subdivisions = length(reserve)
         )$value
     } else {

@@ -1,3 +1,3 @@
-is.claiminfo <- function(x){
+is.claiminfo <- function(x) {
     inherits(x, 'claiminfo')
 }

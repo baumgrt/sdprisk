@@ -1,4 +1,4 @@
-ruinprob <- function(riskproc, method = c('saddlepoint', 'fft', 'bounds', 'hypoexp'), ...){
+ruinprob <- function(riskproc, method = c('saddlepoint', 'fft', 'bounds', 'hypoexp'), ...) {
     stopifnot(is.riskproc(eval(substitute(riskproc))))
     method <- match.arg(method)
 
