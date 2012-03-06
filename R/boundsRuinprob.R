@@ -42,29 +42,7 @@ boundsRuinprob <- function(riskproc, interval, maxreserve, type = c("richardson"
              upperbound = double(n)
              )
 
-#     hl <- conv(h1l, h2l)[1:n]
-#     hu <- c(0, 0, hl[1:(n-2)])
-
-#     fl <- numeric(n)
-#     fu <- numeric(n)
-
-#     fl[1] <- h1l[1] * myp / (1 - myq * hl[1])
-#     fu[1] <- 0
-
-#     fac.l <- myq / (1 - myq * hl[1])
-#     sum.l <- h1l * myp / (1 - myq * hl[1])
-#     sum.u <- c(0, h1l[-n]) * myp
-
-#     for(i in 2:n){
-#         fl[i] <- sum.l[i] + fac.l * hl[i:2] %*% fl[1:(i-1)]
-#         fu[i] <- sum.u[i] +   myq * hu[i:2] %*% fu[1:(i-1)]
-#     }
-# 
-#     fl <- c(0, fl[-n])
-#     lowerbound <- 1 - cumsum(fl)
-#     upperbound <- 1 - cumsum(fu)
-
-    x <- seq(0, reserve, interval)
+    x <- seq(from = 0, by = interval, along.with = rp$lowerbound)
 
     psi.lower <- stepfun(x, c(rp$lowerbound, 0), right = TRUE)
     psi.upper <- stepfun(x, c(1, rp$upperbound), right = FALSE)

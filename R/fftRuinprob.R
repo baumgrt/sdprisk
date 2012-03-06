@@ -3,7 +3,6 @@ fftRuinprob <- function(riskproc, interval, maxreserve, use.splines = FALSE) {
     myq <- get('q', eval(substitute(riskproc)))
     myzeta <- get('zeta', eval(substitute(riskproc)))
     myclaims <- get('claims', eval(substitute(riskproc)))
-    mytailarea <- tailarea(myclaims)
 
     n <- nextn(maxreserve / interval + 1)
     xi <- n * interval
@@ -11,7 +10,7 @@ fftRuinprob <- function(riskproc, interval, maxreserve, use.splines = FALSE) {
     myseq <- seq(0, by = interval, length.out = n + 1)
 
     a <- diff(pexp(q = myseq, rate = myzeta))
-    b <- diff(sapply(myseq, mytailarea))
+    b <- diff(sapply(myseq, myclaims$cdf.tailarea))
 
     a.fft <- fft(a)
     w <- Re(fft(myp * a.fft / (1 - myq * a.fft * fft(b)), inverse = TRUE) / n)
