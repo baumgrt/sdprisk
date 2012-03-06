@@ -18,17 +18,17 @@ fftRuinprob <- function(riskproc, interval, maxreserve, use.splines = FALSE){
 
     myseq <- myseq[1:n]
 
-    if(use.splines){
-        psi <- splinefun(myseq, rev(cumsum(rev(w))))
+    if (use.splines) {
+        psi   <- splinefun(myseq, rev(cumsum(rev(w))))
         psi.1 <- splinefun(myseq, w / (myzeta * myp * interval))
     } else {
-        psi <- approxfun(myseq, rev(cumsum(rev(w))), method = 'linear', rule = 2)
+        psi   <- approxfun(myseq, rev(cumsum(rev(w))), method = 'linear', rule = 2)
         psi.1 <- approxfun(myseq, w / (myzeta * myp * interval), method = 'linear', rule = 2)
     }
 
     return(
         structure(
-            list(psi = psi, psi.1 = psi.1, psi.2 = function(x){psi(x) - psi.1(x)}),
+            list(psi = psi, psi.1 = psi.1, psi.2 = function(x) { psi(x) - psi.1(x) }),
             compmethod  = 'fft',
             riskproc    = eval(substitute(riskproc)),
             parameters  = list(interval = interval, maxreserve = maxreserve),

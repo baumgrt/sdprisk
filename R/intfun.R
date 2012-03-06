@@ -4,5 +4,5 @@ int.multi <- function(f, nodes, ...){
         lower = utils::head(nodes, -1),
         upper = utils::tail(nodes, -1),
         MoreArgs = list(f = f, ...)
-    )[1,]))
+    )[1, ]))
 }

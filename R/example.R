@@ -3,9 +3,10 @@
 # DATE: 2012-02-28, 16:50:05                                                   |
 #------------------------------------------------------------------------------;
 
-for(filename in dir(pattern = "[^example].*\\.R")){
+for (filename in dir(pattern = "[^example].*\\.R")) {
     source(filename)
-} ; rm(filename)
+}
+rm(filename)
 
 dyn.load(paste('../src/rplimits', .Platform$dynlib.ext, sep = ''))
 
