@@ -1,0 +1,3 @@
+hypoexpVaru <- function(riskproc, ...) {
+    
+}

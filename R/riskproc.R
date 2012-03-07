@@ -28,7 +28,7 @@ riskproc <- function(claims, premium, freq, variance) {
             return(log(val))
         }
 
-        dKL <- function(x) {
+        KL.d1 <- function(x) {
 #             if (!is.na(.adjcoef)) {
 #                 x[which(x > .adjcoef)] <- NA   
 #             }
@@ -45,7 +45,7 @@ riskproc <- function(claims, premium, freq, variance) {
             return(unlist(res))
         }
 
-        ddKL <- function(x) {
+        KL.d2 <- function(x) {
 #             if (!is.na(.adjcoef)) {
 #                 x[which(x > .adjcoef)] <- NA   
 #             }
@@ -66,27 +66,27 @@ riskproc <- function(claims, premium, freq, variance) {
         }
 
     } else {
-        KL   <- NULL
-        dKL  <- NULL
-        ddKL <- NULL
+        KL    <- NULL
+        KL.d1 <- NULL
+        KL.d2 <- NULL
     }
 
-    if (!(is.null(KL) | is.null(dKL) | is.null(ddKL))) {
+    if (!(is.null(KL) | is.null(KL.d1) | is.null(KL.d2))) {
 
-        v.aux <- function(x, vmin = -1e+12, vmax) {
+        vx <- function(x, vmin = -1e+12, vmax) {
             sapply(x,
                    function(.x) {
-                       stats::uniroot(function(.y){dKL(.y) - .x},
+                       stats::uniroot(function(.y){KL.d1(.y) - .x},
                                       interval = c(vmin, vmax))$root
                    }) 
         }
 
         rv <- function(v) {
-            return(sign(v) * sqrt(2 * (v * dKL(v) - KL(v))))
+            return(sign(v) * sqrt(2 * (v * KL.d1(v) - KL(v))))
         }
 
         sv <- function(v) {
-            return(v * sqrt(ddKL(v)))
+            return(v * sqrt(KL.d2(v)))
         }
 
         zv <- function(v) {
@@ -106,9 +106,9 @@ riskproc <- function(claims, premium, freq, variance) {
              beta      = beta,
              zeta      = zeta,
              KL        = KL,
-             dKL       = dKL,
-             ddKL      = ddKL,
-             v         = v.aux,
+             KL.d1     = KL.d1,
+             KL.d2     = KL.d2,
+             v         = vx,
              rv        = rv,
              sv        = rv,
              zv        = zv,
