@@ -1,3 +1,8 @@
-export(conv, convpow)
-import(stats, utils, numDeriv, polynom)
+import(stats)
+import(utils)
+
+import(numDeriv)
+import(polynom)
+import(rootSolve)
+
 useDynLib(sdprisk, rplimits)
