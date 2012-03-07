@@ -29,7 +29,7 @@ boundsRuinprob <- function(riskproc, interval, maxreserve, type = c("richardson"
 
     h1l <- diff(sapply(seq(0, by = interval, length.out = n + 1), pexp, rate = myzeta))
 
-    rp <- .C('rplimits',
+    rp <- .C('rpbounds',
              h1l = as.double(h1l),
              h1u = as.double(c(0, h1l)),
              h2l = as.double(h2l),

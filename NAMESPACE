@@ -5,33 +5,36 @@ import(numDeriv)
 import(polynom)
 import(rootSolve)
 
-useDynLib(sdprisk, rplimits)
+useDynLib(sdprisk, rpbounds)
 
 S3method(mean, claiminfo)
 
-export(
-    adjcoef,
-    boundsRuinprob,
-    claims,
-    dhypoexp,
-    fftRuinprob,
-    hypoexpRuinprob,
-    hypoexpSensitivity,
-    hypoexpTvaru,
-    hypoexpVaru,
-    is.claiminfo,
-    is.hypoexp,
-    is.riskproc,
-    mgfhypoexp,
-    phypoexp,
-    rhypoexp,
-    riskproc,
-    ruinprob,
-    saddlepointRuinprob,
-    saddlepointSensitivity,
-    saddlepointTvaru,
-    saddlepointVaru,
-    sensitivity,
-    tvaru,
-    varu
-)
+export(adjcoef,
+       claims,
+       is.claiminfo,
+       is.hypoexp,
+       riskproc,
+       is.riskproc)
+
+export(ruinprob,
+       boundsRuinprob,
+       fftRuinprob,
+       hypoexpRuinprob,
+       saddlepointRuinprob)
+
+export(sensitivity,
+       hypoexpSensitivity,
+       saddlepointSensitivity)
+
+export(tvaru,
+       hypoexpTvaru,
+       saddlepointTvaru)
+
+export(varu,
+       hypoexpVaru,
+       saddlepointVaru)
+
+export(dhypoexp,
+       mgfhypoexp,
+       phypoexp,
+       rhypoexp)
