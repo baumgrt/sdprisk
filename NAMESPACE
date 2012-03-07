@@ -6,3 +6,32 @@ import(polynom)
 import(rootSolve)
 
 useDynLib(sdprisk, rplimits)
+
+S3method(mean, claiminfo)
+
+export(
+    adjcoef,
+    boundsRuinprob,
+    claims,
+    dhypoexp,
+    fftRuinprob,
+    hypoexpRuinprob,
+    hypoexpSensitivity,
+    hypoexpTvaru,
+    hypoexpVaru,
+    is.claiminfo,
+    is.hypoexp,
+    is.riskproc,
+    mgfhypoexp,
+    phypoexp,
+    rhypoexp,
+    riskproc,
+    ruinprob,
+    saddlepointRuinprob,
+    saddlepointSensitivity,
+    saddlepointTvaru,
+    saddlepointVaru,
+    sensitivity,
+    tvaru,
+    varu
+)
