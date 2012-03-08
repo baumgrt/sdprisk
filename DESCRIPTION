@@ -1,9 +1,24 @@
 Package: sdprisk
 Type: Package
-Title: Measures of risk for the compound Poisson risk process with diffusion
 Version: 0.9-050
 Date: 2012-03-07
-Author: Benjamin Baumgartner <benjamin.baumgartner@stat.unibe.ch>, Riccardo Gatto <gatto@stat.unibe.ch>
-Maintainer: Benjamin Baumgartner <benjamin.baumgartner@stat.unibe.ch>
-Description: This package provides saddlepoint approximations to some measures of risk based on the compound Poisson risk process that is perturbated by a Brownian motion. It also includes various approximation methods for the probability of ruin. Furthermore, exact values of both the risk measures as well as the probability of ruin are available if the individual claims follow a hypo-exponential distribution (i.e. can be represented as a sum of independent exponentially distributed random variables with different rate parameters).
+Type: Package
+Title: Measures of Risk for the Compound Poisson Risk Process with Diffusion
+Authors@R: c(person(given = 'Benjamin', family = 'Baumgartner',
+                    email = 'benjamin.baumgartner@stat.unibe.ch',
+                    role = c('cre', 'aut')),
+             person(given = 'Riccardo', family = 'Gatto',
+                    email = 'gatto@stat.unibe.ch',
+                    role = c('aut', 'ths'))
+             )
+Description: This package provides saddlepoint approximations to some measures
+    of risk based on the compound Poisson risk process that is perturbated by a
+    Brownian motion. It also includes various approximation methods for the
+    probability of ruin. Furthermore, exact values of both the risk measures as
+    well as the probability of ruin are available if the individual claims
+    follow a hypo-exponential distribution (i.e. can be represented as a sum of
+    independent exponentially distributed random variables with different rate
+    parameters).
 License: AGPL-3
+Depends: R (>= 2.14.0), numDeriv, polynom, rootSolve
+# vim: ft=debcontrol
