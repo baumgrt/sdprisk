@@ -20,5 +20,6 @@ Description: This package provides saddlepoint approximations to some measures
     independent exponentially distributed random variables with different rate
     parameters).
 License: AGPL-3
-Depends: R (>= 2.14.0), numDeriv, polynom, rootSolve
-# vim: ft=debcontrol
+Depends: R (>= 2.14.0)
+Imports: numDeriv, polynom, rootSolve
+# vim: ft=debcontrol tw=80 et
