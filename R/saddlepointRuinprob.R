@@ -1,10 +1,10 @@
-saddlepointRuinprob <- function(riskproc, type = c('lugannani-rice', 'jensen'), interval, maxreserve, normalize = FALSE) {
+saddlepointRuinprob <- function(process, type = c('lugannani-rice', 'jensen'), interval, maxreserve, normalize = FALSE) {
     type <- match.arg(type)
 
-    myp <- get('p', eval(substitute(riskproc)))
-    myq <- get('q', eval(substitute(riskproc)))
-    myzeta <- get('zeta', eval(substitute(riskproc)))
-    myclaims <- get('claims', eval(substitute(riskproc)))
+    myp <- get('p', process)
+    myq <- get('q', process)
+    myzeta <- get('zeta', process)
+    myclaims <- get('claims', process)
 
     mu <- mean(myclaims)
 
@@ -99,7 +99,7 @@ saddlepointRuinprob <- function(riskproc, type = c('lugannani-rice', 'jensen'), 
 #         structure(
 #             list(psi = psi, psi.1 = psi.1, psi.2 = psi.2),
 #             compmethod  = 'saddlepoint',
-#             riskproc    = eval(substitute(riskproc)),
+#             riskproc    = process,
 #             parameters  = list(interval = interval,
 #                                maxreserve = maxreserve,
 #                                type = type),

@@ -26,6 +26,10 @@ claims <- function(...) {
             cdf.tailarea <- function(x) {
                 phypoexp(x, rate = arglist$hypoexp$rates, tailarea = TRUE)
             }
+
+            pdf <- function(x) {
+                dhypoexp(x, rate = arglist$hypoexp$rates)
+            }
         })
     }
 

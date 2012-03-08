@@ -1,8 +1,8 @@
-fftRuinprob <- function(riskproc, interval, maxreserve, use.splines = FALSE) {
-    myp <- get('p', eval(substitute(riskproc)))
-    myq <- get('q', eval(substitute(riskproc)))
-    myzeta <- get('zeta', eval(substitute(riskproc)))
-    myclaims <- get('claims', eval(substitute(riskproc)))
+fftRuinprob <- function(process, interval, maxreserve, use.splines = FALSE) {
+    myp <- get('p', process)
+    myq <- get('q', process)
+    myzeta <- get('zeta', process)
+    myclaims <- get('claims', process)
 
     n <- nextn(maxreserve / interval + 1)
     xi <- n * interval
@@ -29,7 +29,7 @@ fftRuinprob <- function(riskproc, interval, maxreserve, use.splines = FALSE) {
         structure(
             list(psi = psi, psi.1 = psi.1, psi.2 = function(x) { psi(x) - psi.1(x) }),
             compmethod  = 'fft',
-            riskproc    = eval(substitute(riskproc)),
+            riskproc    = process,
             parameters  = list(interval = interval, maxreserve = maxreserve),
             diagnostics = list(reserve = xi, w = w, n = n)
         )

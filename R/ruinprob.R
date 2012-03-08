@@ -1,11 +1,12 @@
-ruinprob <- function(riskproc, method = c('saddlepoint', 'fft', 'bounds', 'hypoexp'), ...) {
-    stopifnot(is.riskproc(eval(substitute(riskproc))))
+ruinprob <- function(process, method = c('saddlepoint', 'fft', 'bounds', 'hypoexp', 'lundberg'), ...) {
+    stopifnot(is.riskproc(process))
     method <- match.arg(method)
 
     switch(method,
-        `saddlepoint` = saddlepointRuinprob(riskproc = riskproc, ...),
-        `fft`         = fftRuinprob(riskproc = riskproc, ...),
-        `bounds`      = boundsRuinprob(riskproc = riskproc, ...),
-        `hypoexp`     = hypoexpRuinprob(riskproc = riskproc, ...)
+        `saddlepoint` = saddlepointRuinprob(process = process, ...),
+        `fft`         = fftRuinprob(process = process, ...),
+        `bounds`      = boundsRuinprob(process = process, ...),
+        `hypoexp`     = hypoexpRuinprob(process = process),
+        `lundberg`    = lundbergRuinprob(process = process, ...)
     )
 }

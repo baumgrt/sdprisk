@@ -1,10 +1,10 @@
-hypoexpRuinprob <- function(riskproc) {
-    stopifnot(is.hypoexp(riskproc))
+hypoexpRuinprob <- function(process) {
+    stopifnot(is.hypoexp(process))
 
-    myp <- get('p', eval(substitute(riskproc)))
-    myq <- get('q', eval(substitute(riskproc)))
-    myzeta <- get('zeta', eval(substitute(riskproc)))
-    myclaims <- get('claims', eval(substitute(riskproc)))
+    myp <- get('p', process)
+    myq <- get('q', process)
+    myzeta <- get('zeta', process)
+    myclaims <- get('claims', process)
 
     mycoef <- myclaims$hypoexp$coef
     myrates <- myclaims$hypoexp$rates
@@ -49,7 +49,7 @@ hypoexpRuinprob <- function(riskproc) {
         structure(
             list(psi = psi, psi.1 = psi.1, psi.2 = psi.2),
             compmethod  = 'hypoexp',
-            riskproc    = eval(substitute(riskproc)),
+            riskproc    = process,
             parameters  = list(NULL),
             diagnostics = list(C = myC, C1 = myC1, C2 = myC2, r = myr)
         )

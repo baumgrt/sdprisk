@@ -7,8 +7,13 @@ for (filename in dir(pattern = "[^example].*\\.R")) {
     source(filename)
 }
 rm(filename)
-
-dyn.load(paste('../src/rpbounds', .Platform$dynlib.ext, sep = ''))
+mylib <- paste('../src/rpbounds', .Platform$dynlib.ext, sep = '')
+mysrc <- paste('../src/rpbounds', '.c', sep = '')
+if (!file.exists(mylib)) {
+    shell(paste('R CMD SHLIB -c', mysrc))
+}
+rm(mysrc)
+dyn.load(mylib)
 
 myprocess <- riskproc(
     claims   = claims(hypoexp = list(rates = c(1, 10))),
@@ -19,12 +24,12 @@ myprocess <- riskproc(
 
 # myprocess$claims$cdf.tailarea <- NULL
 
-psi <- ruinprob(riskproc = myprocess, method = 'hypoexp')
-psi.fft <- ruinprob(riskproc = myprocess, method = 'fft', interval = 0.01, maxreserve = 40.95)
-# ruinprob(riskproc = myprocess, method = 'saddlepoint', type = 'jensen', interval = 0.1, maxreserve = 10)
-# ruinprob(riskproc = myprocess, method = 'saddlepoint', type = 'lugannani-rice', interval = 0.1, maxreserve = 10)
+psi <- ruinprob(process = myprocess, method = 'hypoexp')
+psi.fft <- ruinprob(process = myprocess, method = 'fft', interval = 0.01, maxreserve = 40.95)
+# ruinprob(process = myprocess, method = 'saddlepoint', type = 'jensen', interval = 0.1, maxreserve = 10)
+# ruinprob(process = myprocess, method = 'saddlepoint', type = 'lugannani-rice', interval = 0.1, maxreserve = 10)
 
-psi.b <- ruinprob(riskproc = myprocess, method = 'bounds', interval = 0.01, maxreserve = 10,
+psi.b <- ruinprob(process = myprocess, method = 'bounds', interval = 0.01, maxreserve = 10,
                   type = 'richardson', use.splines = FALSE)
 
 ## Plot
@@ -46,4 +51,5 @@ psi.b <- ruinprob(riskproc = myprocess, method = 'bounds', interval = 0.01, maxr
 # 
 # box()
 
-dyn.unload(paste('../src/rpbounds', .Platform$dynlib.ext, sep = ''))
+dyn.unload(mylib)
+rm(mylib)
