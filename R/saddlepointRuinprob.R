@@ -1,110 +1,128 @@
-saddlepointRuinprob <- function(process, type = c('lugannani-rice', 'jensen'), interval, maxreserve, normalize = FALSE) {
-    type <- match.arg(type)
+saddlepointRuinprob <- function(process, jensen.formula = FALSE, normalize = FALSE) {
+    stopifnot(is.logical(jensen.formula), is.logical(normalize))
 
-    myp <- get('p', process)
-    myq <- get('q', process)
-    myzeta <- get('zeta', process)
-    myclaims <- get('claims', process)
+    .p <- get('p', process)
+    .q <- get('q', process)
+    .zeta <- get('zeta', process)
+    .claims <- get('claims', process)
+    .mu <- mean(.claims)
+    .adjcoef <- adjcoef(process)
 
-    mu <- mean(myclaims)
+    .KL <- get('KL', process)
+    .KL.d1 <- get('KL.d1', process)
+    .KL.d2 <- get('KL.d2', process)
 
-    mgf <- myclaims$mgf
-    dMX <- myclaims$mgf.d1
-    ddMX <- myclaims$mgf.d2
+    .vx <- get('vx', process)
+    .rv <- get('rv', process)
+    .sv <- get('sv', process)
+    .zv <- get('zv', process)
 
-    reserve <- seq(0, maxreserve, interval)
+    .epsilon <- .Machine$double.eps^(2/3)
 
-    KL <- function(x) {
-        val <- myp * x / (x - x^2 / myzeta + myq / mu * (1 - mgf(x)))
-        val[which(x == 0)] <- 1
-        return(log(val))
-    }
-
-    dKL <- function(x) {
-        (x^2 * mu + myq * myzeta - myq * myzeta * mgf(x) + x * dMX(x) * myq * myzeta
-        ) / (x * myzeta * mu - x^2 * mu + myq * myzeta - myq * myzeta * mgf(x)) / x
-    }
-
-    ddKL <- function(x) {
-        -(-2 * x * myzeta^2 * mu * myq * mgf(x) + 2 * x^2 * myzeta^2 * mu * dMX(x) * myq + 4 *
-          x^2 * mu * myq * myzeta * mgf(x) - 4 * x^3 * mu * dMX(x) * myq * myzeta - 2 * myq^2
-          * myzeta^2 * mgf(x) + myq^2 * myzeta^2 * mgf(x)^2 - ddMX(x) * myq * myzeta^2 * x^3 *
-          mu + ddMX(x) * myq * myzeta * x^4 * mu + x^2 * ddMX(x) * myq^2 * myzeta^2 * mgf(x) +
-          2 * x * myzeta^2 * mu * myq - 4 * x^2 * mu * myq * myzeta - x^2 * dMX(x)^2 * myq^2 *
-          myzeta^2 - x^2 * ddMX(x) * myq^2 * myzeta^2 - x^4 * mu^2 + myq^2 * myzeta^2
-        ) / ( - x * myzeta * mu + x^2 * mu - myq * myzeta + myq * myzeta * mgf(x))^2 / x^2
-    }
-
-    vu <- sapply(reserve, function(.x) {
-        optimize(function(.u) abs(dKL(.u) - .x), interval = c(-1e+10, 10))$minimum
-    })
-
-    ru <- sapply(vu, function(.v) {
-        sign(.v) * sqrt(2 * (.v * dKL(.v) - KL(.v)))
-    })
-
-    su <- sapply(vu, function(.v) {
-        .v * sqrt(ddKL(.v))
-    })
-
-    if (normalize) {
-        corrconst <- integrate(
-            f = function(x) {
-                exp(KL(x) - x * dKL(x)) * ddKL(x) / sqrt(2 * pi * ddKL(x))
+    if (!jensen.formula && normalize) {
+        .corrconst <- integrate(
+            f = function(.v) {
+                # exp(.KL(.v) - .v * .KL.d1(.v)) * .KL.d2(.v) / sqrt(2 * pi * .KL.d2(.v))
+                dnorm(.rv(.v)) * sqrt(.KL.d2(.v))
             },
             lower = -Inf,
-            upper = optimize(
-                function(.x){
-                    abs(dKL(.x) - 1e+10)  
-                },
-                interval = c(-100000, 100)
-            )$minimum,
-            subdivisions = length(reserve)
+            upper = .adjcoef - .epsilon
+#             upper = optimize(
+#                 function(.x){
+#                     abs(.KL.d1(.x) - 1e+10)  
+#                 },
+#                 interval = c(-100000, 100)
+#             )$minimum,
+#             subdivisions = length(reserve)
         )$value
     } else {
-        corrconst <- 1
+        .corrconst <- 1
+    }
+
+    if (jensen.formula) { ## Jensen (1992)
+        .psi.v <- function(v) {
+            return(pnorm(.zv(v), lower.tail = FALSE))
+        }
+
+        .psi.1.v <- function(v) {
+            .rv.v <- .rv(v)
+            #.sv.v <- .sv(v)
+            .zv.v <- .zv(v)
+            # return(pnorm(.zv.v, lower.tail = FALSE) - pnorm(.rv.v + log(.sv.v / (.rv.v * (1 - v / (.p * .zeta)))) / .rv.v, lower.tail = FALSE))
+            return(pnorm(.zv.v - log(1 - v / .zeta / .p) / .rv.v) - pnorm(.zv.v))
+        }
+
+        .psi.2.v <- function(v) {
+            .rv.v <- .rv(v)
+            .sv.v <- .sv(v)
+            .zv.v <- .zv(v)
+            # return(pnorm(.rv.v + log(.sv.v / (.rv.v * (1 - .v / (.p * .zeta)))) / .rv.v,
+            #              lower.tail = FALSE))
+            return(pnorm(.zv.v - log(1 - .v / .zeta / .p) / .rv.v, lower.tail = FALSE))
+        }
+    } else { # Lugannani and Rice (1980), Daniels (1954)
+        .psi.v <- function(v) {
+            .rv.v <- .rv(v)
+            return(pnorm(.rv.v, lower.tail = FALSE) - dnorm(.rv.v) * (1 / .rv.v - 1 / .sv(v)))
+        }
+
+        .psi.1.v <- function(v) {
+            return(dnorm(.rv(v)) * v / (.sv(v) * .p * .zeta * .corrconst))
+        }
+
+        .psi.2.v <- function(v) {
+            .rv.v <- .rv(v)
+            return(
+                pnorm(.rv.v, lower.tail = FALSE)
+                - dnorm(.rv.v) * (1 / .rv.v - 1 / .sv(v) * (1 - v / (.p * .zeta * .corrconst)))
+            )
+        }
+    }
+
+    .psi <- function(x) {
+        ok <- which(x > .epsilon)
+        .v <- .vx(x[ok], vmax = .adjcoef - .epsilon)
+        res <- rep.int(1, length(x))
+        res[ok] <- .psi.v(.v)
+        return(res)
+    }
+
+    .psi.1 <- function(x) {
+        ok <- which(x > .epsilon)
+        .v <- .vx(x[ok], vmax = .adjcoef - .epsilon)
+        if (jensen.formula) {
+            res <- rep.int(0, length(x))
+        } else {
+            res <- rep.int(1, length(x))
+        }
+        res[ok] <- .psi.1.v(.v)
+        return(res)
+    }
+
+    .psi.2 <- function(x) {
+        ok <- which(x > .epsilon)
+        .v <- .vx(x[ok], vmax = .adjcoef - .epsilon)
+        if (jensen.formula) {
+            res <- rep.int(1, length(x))
+        } else {
+            res <- rep.int(0, length(x))
+        }
+        res[ok] <- .psi.2.v(.v)
+        return(res)
     }
 
     return(
         structure(
-            switch(type,
-                `lugannani-rice` = data.frame(
-                    x     = reserve,
-                    psi   = pnorm(ru, lower.tail = FALSE)
-                            - dnorm(ru) * (1/ru - 1/su),
-                    psi.1 = dnorm(ru) * vu / (su * myp * myzeta * corrconst),
-                    psi.2 = pnorm(ru, lower.tail = FALSE)
-                            - dnorm(ru) * (1/ru - 1/su * (1 - vu/(myp * myzeta * corrconst)))
-                ),
-                `jensen` = data.frame(
-                    x     = reserve,
-                    psi   = pnorm(ru + log(su / ru) / ru, lower.tail = FALSE),
-                    psi.1 = pnorm(ru + log(su / ru) / ru, lower.tail = FALSE)
-                            - pnorm(ru + log(su / (ru * (1 - vu / (myp * myzeta)))) / ru,
-                                    lower.tail = FALSE),
-                    psi.2 = pnorm(ru + log(su / (ru * (1 - vu / (myp * myzeta)))) / ru,
-                                  lower.tail = FALSE)
-                )
-            ),
-            reserve   = maxreserve,
-            interval  = interval,
-            sp.r      = ru,
-            sp.s      = su,
-            vu        = vu,
-            corrconst = corrconst
+            list(psi = .psi, psi.1 = .psi.1, psi.2 = .psi.2),
+            compmethod  = 'saddlepoint',
+            riskproc    = process,
+            parameters  = list(jensen.formula = jensen.formula,
+                               normalize = normalize),
+            diagnostics = list(psi.v = .psi.v,
+                               psi.1.v = .psi.1.v,
+                               psi.2.v = .psi.2.v,
+                               corrconst = .corrconst)
         )
     )
-
-#     return(
-#         structure(
-#             list(psi = psi, psi.1 = psi.1, psi.2 = psi.2),
-#             compmethod  = 'saddlepoint',
-#             riskproc    = process,
-#             parameters  = list(interval = interval,
-#                                maxreserve = maxreserve,
-#                                type = type),
-#             diagnostics = list(corrconst = corrconst)
-#         )
-#     )
 
 }

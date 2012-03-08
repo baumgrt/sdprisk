@@ -1,9 +1,9 @@
-sensitivity <- function(measure, riskproc, method = c('saddlepoint', 'hypoexp'), ...) {
-    stopifnot(is.riskproc(eval(substitute(riskproc))))
+sensitivity <- function(process, method = c('saddlepoint', 'hypoexp'), ...) {
+    stopifnot(is.riskproc(process))
     method <- match.arg(method)
 
     switch(method,
-        `saddlepoint` = saddlepointSensitivity(measure, riskproc = riskproc, ...),
-        `hypoexp`     = hypoexpSensitivity(measure, riskproc = riskproc, ...)
+        `saddlepoint` = saddlepointSensitivity(process, ...),
+        `hypoexp`     = hypoexpSensitivity(process, ...)
     )
 }

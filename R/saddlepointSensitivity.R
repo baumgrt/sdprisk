@@ -1,20 +1,20 @@
-saddlepointSensitivity <- function(measure = c('varu', 'tvaru'), riskproc, ...) {
-    measure <- match.arg(measure)
+saddlepointSensitivity <- function(process, ...) {
 
-    .p <- with(riskproc, p)
-    .zeta <- with(riskproc, zeta)
-    KL.d2 <- with(riskproc, KL.d2)
-    rv <- with(riskproc, rv)
+    .p <- get('p', process)
+    .zeta <- get('zeta', process)
+    .KL.d2 <- get('KL.d2', process)
+    .rv <- get('rv', process)
+    .varu <- saddlepointVaru(process)
+    .tvaru <- saddlepointTvaru(process, ...)
 
-    .sensitivity <- switch(measure,
-        varu  = function(prob, ...) {
-            .v <- attr(saddlepointVaru(prob, ...), 'saddlepoint')
-            return(-sqrt(KL.d2(.v)) / stats::dnorm(rv(.v)))
-        },
-        tvaru = function(prob, ...) {
-            (saddlepointVaru(prob, ...) - saddlepointTvaru(prob, ...)) / prob
-        }
-    )
+    .varu.sens <- function(prob) {
+        .v <- attr(.varu(prob), 'saddlepoint')
+        return(-sqrt(.KL.d2(.v)) / stats::dnorm(.rv(.v)))
+    }
+    .tvaru.sens <- function(prob) {
+        return((.tvaru(prob) - .varu(prob)) / prob)
+    }
 
-    return(.sensitivity)
+    return(list(varu.sens  = .varu.sens,
+                tvaru.sens = .tvaru.sens))
 }

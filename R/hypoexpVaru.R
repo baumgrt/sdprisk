@@ -1,4 +1,4 @@
-hypoexpVaru <- function(riskproc, ...) {
+hypoexpVaru <- function(riskproc) {
     .ruinprob <- hypoexpRuinprob(riskproc)
     .psi.r <- attr(.ruinprob, 'diagnostics')$r
     .psi.C <- attr(.ruinprob, 'diagnostics')$C

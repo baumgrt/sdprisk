@@ -1,48 +1,48 @@
 hypoexpRuinprob <- function(process) {
     stopifnot(is.hypoexp(process))
 
-    myp <- get('p', process)
-    myq <- get('q', process)
-    myzeta <- get('zeta', process)
-    myclaims <- get('claims', process)
+    .p <- get('p', process)
+    .q <- get('q', process)
+    .zeta <- get('zeta', process)
+    .claims <- get('claims', process)
 
-    mycoef <- myclaims$hypoexp$coef
-    myrates <- myclaims$hypoexp$rates
-    mymu <- mean(myclaims)
+    .coef <- get('hypoexp', .claims)$coef
+    .rates <- get('hypoexp', .claims)$rates
+    .mu <- mean(.claims)
 
     mypoly.factors <- polynom::as.polylist(
-        lapply(myrates, function(arg) { c(arg, -1) })
+        lapply(.rates, function(arg) { c(arg, -1) })
     )
 
-    mypoly.rhs <- mymu * polynom::polynomial(c(myzeta, -1)) * prod(mypoly.factors)
-    mypoly.lhs <- myzeta * myq * sum(polynom::as.polylist(lapply(
+    mypoly.rhs <- .mu * polynom::polynomial(c(.zeta, -1)) * prod(mypoly.factors)
+    mypoly.lhs <- .zeta * .q * sum(polynom::as.polylist(lapply(
         seq.int(along.with = mypoly.factors),
-        function(ind) {
-            mycoef[ind] * prod(mypoly.factors[-ind])
+        function(.index) {
+            .coef[.index] * prod(mypoly.factors[-.index])
         }
     )))
 
-    myr <- polynom:::solve.polynomial(mypoly.lhs - mypoly.rhs)
+    .r <- polynom:::solve.polynomial(mypoly.lhs - mypoly.rhs)
 
-    myC <- solve(
-        a = rbind(outer(myrates, myr, function(.rates, .r) { .rates / (.rates - .r) }),
-                  rep.int(1, length(myr))),
-        b = rep.int(1, length(myr))
+    .const <- solve(
+        a = rbind(outer(.rates, .r, function(..rates, ..r) { ..rates / (..rates - ..r) }),
+                  rep.int(1, length(.r))),
+        b = rep.int(1, length(.r))
     )
 
-    myC1 <- myr * myC / (myp * myzeta)
-    myC2 <- myC - myC1
+    .const1 <- .r * .const / (.p * .zeta)
+    .const2 <- .const - .const1
 
     psi <- function(x) {
-        pmin.int(1, Re(drop(exp(outer(x, -myr)) %*% myC)))
+        pmin.int(1, Re(drop(exp(outer(x, -.r)) %*% .const)))
     }
 
     psi.1 <- function(x) {
-        pmin.int(1, Re(drop(exp(outer(x, -myr)) %*% myC1)))
+        pmin.int(1, Re(drop(exp(outer(x, -.r)) %*% .const1)))
     }
 
     psi.2 <- function(x) {
-        pmin.int(1, Re(drop(exp(outer(x, -myr)) %*% myC2)))
+        pmin.int(1, Re(drop(exp(outer(x, -.r)) %*% .const2)))
     }
 
     return(
@@ -51,7 +51,7 @@ hypoexpRuinprob <- function(process) {
             compmethod  = 'hypoexp',
             riskproc    = process,
             parameters  = list(NULL),
-            diagnostics = list(C = myC, C1 = myC1, C2 = myC2, r = myr)
+            diagnostics = list(C = .const, C1 = .const1, C2 = .const2, r = .r)
         )
     )
 }

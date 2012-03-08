@@ -24,13 +24,13 @@ myprocess <- riskproc(
 
 # myprocess$claims$cdf.tailarea <- NULL
 
-psi <- ruinprob(process = myprocess, method = 'hypoexp')
-psi.fft <- ruinprob(process = myprocess, method = 'fft', interval = 0.01, maxreserve = 40.95)
+# psi <- ruinprob(process = myprocess, method = 'hypoexp')
+# psi.fft <- ruinprob(process = myprocess, method = 'fft', interval = 0.01, maxreserve = 40.95)
 # ruinprob(process = myprocess, method = 'saddlepoint', type = 'jensen', interval = 0.1, maxreserve = 10)
 # ruinprob(process = myprocess, method = 'saddlepoint', type = 'lugannani-rice', interval = 0.1, maxreserve = 10)
 
-psi.b <- ruinprob(process = myprocess, method = 'bounds', interval = 0.01, maxreserve = 10,
-                  type = 'richardson', use.splines = FALSE)
+# psi.b <- ruinprob(process = myprocess, method = 'bounds', interval = 0.01, maxreserve = 10,
+#                   type = 'richardson', use.splines = FALSE)
 
 ## Plot
 # par(mai = c(0.55, 0.55, 0.05, 0.05), las = 1)
@@ -51,5 +51,5 @@ psi.b <- ruinprob(process = myprocess, method = 'bounds', interval = 0.01, maxre
 # 
 # box()
 
-dyn.unload(mylib)
-rm(mylib)
+# dyn.unload(mylib)
+# rm(mylib)

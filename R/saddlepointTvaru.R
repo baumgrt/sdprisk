@@ -1,27 +1,26 @@
-saddlepointTvaru <- function(riskproc, type, ...) {
+saddlepointTvaru <- function(process, type = 1, ...) {
     stopifnot(type %in% 1:4, length(type) == 1)
-#     type <- match.arg(type)
 
-    .adjcoef <- adjcoef(riskproc)
-    .q <- with(riskproc, q)
-    .p <- with(riskproc, p)
-    .zeta <- with(riskproc, zeta)
-    KL.d1 <- with(riskproc, KL.d1)
-    KL.d2 <- with(riskproc, KL.d2)
+    .adjcoef <- adjcoef(process)
+    .q <- get('q', process)
+    .p <- get('p', process)
+    .zeta <- get('zeta', process)
+    .KL.d1 <- get('KL.d1', process)
+    .KL.d2 <- get('KL.d2', process)
 
-    .tvaru <- function(alpha, method = 1) {
-        .quant <- saddlepointVaru(prob, ...)
-        .intmin <- attr(.quant, 'saddlepoint')
-        .quant <- as.vector(.quant)
-        .aux <- lower.tri(x = matrix(1, .temp <- length(prob), .temp),
-                          diag = TRUE)
+    .varu <- saddlepointVaru(process)
+    .quant <- .varu(prob)
+    .intmin <- attr(.quant, 'saddlepoint')
+    .quant <- as.vector(.quant)
+    .aux <- lower.tri(x = matrix(1, .temp <- length(prob), .temp), diag = TRUE)
 
+    .tvaru <- function(prob) {
         switch(type,
             {   ## Lugannani-Rice (Tail)
                 drop(
                     int.multi(
                         f = function(.v) {
-                            F.ruin.lr(.v) * KL.d2(.v)
+                            F.ruin.lr(.v) * .KL.d2(.v)
                         },
                         nodes = c(.intmin, .adjcoef)
                     ) %*% .aux
@@ -31,7 +30,7 @@ saddlepointTvaru <- function(riskproc, type, ...) {
                 drop(
                     int.multi(
                         f = function(.v) {
-                            F.ruin.jen(.v) * KL.d2(.v)
+                            F.ruin.jen(.v) * .KL.d2(.v)
                         },
                         nodes = c(.intmin, .adjcoef)
                     ) %*% .aux
@@ -42,7 +41,7 @@ saddlepointTvaru <- function(riskproc, type, ...) {
                     int.multi(
                         f = function(.v) {
                             # F.osc.lr(.v) * dKL(.v) * ddKL(.v) * .p * .zeta
-                            stats::dnorm(r(.v)) * KL.d1(.v) * sqrt(KL.d2(.v))
+                            stats::dnorm(r(.v)) * .KL.d1(.v) * sqrt(.KL.d2(.v))
                         },
                         nodes = c(.intmin, .adjcoef)
                     ) %*% .aux
@@ -52,9 +51,9 @@ saddlepointTvaru <- function(riskproc, type, ...) {
                 drop(
                     int.multi(
                         f = function(.v) {
-                            F.osc.jen(.v) * KL.d1(.v) * KL.d2(.v)
+                            F.osc.jen(.v) * .KL.d1(.v) * .KL.d2(.v)
                         },
-                        nodes = c(.intmin, adjcoef)
+                        nodes = c(.intmin, .adjcoef)
                     ) %*% .aux * .p * .zeta
                 ) / prob
             }
@@ -63,6 +62,3 @@ saddlepointTvaru <- function(riskproc, type, ...) {
 
     return(.tvaru)
 }
-
-
-
