@@ -30,5 +30,5 @@ lundbergRuinprob <- function(process, use.factor = FALSE) {
         return(.const * exp(-x * .adjcoef))
     }
 
-    return(.rp)
+    return(structure(.rp, C = .rp, r = .adjcoef))
 }
