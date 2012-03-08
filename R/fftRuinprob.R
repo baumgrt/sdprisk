@@ -1,28 +1,27 @@
 fftRuinprob <- function(process, interval, maxreserve, use.splines = FALSE) {
-    myp <- get('p', process)
-    myq <- get('q', process)
-    myzeta <- get('zeta', process)
-    myclaims <- get('claims', process)
+    .p <- get('p', process)
+    .q <- get('q', process)
+    .zeta <- get('zeta', process)
+    .claims <- get('claims', process)
 
-    n <- nextn(maxreserve / interval + 1)
-    xi <- n * interval
+    .n <- nextn(maxreserve / interval + 1)
 
-    myseq <- seq(0, by = interval, length.out = n + 1)
+    .x <- seq(0, by = interval, length.out = .n + 1)
 
-    a <- diff(pexp(q = myseq, rate = myzeta))
-    b <- diff(sapply(myseq, myclaims$cdf.tailarea))
+    a <- diff(pexp(q = .x, rate = .zeta))
+    b <- diff(sapply(.x, .claims$cdf.tailarea))
 
     a.fft <- fft(a)
-    w <- Re(fft(myp * a.fft / (1 - myq * a.fft * fft(b)), inverse = TRUE) / n)
+    w <- Re(fft(.p * a.fft / (1 - .q * a.fft * fft(b)), inverse = TRUE) / .n)
 
-    myseq <- myseq[1:n]
+    .x <- .x[1:.n]
 
     if (use.splines) {
-        psi   <- splinefun(myseq, rev(cumsum(rev(w))))
-        psi.1 <- splinefun(myseq, w / (myzeta * myp * interval))
+        psi   <- splinefun(.x, rev(cumsum(rev(w))))
+        psi.1 <- splinefun(.x, w / (.zeta * .p * interval))
     } else {
-        psi   <- approxfun(myseq, rev(cumsum(rev(w))), method = 'linear', rule = 2)
-        psi.1 <- approxfun(myseq, w / (myzeta * myp * interval), method = 'linear', rule = 2)
+        psi   <- approxfun(.x, rev(cumsum(rev(w))), method = 'linear', rule = 2)
+        psi.1 <- approxfun(.x, w / (.zeta * .p * interval), method = 'linear', rule = 2)
     }
 
     return(
@@ -31,7 +30,7 @@ fftRuinprob <- function(process, interval, maxreserve, use.splines = FALSE) {
             compmethod  = 'fft',
             riskproc    = process,
             parameters  = list(interval = interval, maxreserve = maxreserve),
-            diagnostics = list(reserve = xi, w = w, n = n)
+            diagnostics = list(reserve = .n * interval, w = w, n = .n)
         )
     )
 }

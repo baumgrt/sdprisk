@@ -25,7 +25,7 @@ hypoexpVaru <- function(riskproc, ...) {
                            upper = .x.initial,
                            .prob = prob,
                            MoreArgs = list(f = .difffun, lower = 0))
-            return(unlist(.res['root',]))
+            return(unname(unlist(.res['root',])))
         }
     }
 
