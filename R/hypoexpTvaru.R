@@ -1,12 +1,12 @@
-hypoexpTvaru <- function(riskproc, type = c(), ...) {
+hypoexpTvaru <- function(alpha, riskproc) {
     .psi <- hypoexpRuinprob(riskproc)$psi
 
     .tvaru <- function(prob) {
-        .quant <- hypoexpVaru(prob, ...)
+        .quant <- hypoexpVaru(prob)
         return(
             rev(cumsum(rev(int.multi(f = .psi, nodes = c(.quant, Inf))))) / prob + .quant
         )
     }
-    
-return(.tvaru)
+
+    return(.tvaru)
 }

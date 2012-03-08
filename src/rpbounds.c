@@ -1,5 +1,5 @@
 #include <R.h>
-void rplimits(
+void rpbounds(
         double *h1l, double *h1u,
         double *h2l, double *h2u,
         double *q, int *num,
