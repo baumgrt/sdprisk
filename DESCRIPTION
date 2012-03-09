@@ -2,7 +2,6 @@ Package: sdprisk
 Type: Package
 Version: 0.9-050
 Date: 2012-03-07
-Type: Package
 Title: Measures of Risk for the Compound Poisson Risk Process with Diffusion
 Authors@R: c(person(given = 'Benjamin', family = 'Baumgartner',
                     email = 'benjamin.baumgartner@stat.unibe.ch',
@@ -22,4 +21,3 @@ Description: This package provides saddlepoint approximations to some measures
 License: AGPL-3
 Depends: R (>= 2.14.0)
 Imports: numDeriv, polynom, rootSolve
-# vim: ft=debcontrol tw=80 et
