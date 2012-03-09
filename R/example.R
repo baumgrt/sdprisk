@@ -12,9 +12,14 @@ for (filename in dir(pattern = "[^example].*\\.R")) {
 mylib <- paste('../src/rpbounds', .Platform$dynlib.ext, sep = '')
 mysrc <- paste('../src/rpbounds', '.c', sep = '')
 if (!file.exists(mylib) | file.info(mylib)$mtime < file.info(mysrc)$mtime) {
+    if (is.loaded('rpbounds')) {
+        dyn.unload(mylib)
+    }
     shell(paste('R CMD SHLIB', mysrc))
 }
-dyn.load(mylib)
+if (!is.loaded('rpbounds')) {
+    dyn.load(mylib)
+}
 
 ## Define a 'riskproc' object containing a compound Poisson risk process with
 ## diffusion with hypo-exponentially(1, 10) distributed claims, a premium rate
@@ -71,5 +76,7 @@ psi.b <- ruinprob(process = myprocess, method = 'bounds', type = 'richardson',
 
 ## Unload the library again (so that it can be recompiled in the meantime) and
 ## do some clean-up.
-dyn.unload(mylib)
+if (is.loaded('rpbounds')) {
+    dyn.unload(mylib)
+}
 rm(filename, mylib, mysrc)
