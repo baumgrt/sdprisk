@@ -7,37 +7,37 @@ saddlepointVaru <- function(process, type = 2) {
 
     switch(type,
            { # TYPE 1 (switching back and forth between the monetary domain and the frequency domain)
-            phi <- function(.x, .prob, .i) {
-                if (.i == 0) {
-                    return(stats::qexp(p = .prob, rate = .adjcoef, lower.tail = FALSE))
+            .phi <- function(x, prob, i) {
+                if (i == 0) {
+                    return(stats::qexp(p = prob, rate = .adjcoef, lower.tail = FALSE))
                 } else {
-                    .v <- .vx(.x, vmax = .adjcoef - .Machine$double.eps^(2/3))
-                    return(.x + (stats::qnorm(.prob)^2 - .zv(.v)^2) / (2 * .v))
+                    v <- .vx(x, vmax = .adjcoef - .Machine$double.eps^(2/3))
+                    return(x + (stats::qnorm(prob)^2 - .zv(v)^2) / (2 * v))
                 }
             }
             .varu <- function(prob, n = 4) {
                 for(i in 0:n) {
-                    x <- phi(x, .prob = prob, .i = i)
+                    x <- .phi(x, prob, i)
                 }
                 return(x)
             }
         },
         { # TYPE 2 (iteration in the frequency domain)
-            phi <- function(.v, .prob, .i) {
-                if (.i == 0) {
-                    return(.adjcoef * (1 + 1 / log(.prob)))
+            .phi <- function(v, prob, i) {
+                if (i == 0) {
+                    return(.adjcoef * (1 + 1 / log(prob)))
                 } else {
-                    if (.i == 1) {
-                        .div <- 2 * stats::qexp(p = .prob, rate = .adjcoef, lower.tail = FALSE)
+                    if (i == 1) {
+                        .div <- 2 * stats::qexp(p = prob, rate = .adjcoef, lower.tail = FALSE)
                     } else {
-                        .div <- 2 * .v * .KL.d2(.v)
+                        .div <- 2 * v * .KL.d2(v)
                     }
-                    return(.v + (stats::qnorm(.prob)^2 - .zv(.v)^2) / .div)
+                    return(v + (stats::qnorm(prob)^2 - .zv(v)^2) / .div)
                 }
             }
             .varu <- function(prob, n = 4) {
                 for(i in 0:n) {
-                    x <- phi(x, .prob = prob, .i = i)
+                    x <- .phi(x, prob, i)
                 }
                 return(structure(.KL.d1(x), saddlepoint = x))
             }

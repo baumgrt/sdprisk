@@ -43,14 +43,14 @@ psi <- ruinprob(process = myprocess, method = 'hypoexp')
 
 ## Use the other methods to compute an approximation to the probability of ruin.
 
-# psi.fft <- ruinprob(process = myprocess, method = 'fft',
-#                     interval = 0.01, maxreserve = 40.95)
-# 
-# psi.s <- ruinprob(process = myprocess, method = 'saddlepoint',
-#                   jensen.formula = FALSE)
-# 
-# psi.s.star <- ruinprob(process = myprocess, method = 'saddlepoint',
-#                        jensen.formula = TRUE)
+psi.fft <- ruinprob(process = myprocess, method = 'fft',
+                    interval = 0.01, maxreserve = 40.95)
+
+psi.s <- ruinprob(process = myprocess, method = 'saddlepoint',
+                  jensen.formula = FALSE)
+
+psi.s.star <- ruinprob(process = myprocess, method = 'saddlepoint',
+                       jensen.formula = TRUE)
 
 psi.b <- ruinprob(process = myprocess, method = 'bounds', type = 'richardson',
                   interval = 0.01, maxreserve = 10, use.splines = FALSE)

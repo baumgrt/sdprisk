@@ -73,7 +73,7 @@ riskproc <- function(claims, premium, freq, variance) {
 
     if (!(is.null(KL) | is.null(KL.d1) | is.null(KL.d2))) {
 
-        vx <- function(x, vmin = -1e+12, vmax) {
+        vx <- function(x, vmin = -1e+64, vmax) {
             sapply(x,
                    function(.x) {
                        stats::uniroot(function(.y){KL.d1(.y) - .x},

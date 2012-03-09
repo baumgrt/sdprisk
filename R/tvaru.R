@@ -1,9 +1,9 @@
-tvaru <- function(riskproc, method = c('saddlepoint', 'hypoexp'), ...) {
-    stopifnot(is.riskproc(eval(substitute(riskproc))))
+tvaru <- function(process, method = c('saddlepoint', 'hypoexp'), ...) {
+    stopifnot(is.riskproc(process))
     method <- match.arg(method)
 
     switch(method,
-        `saddlepoint` = saddlepointTvaru(riskproc = riskproc, ...),
-        `hypoexp`     = hypoexpTvaru(riskproc = riskproc, ...)
+        `saddlepoint` = saddlepointTvaru(process, ...),
+        `hypoexp`     = hypoexpTvaru(process, ...)
     )
 }
