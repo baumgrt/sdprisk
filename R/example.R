@@ -3,18 +3,24 @@
 # DATE: 2012-02-28, 16:50:05                                                   |
 #------------------------------------------------------------------------------;
 
+## Import every R file in this directory (except this file itself, of course).
 for (filename in dir(pattern = "[^example].*\\.R")) {
     source(filename)
 }
-rm(filename)
+
+## Compile the library if it is missing or out of date, then load it.
 mylib <- paste('../src/rpbounds', .Platform$dynlib.ext, sep = '')
 mysrc <- paste('../src/rpbounds', '.c', sep = '')
-if (!file.exists(mylib)) {
-    shell(paste('R CMD SHLIB -c', mysrc))
+if (!file.exists(mylib) | file.info(mylib)$mtime < file.info(mysrc)$mtime) {
+    shell(paste('R CMD SHLIB', mysrc))
 }
-rm(mysrc)
 dyn.load(mylib)
 
+## Define a 'riskproc' object containing a compound Poisson risk process with
+## diffusion with hypo-exponentially(1, 10) distributed claims, a premium rate
+## of 2, a claim frequency of 1 and a diffusion volatility of sqrt(0.4).  Note
+## that all objects necessary for the subsequent calculations are stored within
+## this 'riskproc' object.
 myprocess <- riskproc(
     claims   = claims(hypoexp = list(rates = c(1, 10))),
     premium  = 2,
@@ -22,17 +28,29 @@ myprocess <- riskproc(
     variance = 0.4
 )
 
+## Uncomment this in order to force 'boundsRuinprob()' to compute a rough
+## approximation to the integrated tail area distribution function.
 # myprocess$claims$cdf.tailarea <- NULL
 
-# psi <- ruinprob(process = myprocess, method = 'hypoexp')
-# psi.fft <- ruinprob(process = myprocess, method = 'fft', interval = 0.01, maxreserve = 40.95)
-# ruinprob(process = myprocess, method = 'saddlepoint', type = 'jensen', interval = 0.1, maxreserve = 10)
-# ruinprob(process = myprocess, method = 'saddlepoint', type = 'lugannani-rice', interval = 0.1, maxreserve = 10)
+## In case of hypo-exponentially distributed claim amounts, we are able to
+## compute the theoretical probability of ruin.  So this is the real deal!
+psi <- ruinprob(process = myprocess, method = 'hypoexp')
 
-# psi.b <- ruinprob(process = myprocess, method = 'bounds', interval = 0.01, maxreserve = 10,
-#                   type = 'richardson', use.splines = FALSE)
+## Use the other methods to compute an approximation to the probability of ruin.
 
-## Plot
+# psi.fft <- ruinprob(process = myprocess, method = 'fft',
+#                     interval = 0.01, maxreserve = 40.95)
+# 
+# psi.s <- ruinprob(process = myprocess, method = 'saddlepoint',
+#                   jensen.formula = FALSE)
+# 
+# psi.s.star <- ruinprob(process = myprocess, method = 'saddlepoint',
+#                        jensen.formula = TRUE)
+
+psi.b <- ruinprob(process = myprocess, method = 'bounds', type = 'richardson',
+                  interval = 0.01, maxreserve = 10, use.splines = FALSE)
+
+## Plot some stuff
 # par(mai = c(0.55, 0.55, 0.05, 0.05), las = 1)
 # plot(0, 0, type = 'n', ylim = c(0, 1), xlim = c(0, 2.5), main = NA, xlab = NA, ylab = NA)
 # 
@@ -51,5 +69,7 @@ myprocess <- riskproc(
 # 
 # box()
 
-# dyn.unload(mylib)
-# rm(mylib)
+## Unload the library again (so that it can be recompiled in the meantime) and
+## do some clean-up.
+dyn.unload(mylib)
+rm(filename, mylib, mysrc)
