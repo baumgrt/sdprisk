@@ -4,13 +4,13 @@
 #------------------------------------------------------------------------------;
 
 ## Import every R file in this directory (except this file itself, of course).
-for (filename in dir(pattern = "[^example].*\\.R")) {
-    source(filename)
+for (filename in dir(path = './R', pattern = "[^example].*\\.R")) {
+    source(paste('./R', filename, sep = '/'))
 }
 
 ## Compile the library if it is missing or out of date, then load it.
-mylib <- paste('../src/rpbounds', .Platform$dynlib.ext, sep = '')
-mysrc <- paste('../src/rpbounds', '.c', sep = '')
+mylib <- paste('./src/rpbounds', .Platform$dynlib.ext, sep = '')
+mysrc <- paste('./src/rpbounds', '.c', sep = '')
 if (!file.exists(mylib) | file.info(mylib)$mtime < file.info(mysrc)$mtime) {
     if (is.loaded('rpbounds')) {
         dyn.unload(mylib)
