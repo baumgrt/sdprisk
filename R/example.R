@@ -27,7 +27,7 @@ if (!is.loaded('rpbounds')) {
 ## that all objects necessary for the subsequent calculations are stored within
 ## this 'riskproc' object.
 myprocess <- riskproc(
-    claims   = claims(hypoexp = list(rates = c(1, 10))),
+    claims   = claiminfo(hypoexp = list(rates = c(1, 10))),
     premium  = 2,
     freq     = 1,
     variance = 0.4
