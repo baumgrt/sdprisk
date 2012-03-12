@@ -1,22 +1,10 @@
 claiminfo <- function(...) {
-    UseMethod('claiminfo')
-}
-
-claiminfo.riskproc <- function(x) {
-    return(get('claims', x))
-}
-
-claiminfo.claiminfo <- function(x) {
-    return(x)
-}
-
-claiminfo.default <- function(...) {
     arglist <- list(...)
 
-#     if (length(arglist) == 1 && is.riskproc(arglist[[1]])) {
-    If we have a riskproc object, just return its claiminfo part
-#         return(get('claims', arglist[[1]]))
-#     } else {
+    if (length(arglist) == 1 && is.riskproc(arglist[[1]])) {
+        ## If we have a riskproc object, just return its claiminfo part
+        return(get('claims', arglist[[1]]))
+    } else {
         if ("hypoexp" %in% names(arglist) && is.numeric(arglist$hypoexp$rates)) {
 
             arglist <- within(arglist, {
@@ -50,5 +38,5 @@ claiminfo.default <- function(...) {
         }
 
         return(structure(arglist, class = c('claiminfo', 'list')))
-#     }
+    }
 }
