@@ -6,11 +6,11 @@ citEntry(
         person("Benjamin", "Baumgartner"),
         person("Riccardo", "Gatto")
     ),
-#     journal = NA_character_,
-#     volume = NA_integer_,
-#     number = NA_integer_,
-#     year = NA_integer_,
-#     pages = NA_character_,
+    journal = NA_character_,
+    volume = NA_integer_,
+    number = NA_integer_,
+    year = NA_integer_,
+    pages = NA_character_,
     textVersion = "Baumgartner, B. and Gatto, R. (2012). Measures of risk based on the
     compound Poisson risk process with diffusion and efficient computational methods.
     To appear."
