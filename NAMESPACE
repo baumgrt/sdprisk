@@ -1,13 +1,15 @@
 import(stats)
 import(utils)
 
-import(numDeriv)
 import(polynom)
-import(rootSolve)
+importFrom(rootSolve, uniroot.all)
+importFrom(numDeriv, grad)
 
 useDynLib(sdprisk, rpbounds)
 
 S3method(mean, claiminfo)
+S3method(is.hypoexp, claiminfo)
+S3method(is.hypoexp, riskproc)
 
 export(adjcoef,
        claims,
