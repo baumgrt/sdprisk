@@ -58,7 +58,7 @@ saddlepointRuinprob <- function(process, jensen.formula = FALSE, normalize = FAL
             .zv.v <- .zv(v)
             # return(pnorm(.rv.v + log(.sv.v / (.rv.v * (1 - .v / (.p * .zeta)))) / .rv.v,
             #              lower.tail = FALSE))
-            return(pnorm(.zv.v - log(1 - .v / .zeta / .p) / .rv.v, lower.tail = FALSE))
+            return(pnorm(.zv.v - log(1 - v / .zeta / .p) / .rv.v, lower.tail = FALSE))
         }
     } else { # Lugannani and Rice (1980), Daniels (1954)
         .psi.v <- function(v) {
