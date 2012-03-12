@@ -3,10 +3,10 @@ ruinprob <- function(process, method = c('saddlepoint', 'fft', 'bounds', 'hypoex
     method <- match.arg(method)
 
     switch(method,
-        `saddlepoint` = saddlepointRuinprob(process = process, ...),
-        `fft`         = fftRuinprob(process = process, ...),
-        `bounds`      = boundsRuinprob(process = process, ...),
-        `hypoexp`     = hypoexpRuinprob(process = process),
-        `lundberg`    = lundbergRuinprob(process = process, ...)
+        `saddlepoint` = saddlepointRuinprob(process, ...),
+        `fft`         = fftRuinprob(process, ...),
+        `bounds`      = boundsRuinprob(process, ...),
+        `hypoexp`     = hypoexpRuinprob(process),
+        `lundberg`    = lundbergRuinprob(process, ...)
     )
 }

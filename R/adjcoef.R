@@ -12,12 +12,14 @@ adjcoef <- function(process) {
             .r <- attr(ruinprob(process, method = 'hypoexp'), 'diagnostics')$r
             .adjcoef <- min(Re(.r[which(Im(.r) == 0 & Re(.r) > 0)]))
         } else {
+            .freq <- get('freq', process)
+            .premium <- get('premium', process)
+            .variance <- get('variance', process)
+            .claims <- get('claims', process)
+            .mgfMaxAggregateLoss <-  function(.x) {
+                 .freq * .claims$mgf(.x) + 0.5 * .variance * .x^2 - .premium * .x - .freq
+            }
             try({
-                .mgfMaxAggregateLoss <-  function(.x) {
-                    with(process, {
-                         freq * claims$mgf(.x) + 0.5 * variance * .x^2 - premium * .x - freq
-                    })
-                }
                 # Find the largest root to get an upper bound of the interval
                 .adjcoef <- max(rootSolve::uniroot.all(
                     f     = .mgfMaxAggregateLoss,
@@ -38,8 +40,8 @@ adjcoef <- function(process) {
             }
         }
 
-        ## Now that we computed that thing, let us add it to the riskproc object supplied by
-        ## the user.  Attention: This modifies an object in the global environment!
+        ## Now that we computed the thing, let us add it to the riskproc object supplied by the user.
+        ## Attention: This modifies an object in the global environment!
         .process <- process
         .process$adjcoef <- .adjcoef
         assign(deparse(substitute(process)), .process, pos = globalenv())

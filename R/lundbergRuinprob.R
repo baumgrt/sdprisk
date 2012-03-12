@@ -1,4 +1,6 @@
 lundbergRuinprob <- function(process, use.factor = FALSE) {
+    stopifnot(is.logical(use.factor))
+
     .adjcoef <- adjcoef(process)
     if (is.null(.adjcoef)) {
         stop('Unable to compute the adjustment coefficient.')

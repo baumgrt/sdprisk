@@ -1,4 +1,5 @@
 boundsRuinprob <- function(process, interval, maxreserve, type = c("richardson", "standard"), use.splines = FALSE) {
+    stopifnot(is.numeric(interval), is.numeric(maxreserve), is.logical(use.splines))
     type <- match.arg(type)
 
     .p <- get('p', process)

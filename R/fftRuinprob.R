@@ -1,4 +1,6 @@
 fftRuinprob <- function(process, interval, maxreserve, use.splines = FALSE) {
+    stopifnot(is.numeric(interval), is.numeric(maxreserve), is.logical(use.splines))
+
     .p <- get('p', process)
     .q <- get('q', process)
     .zeta <- get('zeta', process)
