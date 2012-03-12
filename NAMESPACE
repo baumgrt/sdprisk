@@ -12,7 +12,7 @@ S3method(is.hypoexp, claiminfo)
 S3method(is.hypoexp, riskproc)
 
 export(adjcoef,
-       claims,
+       claiminfo,
        is.claiminfo,
        is.hypoexp,
        riskproc,
