@@ -3,7 +3,7 @@
 # DATE: 2012-02-28, 16:50:05                                                   |
 #------------------------------------------------------------------------------;
 
-## Import every R file in this directory (except this file itself, of course).
+## Import every R file in the directory 'R'
 for (filename in dir(path = './R', pattern = "[^example].*\\.R")) {
     source(paste('./R', filename, sep = '/'))
 }
@@ -15,7 +15,11 @@ if (!file.exists(mylib) | file.info(mylib)$mtime < file.info(mysrc)$mtime) {
     if (is.loaded('rpbounds')) {
         dyn.unload(mylib)
     }
-    shell(paste('R CMD SHLIB', mysrc))
+    if (.Platform$OS.type == 'windows') {
+        shell(paste('R CMD SHLIB', mysrc))
+    } else {
+        system(paste('R CMD SHLIB', mysrc))
+    }
 }
 if (!is.loaded('rpbounds')) {
     dyn.load(mylib)
