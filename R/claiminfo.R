@@ -1,4 +1,4 @@
-claims <- function(...) {
+claiminfo <- function(...) {
     arglist <- list(...)
 
     if ("hypoexp" %in% names(arglist) && is.numeric(arglist$hypoexp$rates)) {
