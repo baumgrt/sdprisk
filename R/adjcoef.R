@@ -1,4 +1,5 @@
 adjcoef <- function(process) {
+    stopifnot(is.riskproc(process))
     if ('adjcoef' %in% names(process)) {
         .adjcoef <- get('adjcoef', process)
     } else {
