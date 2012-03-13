@@ -31,7 +31,9 @@ fftRuinprob <- function(process, interval, maxreserve, use.splines = FALSE) {
             list(psi = psi, psi.1 = psi.1, psi.2 = function(x) { psi(x) - psi.1(x) }),
             compmethod  = 'fft',
             riskproc    = process,
-            parameters  = list(interval = interval, maxreserve = maxreserve),
+            parameters  = list(interval    = interval,
+                               maxreserve  = maxreserve,
+                               use.splines = use.splines),
             diagnostics = list(reserve = .n * interval, w = w, n = .n)
         )
     )
