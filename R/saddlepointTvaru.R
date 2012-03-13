@@ -12,8 +12,8 @@ saddlepointTvaru <- function(process, type = c('tail', 'density'), ...) {
     .varu    <- saddlepointVaru(process, type = 2)
 
     .tvaru <- switch(type,
-        tail = function(prob) {
-            .quant <- .varu(prob, n = 4)
+        tail = function(prob, n = 4) {
+            .quant <- .varu(prob, n)
             .intmin <- attr(.quant, 'saddlepoint')
             .quant <- as.vector(.quant)
             .aux <- lower.tri(x = matrix(1, .temp <- length(prob), .temp), diag = TRUE)
@@ -27,8 +27,8 @@ saddlepointTvaru <- function(process, type = c('tail', 'density'), ...) {
                 ) %*% .aux
             ) / prob + .quant
         },
-        density = function(prob) {
-            .quant <- .varu(prob, n = 4)
+        density = function(prob, n = 4) {
+            .quant <- .varu(prob, n)
             .intmin <- attr(.quant, 'saddlepoint')
             .quant <- as.vector(.quant)
             .aux <- lower.tri(x = matrix(1, .temp <- length(prob), .temp), diag = TRUE)

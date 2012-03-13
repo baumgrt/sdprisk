@@ -16,6 +16,7 @@ saddlepointVaru <- function(process, type = 2) {
                 }
             }
             .varu <- function(prob, n = 4) {
+                stopifnot(n >= 0)
                 for(i in 0:n) {
                     x <- .phi(x, prob, i)
                 }
@@ -36,6 +37,7 @@ saddlepointVaru <- function(process, type = 2) {
                 }
             }
             .varu <- function(prob, n = 4) {
+                stopifnot(n >= 0)
                 for(i in 0:n) {
                     x <- .phi(x, prob, i)
                 }
