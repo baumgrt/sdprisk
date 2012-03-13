@@ -1,6 +1,14 @@
 varu <- function(process, method = c('saddlepoint', 'hypoexp'), ...) {
     stopifnot(is.riskproc(process))
-    method <- match.arg(method)
+    if (missing(method)) {
+        if (is.hypoexp(process)) {
+            method <- 'hypoexp'
+        } else {
+            method <- 'saddlepoint'
+        }
+    } else {
+        method <- match.arg(method)
+    }
 
     switch(method,
         `saddlepoint` = saddlepointVaru(process, ...),
