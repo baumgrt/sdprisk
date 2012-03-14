@@ -12,7 +12,7 @@ saddlepointSensitivity <- function(process, ...) {
         return(-sqrt(.KL.d2(.v)) / stats::dnorm(.rv(.v)))
     }
     .tvaru.sens <- function(prob) {
-        return((.tvaru(prob) - .varu(prob)) / prob)
+        return((.varu(prob) - .tvaru(prob)) / prob)
     }
 
     return(list(varu.sens  = .varu.sens,
