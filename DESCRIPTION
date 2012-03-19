@@ -3,13 +3,15 @@ Type: Package
 Version: 0.9-050
 Date: 2012-03-07
 Title: Measures of Risk for the Compound Poisson Risk Process with Diffusion
-Authors@R: c(person(given = 'Benjamin', family = 'Baumgartner',
-                    email = 'benjamin.baumgartner@stat.unibe.ch',
-                    role = c('cre', 'aut')),
-             person(given = 'Riccardo', family = 'Gatto',
-                    email = 'gatto@stat.unibe.ch',
-                    role = c('aut', 'ths'))
-             )
+# Authors@R: c(person(given = 'Benjamin', family = 'Baumgartner',
+#                     email = 'benjamin.baumgartner@stat.unibe.ch',
+#                     role = c('cre', 'aut')),
+#              person(given = 'Riccardo', family = 'Gatto',
+#                     email = 'gatto@stat.unibe.ch',
+#                     role = c('aut', 'ths'))
+#              )
+Author: Benjamin Baumgartner, Riccardo Gatto
+Maintainer: Benjamin Baumgartner <benjamin.baumgartner@stat.unibe.ch>
 Description: This package provides saddlepoint approximations to some measures
     of risk based on the compound Poisson risk process that is perturbated by a
     Brownian motion. It also includes various approximation methods for the
