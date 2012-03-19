@@ -1,4 +1,4 @@
-phypoexp <- function(q, rate, lower.tail = TRUE, log.p = FALSE, tailarea = FALSE) {
+phypoexp <- function(q, rate = 1, lower.tail = TRUE, log.p = FALSE, tailarea = FALSE) {
     mycoef <- ratetoalpha(rate)
     if (tailarea) {
         mycoef <- mycoef / (rate * sum(1 / rate))
