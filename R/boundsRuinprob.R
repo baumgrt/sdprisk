@@ -1,6 +1,6 @@
-boundsRuinprob <- function(process, interval, maxreserve, type = c("richardson", "standard"), use.splines = FALSE) {
-    stopifnot(is.numeric(interval), is.numeric(maxreserve), is.logical(use.splines))
-    type <- match.arg(type)
+boundsRuinprob <- function(process, interval, maxreserve, richardson = TRUE, use.splines = FALSE) {
+    stopifnot(is.riskproc(process), is.numeric(interval), is.numeric(maxreserve),
+              is.logical(richardson), is.logical(use.splines))
 
     .p <- get('p', process)
     .q <- get('q', process)
@@ -56,7 +56,7 @@ boundsRuinprob <- function(process, interval, maxreserve, type = c("richardson",
     psi.x <- (rp$lowerbound + rp$upperbound) / 2
     diff1 <- -diff(psi.x) / (interval * .zeta * .p)
 
-    if (type == 'richardson') {
+    if (richardson) {
         diff3 <- -diff(psi.x, lag = 3) / (3 * interval * .zeta * .p)
         diff1 <- rowSums(cbind(
             c(1, rep.int( 9 / 8, .n - 3)) * diff1[1 - .n],

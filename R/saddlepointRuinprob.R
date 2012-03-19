@@ -1,5 +1,5 @@
-saddlepointRuinprob <- function(process, jensen.formula = FALSE, normalize = FALSE) {
-    stopifnot(is.logical(jensen.formula), is.logical(normalize))
+saddlepointRuinprob <- function(process, jensen = FALSE, normalize = FALSE) {
+    stopifnot(is.logical(jensen), is.logical(normalize))
 
     .p <- get('p', process)
     .q <- get('q', process)
@@ -19,7 +19,7 @@ saddlepointRuinprob <- function(process, jensen.formula = FALSE, normalize = FAL
 
     .epsilon <- .Machine$double.eps^(2/3)
 
-    if (!jensen.formula && normalize) {
+    if (!jensen && normalize) {
         .corrconst <- integrate(
             f = function(.v) {
                 # exp(.KL(.v) - .v * .KL.d1(.v)) * .KL.d2(.v) / sqrt(2 * pi * .KL.d2(.v))
@@ -39,7 +39,7 @@ saddlepointRuinprob <- function(process, jensen.formula = FALSE, normalize = FAL
         .corrconst <- 1
     }
 
-    if (jensen.formula) { ## Jensen (1992)
+    if (jensen) { ## Jensen (1992)
         .psi.v <- function(v) {
             return(pnorm(.zv(v), lower.tail = FALSE))
         }
@@ -90,7 +90,7 @@ saddlepointRuinprob <- function(process, jensen.formula = FALSE, normalize = FAL
     .psi.1 <- function(x) {
         ok <- which(x > .epsilon)
         .v <- .vx(x[ok], vmax = .adjcoef - .epsilon)
-        if (jensen.formula) {
+        if (jensen) {
             res <- rep.int(0, length(x))
         } else {
             res <- rep.int(1, length(x))
@@ -102,7 +102,7 @@ saddlepointRuinprob <- function(process, jensen.formula = FALSE, normalize = FAL
     .psi.2 <- function(x) {
         ok <- which(x > .epsilon)
         .v <- .vx(x[ok], vmax = .adjcoef - .epsilon)
-        if (jensen.formula) {
+        if (jensen) {
             res <- rep.int(1, length(x))
         } else {
             res <- rep.int(0, length(x))
@@ -116,7 +116,7 @@ saddlepointRuinprob <- function(process, jensen.formula = FALSE, normalize = FAL
             list(psi = .psi, psi.1 = .psi.1, psi.2 = .psi.2),
             compmethod  = 'saddlepoint',
             riskproc    = process,
-            parameters  = list(jensen.formula = jensen.formula,
+            parameters  = list(jensen = jensen,
                                normalize = normalize),
             diagnostics = list(psi.v = .psi.v,
                                psi.1.v = .psi.1.v,
@@ -124,5 +124,4 @@ saddlepointRuinprob <- function(process, jensen.formula = FALSE, normalize = FAL
                                corrconst = .corrconst)
         )
     )
-
 }

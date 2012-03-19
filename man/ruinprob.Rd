@@ -1,70 +1,59 @@
 \name{ruinprob}
 \alias{ruinprob}
-%- Also NEED an '\alias' for EACH other topic documented here.
-\title{
-%%  ~~function to do ... ~~
-}
+\alias{boundsRuinprob}
+\alias{fftRuinprob}
+\alias{hypoexpRuinprob}
+\alias{saddlepointRuinprob}
+
+\title{Calculation or Approximation of the Probability of Ruin}
+
 \description{
-%%  ~~ A concise (1-5 lines) description of what the function does. ~~
 }
+
 \usage{
 ruinprob(process, method = c("saddlepoint", "fft", "bounds", "hypoexp", "lundberg"), ...)
-}
-%- maybe also 'usage' for other objects documented here.
-\arguments{
-  \item{process}{
-%%     ~~Describe \code{process} here~~
-}
-  \item{method}{
-%%     ~~Describe \code{method} here~~
-}
-  \item{\dots}{
-%%     ~~Describe \code{\dots} here~~
-}
-}
-\details{
-%%  ~~ If necessary, more details than the description above ~~
-}
-\value{
-%%  ~Describe the value returned
-%%  If it is a LIST, use
-%%  \item{comp1 }{Description of 'comp1'}
-%%  \item{comp2 }{Description of 'comp2'}
-%% ...
-}
-\references{
-%% ~put references to the literature/web site here ~
-}
-\author{
-%%  ~~who you are~~
-}
-\note{
-%%  ~~further notes~~
+boundsRuinprob(process, interval, maxreserve, richardson = TRUE, use.splines = FALSE)
+fftRuinprob(process, interval, maxreserve, use.splines = FALSE)
+hypoexpRuinprob(process)
+saddlepointRuinprob(process, jensen = FALSE, normalize = FALSE)
 }
 
-%% ~Make other sections like Warning with \section{Warning }{....} ~
+\arguments{
+  \item{process}{a \link{riskproc} object.}
+  \item{method}{character string indicating the method used for approximation or calculation.}
+  \item{interval}{interval width for the discretization of the claim distribution.}
+  \item{maxreserve}{maximal value of the initial reserve for which the approximation can be
+      calculated.}
+  \item{richardson}{logical; if \code{TRUE}, Richardson extrapolation is used for the
+      approximation of the probability of ruin due to oscillation.}
+  \item{use.splines}{logical; if \code{TRUE}, a cubic spline interpolation is used instead of
+      step functions.}
+  \item{jensen}{logical; if \code{TRUE}, the formulae of Jensen (1992) are used instead of the
+      ones by Lugannani and Rice (1980) and Daniels (1954) (see references).}
+  \item{normalize}{logical; if \code{TRUE}, the saddlepoint approximation to the density is
+      re-normalized such that it integrates to 1. Only used if \code{jensen} is \code{FALSE}.}
+  \item{\dots}{further arguments that are passed on to \code{boundsRuinprob},
+      \code{fftRuinprob}, \code{hypoexpRuinprob} or \code{saddlepointRuinprob}, depending on
+      the value of \code{method}.}
+}
+
+\details{
+}
+
+\value{
+    \item{psi}
+    \item{psi.1}
+    \item{psi.2}
+    \item{\dots}
+}
+
+\note{
+}
 
 \seealso{
-%% ~~objects to See Also as \code{\link{help}}, ~~~
 }
-\examples{
-##---- Should be DIRECTLY executable !! ----
-##-- ==>  Define data, use random,
-##--	or do  help(data=index)  for the standard data sets.
 
-## The function is currently defined as
-function (process, method = c("saddlepoint", "fft", "bounds", 
-    "hypoexp", "lundberg"), ...) 
-{
-    stopifnot(is.riskproc(process))
-    method <- match.arg(method)
-    switch(method, saddlepoint = saddlepointRuinprob(process, 
-        ...), fft = fftRuinprob(process, ...), bounds = boundsRuinprob(process, 
-        ...), hypoexp = hypoexpRuinprob(process), lundberg = lundbergRuinprob(process, 
-        ...))
-  }
+\examples{
 }
-% Add one or more standard keywords, see file 'KEYWORDS' in the
-% R documentation directory.
+
 \keyword{ ~kwd1 }
-\keyword{ ~kwd2 }% __ONLY ONE__ keyword per line
