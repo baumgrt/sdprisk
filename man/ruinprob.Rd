@@ -41,10 +41,10 @@ saddlepointRuinprob(process, jensen = FALSE, normalize = FALSE)
 }
 
 \value{
-    \item{psi}
-    \item{psi.1}
-    \item{psi.2}
-    \item{\dots}
+    \item{psi}{}
+    \item{psi.1}{}
+    \item{psi.2}{}
+    \item{\dots}{}
 }
 
 \note{
