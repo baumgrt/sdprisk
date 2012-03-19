@@ -13,7 +13,7 @@
 \usage{
 ruinprob(process, method = c("saddlepoint", "fft", "bounds", "hypoexp", "lundberg"), ...)
 boundsRuinprob(process, interval, maxreserve, richardson = TRUE, use.splines = FALSE)
-fftRuinprob(process, interval, maxreserve, use.splines = FALSE)
+fftRuinprob(process, interval, maxreserve, n, use.splines = FALSE)
 hypoexpRuinprob(process)
 saddlepointRuinprob(process, jensen = FALSE, normalize = FALSE)
 }
