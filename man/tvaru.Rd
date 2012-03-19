@@ -15,10 +15,11 @@ saddlepointTvaru(process, type = c("tail", "density"), ...)
 }
 
 \arguments{
-  \item{process}{a }
-  \item{method}{}
-  \item{type}{}
-  \item{\dots}{further arguments that are passed on to \code{\link{saddlepointRuinprob}}.}
+  \item{process}{a \link{riskproc} object.}
+  \item{method}{character string indicating the calculation or approximation method.}
+  \item{type}{character string indicating which function is to be used for the approximation.}
+  \item{\dots}{further arguments that are passed on to \code{\link{saddlepointRuinprob}},
+      depending on the value of \code{method}.}
 }
 
 \details{

@@ -15,9 +15,9 @@ saddlepointSensitivity(process, ...)
 }
 
 \arguments{
-  \item{process}{}
-  \item{method}{}
-  \item{\dots}{}
+  \item{process}{a \link{riskproc} object.}
+  \item{method}{character string indicating the calculation or approximation method.}
+  \item{\dots}{further arguments that are passed on to \code{\link{saddlepointTvaru}}.}
 }
 
 \details{

@@ -24,6 +24,7 @@ saddlepointRuinprob(process, jensen = FALSE, normalize = FALSE)
   \item{interval}{interval width for the discretization of the claim distribution.}
   \item{maxreserve}{maximal value of the initial reserve for which the approximation can be
       calculated.}
+  \item{n}{Length of the probability vectors resulting from the discretization.}
   \item{richardson}{logical; if \code{TRUE}, Richardson extrapolation is used for the
       approximation of the probability of ruin due to oscillation.}
   \item{use.splines}{logical; if \code{TRUE}, a cubic spline interpolation is used instead of
