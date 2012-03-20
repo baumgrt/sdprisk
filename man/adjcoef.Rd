@@ -25,7 +25,7 @@ adjcoef(process)
 
 \value{
     The adjustment coefficient of the risk process represented by
-    \code{riskproc}.
+    \code{process}.
 
     If \code{process} already contains the adjustment coefficient -- regardless
     of whether it has originally been supplied at the time of construction or of

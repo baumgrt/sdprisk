@@ -23,7 +23,7 @@ saddlepointRuinprob(process, jensen = FALSE, normalize = FALSE)
 }
 
 \arguments{
-  \item{process}{a \link{riskproc} object.}
+  \item{process}{a \code{"riskproc"} object.}
   \item{method}{character string indicating the method used for approximation or
       calculation.}
   \item{interval}{interval width for the discretization of the claim
@@ -35,9 +35,9 @@ saddlepointRuinprob(process, jensen = FALSE, normalize = FALSE)
       for the approximation of the probability of ruin due to oscillation.}
   \item{use.splines}{logical; if \code{TRUE}, a cubic spline interpolation is
       used instead of step functions.}
-  \item{jensen}{logical; if \code{TRUE}, the formulae of Jensen (1992) are used
-      instead of the ones by Lugannani and Rice (1980) and Daniels (1954) (see
-      references).}
+  \item{jensen}{logical; if \code{TRUE}, the formulae of \cite{Jensen (1992)}
+      are used instead of the ones by \cite{Lugannani and Rice (1980)} and
+      \cite{Daniels (1954)} (see references).}
   \item{normalize}{logical; if \code{TRUE}, the saddlepoint approximation to the
       density is re-normalized such that it integrates to 1; only used if
       \code{jensen} is \code{FALSE}.}

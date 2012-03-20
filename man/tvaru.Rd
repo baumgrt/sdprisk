@@ -6,9 +6,10 @@
 \title{Tail Value at Ruin}
 
 \description{
-    The tail value at ruin for a given probability level \eqn{\epsilon} is
-    defined as the conditional expectation of the maximal aggregate loss given
-    that it is above the value at ruin of level \eqn{\epsilon}.
+    The tail value at ruin for a given probability level
+    \eqn{\varepsilon}{\epsilon} is defined as the conditional expectation of the
+    maximal aggregate loss given that it is above the value at ruin of level
+    \eqn{\varepsilon}{\epsilon}.
 }
 
 \usage{
@@ -18,7 +19,7 @@ saddlepointTvaru(process, type = c("tail", "density"), ...)
 }
 
 \arguments{
-  \item{process}{a \link{riskproc} object.}
+  \item{process}{a \code{"riskproc"} object.}
   \item{method}{character string indicating the calculation or approximation
       method.}
   \item{type}{character string indicating which function is to be used for the

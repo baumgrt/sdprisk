@@ -16,7 +16,7 @@ is.hypoexp(x)
 }
 
 \arguments{
-    \item{x}{An R object}
+    \item{x}{An \R object}
     \item{\dots}{various objects determining the individual claim amount
         distribution. Refer to the details section.}
 }
@@ -37,7 +37,7 @@ is.hypoexp(x)
     \code{is.hypoexp} returns \code{TRUE} if \code{x} is a \code{"claiminfo"}
     object describing hypo-exponentially distributed individual claim amounts
     (see \link{dhypoexp}), and \code{FALSE} otherwise.  If \code{x} is a
-    \code{"\link{riskproc}"} object, the function is applied to the
+    \code{\link{riskproc}} object, the function is applied to the
     \code{"claiminfo"} object contained within it.
 }
 

@@ -6,10 +6,11 @@
 \title{Value at Ruin}
 
 \description{
-    The value at ruin at a given probability level \eqn{\epsilon} is defined as
-    the minimal capital that is required in order to have a ruin probability of
-    at most \eqn{\epsilon}.  This is equivalent to the
-    \eqn{(1-\epsilon)}-quantile of the maximal aggregate loss.
+    The value at ruin at a given probability level \eqn{\varepsilon}{\epsilon}
+    is defined as the minimal capital that is required in order to have a ruin
+    probability of at most \eqn{\varepsilon}{\epsilon}.  This is equivalent to
+    the \eqn{(1-\varepsilon)}{(1-\epsilon)}-quantile of the maximal aggregate
+    loss.
 }
 
 \usage{
@@ -19,7 +20,7 @@ saddlepointVaru(process, type = 2)
 }
 
 \arguments{
-  \item{process}{a \link{riskproc} object.}
+  \item{process}{a \code{"riskproc"} object.}
   \item{method}{character string indicating the calculation or approximation
       method.}
   \item{type}{number indicating the type of approximation; possible choices are
@@ -38,12 +39,12 @@ saddlepointVaru(process, type = 2)
 
     \code{saddlepointVaru} uses saddlepoint techniques for the approximation of
     the value at ruin, more specifically, the inversion algorithms provided by
-    Wang (1995).  The first one (\code{type = 1}) is only given for completeness
-    (or comparison purposes), because, due to repeatedly switching back and
-    forth between the monetary domain the frequency (saddlepoint) domain, it is
-    much slower than the second one (\code{type = 2}), which is performed
-    entirely in the frequency domain.  Refer to the references given below for
-    more details.
+    \cite{Wang (1995)}.  The first one (\code{type = 1}) is only given for
+    completeness (or comparison purposes), because, due to repeatedly switching
+    back and forth between the monetary domain the frequency (saddlepoint)
+    domain, it is much slower than the second one (\code{type = 2}), which is
+    performed entirely in the frequency domain.  Refer to the references given
+    below for more details.
 }
 
 \value{
@@ -56,9 +57,8 @@ saddlepointVaru(process, type = 2)
 }
 
 \references{
-    Wang, Suojin (1995). \emph{One-Step Saddlepoint Approximations for
-    Quantiles}. Computational Statistics and Data Analysis \bold{20}(1), pp.
-    65--74.
+    Wang, Suojin (1995) One-Step Saddlepoint Approximations for Quantiles.
+    \emph{Computational Statistics and Data Analysis} \bold{20}(1), pp. 65--74.
 }
 
 \note{

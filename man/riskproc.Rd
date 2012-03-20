@@ -5,7 +5,7 @@
 \title{Compound Poisson Risk Process with Diffusion}
 
 \description{
-    Creates an R object representing a compound Poisson risk process with
+    Creates an \R object representing a compound Poisson risk process with
     Gaussian diffusion, which contains some or all information necessary for
     further processing.
 }
@@ -21,7 +21,7 @@ is.riskproc(x)
   \item{freq}{claim frequency.}
   \item{variance}{squared volatility of the Wiener component; currently only
       implemented for \code{variance > 0}.}
-  \item{x}{an R object.}
+  \item{x}{an \R object.}
 }
 
 \details{
