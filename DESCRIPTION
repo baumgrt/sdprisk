@@ -1,6 +1,6 @@
 Package: sdprisk
 Type: Package
-Version: 0.9-050
+Version: 1.0-099
 Date: 2012-03-07
 Title: Measures of Risk for the Compound Poisson Risk Process with Diffusion
 Author: Benjamin Baumgartner, Riccardo Gatto
