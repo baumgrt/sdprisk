@@ -49,7 +49,8 @@ mgfhypoexp(x, rate = 1, difforder = 0)
 }
 
 \references{
-    To be completed.
+    Neuts, M. F. (1981)  \emph{Matrix-Geometric Solutions in Stochastic Models:
+    An Algorithmic Approach}, reprinted and corrected.
 }
 
 \note{

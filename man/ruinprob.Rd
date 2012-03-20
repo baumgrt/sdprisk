@@ -15,7 +15,7 @@
 }
 
 \usage{
-ruinprob(process, method = c("saddlepoint", "fft", "bounds", "hypoexp", "lundberg"), ...)
+ruinprob(process, method = c("saddlepoint", "fft", "bounds", "hypoexp", "lundberg"), \dots)
 boundsRuinprob(process, interval, maxreserve, richardson = TRUE, use.splines = FALSE)
 fftRuinprob(process, interval, maxreserve, n, use.splines = FALSE)
 hypoexpRuinprob(process)
@@ -58,6 +58,22 @@ saddlepointRuinprob(process, jensen = FALSE, normalize = FALSE)
     \item{psi.2}{the probability of ruin due to a claim (as a function of the
         initial reserve).}
     \item{\dots}{}
+}
+
+\references{
+    Daniels, H. E. (1954)  Saddlepoint Approximations in Statistics.
+    \emph{Annals of Mathematical Statistics} \bold{25}(4), pp. 631--650.
+
+    Gatto, R. and Mosimann, M. (2012)  Four Approaches to Compute the
+    Probability of Ruin in the Compound Poisson Risk Process with Diffusion.
+    \emph{Mathematical and Computer Modelling} \bold{55}(3--4), pp. 1169--1185
+
+    Jensen, J. L. (1992)  The Modified Signed Likelihood Statistic and
+    Saddlepoint Approximations.  \emph{Biometrika} \bold{79}(4), pp. 693--703.
+
+    Lugannani, R. and Rice, S. (1980)  Saddle Point Approximation for the
+    Distribution of the Sum of Independent Random Variables.  \emph{Advances in
+    Applied Probability} \bold{12}(2), pp. 475--490.
 }
 
 \note{
