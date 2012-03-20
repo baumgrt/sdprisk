@@ -40,7 +40,7 @@ adjcoef(process)
     is modified in the global environment such that it contains the adjustment
     coefficient (as a list element named \code{"adjcoef"}).  The rationale
     behind this is avoiding repeated calculations, because other functions, such
-    as \code{\link{tvar}}, may require the adjustment coefficient.
+    as \code{\link{tvaru}}, may require the adjustment coefficient.
 }
 
 \references{}
