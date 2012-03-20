@@ -50,13 +50,11 @@ psi <- ruinprob(process = myprocess, method = 'hypoexp')
 psi.fft <- ruinprob(process = myprocess, method = 'fft',
                     interval = 0.01, maxreserve = 40.96)
 
-psi.s <- ruinprob(process = myprocess, method = 'saddlepoint',
-                  jensen.formula = FALSE)
+psi.s <- ruinprob(process = myprocess, method = 'saddlepoint', jensen = FALSE)
 
-psi.s.star <- ruinprob(process = myprocess, method = 'saddlepoint',
-                       jensen.formula = TRUE)
+psi.s.star <- ruinprob(process = myprocess, method = 'saddlepoint', jensen = TRUE)
 
-psi.b <- ruinprob(process = myprocess, method = 'bounds', type = 'richardson',
+psi.b <- ruinprob(process = myprocess, method = 'bounds', richardson = TRUE,
                   interval = 0.01, maxreserve = 10, use.splines = FALSE)
 
 ## Plot some stuff
