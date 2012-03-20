@@ -6,6 +6,8 @@
 \title{Sensitivity of the Value and Tail Value at Ruin}
 
 \description{
+    The sensitivities of both the value and the tail value at ruin are defined
+    as their respective derivatives with respect to the probability level.
 }
 
 \usage{
@@ -15,20 +17,20 @@ saddlepointSensitivity(process, ...)
 }
 
 \arguments{
-  \item{process}{a \link{riskproc} object.}
-  \item{method}{character string indicating the calculation or approximation method.}
-  \item{\dots}{further arguments that are passed on to \code{\link{saddlepointTvaru}}.}
+    \item{process}{a \link{riskproc} object.}
+    \item{method}{character string indicating the calculation or approximation
+        method.}
+    \item{\dots}{further arguments that are passed on to
+        \code{\link{saddlepointTvaru}}.}
 }
 
 \details{
 }
 
 \value{
-%%  ~Describe the value returned
-%%  If it is a LIST, use
-%%  \item{comp1 }{Description of 'comp1'}
-%%  \item{comp2 }{Description of 'comp2'}
-%% ...
+    \item{varu}{a function returning the sensitivity of the value at ruin.}
+    \item{tvaru}{a function returning the sensitivity of the tail value at
+        ruin.}
 }
 
 \references{
@@ -39,7 +41,11 @@ saddlepointSensitivity(process, ...)
 
 \seealso{
 }
+
 \examples{
 }
 
-\keyword{ ~kwd1 }
+\keyword{models}
+\keyword{univar}
+
+% vim: ft=rhelp tw=80

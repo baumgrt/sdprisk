@@ -17,7 +17,8 @@ is.hypoexp(x)
 
 \arguments{
     \item{x}{An R object}
-    \item{\dots}{\dots (see Details section)}
+    \item{\dots}{various objects determining the individual claim amount
+        distribution. Refer to the details section.}
 }
 
 \details{
@@ -27,17 +28,18 @@ is.hypoexp(x)
 }
 
 \value{
-    \code{is.claiminfo} returns \code{TRUE} if \code{x} is a \code{"claiminfo"} object, and
-    \code{FALSE} otherwise.
+    \code{claiminfo} returns an object of the class \code{"claiminfo"} (see
+    details section).
 
-    \code{is.hypoexp} returns \code{TRUE} if \code{x} is a \code{"claiminfo"} object
-    describing hypo-exponentially distributed individual claim amounts (see \link{dhypoexp}),
-    and \code{FALSE} otherwise.  If \code{x} is a \code{"\link{riskproc}"} object, the
-    function is applied to the \code{"claiminfo"} object contained within it.
+    \code{is.claiminfo} returns \code{TRUE} if \code{x} is a \code{"claiminfo"}
+    object, and \code{FALSE} otherwise.
 
-    \code{claiminfo} returns an object of the class \code{"claiminfo"} (see Details section).
+    \code{is.hypoexp} returns \code{TRUE} if \code{x} is a \code{"claiminfo"}
+    object describing hypo-exponentially distributed individual claim amounts
+    (see \link{dhypoexp}), and \code{FALSE} otherwise.  If \code{x} is a
+    \code{"\link{riskproc}"} object, the function is applied to the
+    \code{"claiminfo"} object contained within it.
 }
-
 
 \note{
 }
@@ -56,3 +58,5 @@ claiminfo(hypoexp = list(rates = c(1, 10)))
 \keyword{distribution}
 \keyword{models}
 \keyword{utilities}
+
+% vim: ft=rhelp tw=80

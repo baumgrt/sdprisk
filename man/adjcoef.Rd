@@ -2,48 +2,52 @@
 \alias{adjcoef}
 
 \title{Adjustment Coefficient}
-\description{Computes the adjustment coefficient of a risk process}
+
+\description{
+    Computes the adjustment coefficient of a risk process with Gaussian
+    diffusion.
+}
 
 \usage{
 adjcoef(process)
 }
 
 \arguments{
-  \item{process}{An object of the class \code{"riskproc"} either containing the
-      moment-generating function of the individual claim amounts (list element
-      named \code{"mgf"}) in its \code{"claiminfo"} part or with a
-      \code{"claiminfo"} part or with hypo-exponentially distrubuted claim
-      amounts (see \code{\link{claiminfo}} on how to construct this).}
+  \item{process}{An object of the class \code{"riskproc"}.}
 }
 
-\details{}
+\details{
+    The moment-generating function of the individual claim amounts is required
+    to be contained within the \code{"claiminfo"} element of \code{process} (see
+    \code{\link{claiminfo}}).  The only exception to this is the case of
+    hypo-exponentially distributed claim amounts.
+}
 
 \value{
-    If the \code{\link{riskproc}} object \code{process} supplied as argument
-    contains enough information (see the details section), the adjustment
-    coefficient associated with the risk process that it describes is returned.
-    In addition, the object that has been passed as \code{process} argument is
-    modified in the global environment such that it contains the adjustment
-    coefficient (as a list element named \code{"adjcoef"}).
+    The adjustment coefficient of the risk process represented by
+    \code{riskproc}.
 
-    If the object passed as \code{process} argument already contains information
-    about the adjustment coefficient -- regardless of whether it has originally
-    been supplied at the time of construction or it has stems from a previous
-    run --, then this value is returned without repeating the computation.  By
-    manually removing the list element \code{"adjcoef"} of \code{process} or
-    setting it to \code{NULL}, re-computation can be forced.
-    
-    If \code{process} does not contain enough information to compute the
-    adjustment coefficient, the computation is \code{\link[base]{stop}}ped.
+    If \code{process} already contains the adjustment coefficient -- regardless
+    of whether it has originally been supplied at the time of construction or of
+    whether it stems from a previous run --, then this value is returned without
+    repeating the computation.  Re-computation can be forced by manually
+    removing the list element \code{"adjcoef"} of \code{process} or setting it
+    to \code{NULL}.
+}
+
+\note{
+    As a side effect, the object that has been passed as \code{process} argument
+    is modified in the global environment such that it contains the adjustment
+    coefficient (as a list element named \code{"adjcoef"}).  The rationale
+    behind this is avoiding repeated calculations, because other functions, such
+    as \code{\link{tvar}}, may require the adjustment coefficient.
 }
 
 \references{}
 
-\note{}
-
 \seealso{
-    \code{\link{riskproc}},
-    \code{\link{claiminfo}} 
+    \code{\link{riskproc}} and \code{\link{claiminfo}} for more details on how
+    to provide the information necessary to compute the adjustment coefficient.
 }
 
 \examples{
@@ -62,7 +66,6 @@ adjcoef(myprocess)
 myprocess$adjcoef
 }
 
-\keyword{ ~kwd1 }
-\keyword{ ~kwd2 }
+\keyword{utilities}
 
 % vim: ft=rhelp tw=80
