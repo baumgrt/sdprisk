@@ -10,7 +10,7 @@
 }
 
 \usage{
-claiminfo(...)
+claiminfo(\dots)
 is.claiminfo(x)
 is.hypoexp(x)
 }
