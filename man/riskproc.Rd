@@ -38,9 +38,6 @@ is.riskproc(x)
     object, and \code{FALSE} otherwise.
 }
 
-\note{
-}
-
 \seealso{
     \code{\link{claiminfo}} for more details about passing on information about
     the distribution of the individual claim amounts.

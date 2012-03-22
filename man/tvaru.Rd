@@ -49,18 +49,17 @@ saddlepointTvaru(process, type = c("tail", "density"), ...)
 }
 
 \value{
-}
+    A function returning the tail value at ruin of a given probability level is
+    returned.
 
-\references{
-}
-
-\note{
+    If \code{method = "saddlepoint"} or if \code{saddlepointTvaru} is used, the
+    returned function has an additional second argument giving the number of
+    iterations used for the approximation of the value at ruin (i. e., the lower
+    integration limit), see \code{\link{varu}}.
 }
 
 \seealso{
-}
-
-\examples{
+    \code{\link{varu}}
 }
 
 \keyword{models}

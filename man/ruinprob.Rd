@@ -76,13 +76,8 @@ saddlepointRuinprob(process, jensen = FALSE, normalize = FALSE)
     Applied Probability} \bold{12}(2), pp. 475--490.
 }
 
-\note{
-}
-
 \seealso{
-}
-
-\examples{
+    \code{\link{riskproc}}, \code{\link{claiminfo}}
 }
 
 \keyword{models}

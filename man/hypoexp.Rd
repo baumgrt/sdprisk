@@ -46,6 +46,10 @@ mgfhypoexp(x, rate = 1, difforder = 0)
 }
 
 \value{
+    \code{dhypoexp} gives the density, \code{phypoexp} gives the distribution
+    function (or the integrated tail area distribution function),
+    \code{rhypoexp} generates random deviates and \code{mgfhypoexp} gives the
+    moment-generating function (or its derivative up to the second order)
 }
 
 \references{

@@ -43,8 +43,6 @@ adjcoef(process)
     as \code{\link{tvaru}}, may require the adjustment coefficient.
 }
 
-\references{}
-
 \seealso{
     \code{\link{riskproc}} and \code{\link{claiminfo}} for more details on how
     to provide the information necessary to compute the adjustment coefficient.

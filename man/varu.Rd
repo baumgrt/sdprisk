@@ -48,7 +48,7 @@ saddlepointVaru(process, type = 2)
 }
 
 \value{
-    A function returning the value of ruin of a given probability level is
+    A function returning the value at ruin of a given probability level is
     returned.
 
     If \code{method = "saddlepoint"} or if \code{saddlepointVaru} is used, the
@@ -60,14 +60,6 @@ saddlepointVaru(process, type = 2)
     Wang, Suojin (1995) One-Step Saddlepoint Approximations for Quantiles.
     \emph{Computational Statistics and Data Analysis} \bold{20}(1), pp. 65--74.
 }
-
-\note{
-}
-
-\seealso{
-}
-
-\examples{}
 
 \keyword{models}
 \keyword{univar}

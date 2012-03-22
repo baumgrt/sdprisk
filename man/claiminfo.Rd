@@ -24,7 +24,10 @@ is.hypoexp(x)
 \details{
     Typicall usages are:
 \preformatted{
+claiminfo(mgf, mgf.d1, mgf.d2, pdf, cdf, mean)
 }
+
+To be completed.
 }
 
 \value{
@@ -42,9 +45,11 @@ is.hypoexp(x)
 }
 
 \note{
+    To be completed.
 }
 
 \seealso{
+    \code{\link{riskproc}}
 }
 
 \examples{

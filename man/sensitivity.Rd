@@ -24,25 +24,10 @@ saddlepointSensitivity(process, ...)
         \code{\link{saddlepointTvaru}}.}
 }
 
-\details{
-}
-
 \value{
     \item{varu}{a function returning the sensitivity of the value at ruin.}
     \item{tvaru}{a function returning the sensitivity of the tail value at
         ruin.}
-}
-
-\references{
-}
-
-\note{
-}
-
-\seealso{
-}
-
-\examples{
 }
 
 \keyword{models}
