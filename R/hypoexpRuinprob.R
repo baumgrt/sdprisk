@@ -10,19 +10,19 @@ hypoexpRuinprob <- function(process) {
     .rates <- get('hypoexp', .claims)$rates
     .mu <- mean(.claims)
 
-    mypoly.factors <- polynom::as.polylist(
-        lapply(.rates, function(arg) { c(arg, -1) })
+    mypoly.factors <- PolynomF::as.polylist(
+        lapply(.rates, function(.arg) { c(.arg, -1) })
     )
 
-    mypoly.rhs <- .mu * polynom::polynomial(c(.zeta, -1)) * prod(mypoly.factors)
-    mypoly.lhs <- .zeta * .q * sum(polynom::as.polylist(lapply(
+    mypoly.rhs <- .mu * PolynomF::polynom(c(.zeta, -1)) * prod(mypoly.factors)
+    mypoly.lhs <- .zeta * .q * sum(PolynomF::as.polylist(lapply(
         seq.int(along.with = mypoly.factors),
         function(.index) {
             .coef[.index] * prod(mypoly.factors[-.index])
         }
     )))
 
-    .r <- polynom:::solve.polynomial(mypoly.lhs - mypoly.rhs)
+    .r <- PolynomF:::solve.polynom(mypoly.lhs - mypoly.rhs)
 
     .const <- solve(
         a = rbind(outer(.rates, .r, function(..rates, ..r) { ..rates / (..rates - ..r) }),
