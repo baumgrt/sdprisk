@@ -1,9 +1,10 @@
-mgfhypoexp <- function(x, rate = 1, difforder = 0) {
-    stopifnot(difforder %in% c(0, 1, 2))
+mgfhypoexp <- function(x, rate = 1.0, difforder = 0L) {
+    difforder <- match(difforder, 0L:2L, 4L)
     inv.diff <- 1 / outer(rate, x, '-')
-    prod(rate) * apply(inv.diff, 2, prod) * switch(difforder + 1,
-        1,
+    prod(rate) * apply(inv.diff, 2L, prod) * switch(difforder,
+        1.0,
         colSums(inv.diff),
-        colSums(inv.diff)^2 + colSums(inv.diff^2)
+        colSums(inv.diff)^2.0 + colSums(inv.diff^2.0),
+        rep.int(NA_real_, length(x))
     )
 }
