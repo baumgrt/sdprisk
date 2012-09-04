@@ -6,21 +6,23 @@ lundbergRuinprob <- function(process, use.factor = FALSE) {
         stop('Unable to compute the adjustment coefficient.')
     }
 
-    .const <- 1
+    .const <- 1.0
     if (use.factor) {
         try({
-            .pdf <- process$claims$pdf            
-        }, silent = TRUE)
+                .pdf <- process$claims$pdf            
+            },
+            silent = TRUE)
+
         if (!is.null(.pdf)) {
             .const <- get('p', process) / (.adjcoef * (get('q', process) / mean(process$claim) *
                       stats::integrate(f = function(.x) {
                                             .res <- .pdf(.x) * .x * exp(.x * .adjcoef)
-                                            .res[which(is.nan(.res))] <- 0
+                                            .res[which(is.nan(.res))] <- 0.0
                                             return(.res)
                                        },
-                                       lower = 0,
+                                       lower = 0.0,
                                        upper = Inf)$value
-                      + 1 / get('zeta', process)
+                      + 1.0 / get('zeta', process)
                       ))
         } else {
             warning('Cannot compute the coefficient without the claim density.\n',
@@ -32,5 +34,7 @@ lundbergRuinprob <- function(process, use.factor = FALSE) {
         return(.const * exp(-x * .adjcoef))
     }
 
-    return(structure(.rp, C = .rp, r = .adjcoef))
+    return(structure(.rp,
+                     C = .const,
+                     r = .adjcoef))
 }

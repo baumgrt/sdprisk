@@ -1,12 +1,3 @@
-# is.hypoexp <- function(x) {
-#     if (is.riskproc(x)) {
-#         Recall(get('claims', x))
-#     } else {
-#         stopifnot(is.claiminfo(x))
-#         return('hypoexp' %in% names(x))
-#     }
-# }
-
 is.hypoexp <- function(x) {
     UseMethod('is.hypoexp')
 }
