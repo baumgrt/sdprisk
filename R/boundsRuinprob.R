@@ -48,22 +48,27 @@ boundsRuinprob <- function(process, interval, maxreserve, richardson = TRUE, use
         }
     }
 
-    h1l <- diff(pexp(q    = seq.int(from       = 0.0,
-                                    by         = interval,
-                                    length.out = .n + 1L),
-                     rate = .zeta))
+    if (is.finite(.zeta)) {
+        h1l <- diff(pexp(q    = seq.int(from       = 0.0,
+                                        by         = interval,
+                                        length.out = .n + 1L),
+                         rate = .zeta))
+    } else {
+        h1l <- c(1.0, rep.int(0.0, .n))
+    }
 
     rp <- .C('rpbounds',
              h1l        = as.double(h1l),
-             h1u        = as.double(c(0, h1l)),
+             h1u        = as.double(c(0.0, h1l)),
              h2l        = as.double(h2l),
-             h2u        = as.double(c(0, h2l)),
+             h2u        = as.double(c(0.0, h2l)),
              q          = as.double(.q),
              n          = as.integer(.n),
              fl         = double(.n),
              fu         = double(.n),
              lowerbound = double(.n),
-             upperbound = double(.n))
+             upperbound = double(.n),
+             DUP        = FALSE)
 
     .x <- seq.int(from       = 0.0,
                   by         = interval,
