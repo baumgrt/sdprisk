@@ -48,11 +48,10 @@ boundsRuinprob <- function(process, interval, maxreserve, richardson = TRUE, use
         }
     }
 
-    h1l <- diff(sapply(X    = seq.int(from       = 0.0,
-                                      by         = interval,
-                                      length.out = .n + 1L),
-                       FUN  = pexp,
-                       rate = .zeta))
+    h1l <- diff(pexp(q    = seq.int(from       = 0.0,
+                                    by         = interval,
+                                    length.out = .n + 1L),
+                     rate = .zeta))
 
     rp <- .C('rpbounds',
              h1l        = as.double(h1l),
