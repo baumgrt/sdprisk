@@ -67,8 +67,7 @@ boundsRuinprob <- function(process, interval, maxreserve, richardson = TRUE, use
              fl         = double(.n),
              fu         = double(.n),
              lowerbound = double(.n),
-             upperbound = double(.n),
-             DUP        = FALSE)
+             upperbound = double(.n))
 
     .x <- seq.int(from       = 0.0,
                   by         = interval,
