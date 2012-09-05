@@ -19,7 +19,7 @@ hypoexpRuinprob <- function(process) {
 
     mypoly.rhs <- .mu * PolynomF::polynom(c(.zeta, -1.0)) * prod(mypoly.factors)
     mypoly.lhs <- .zeta * .q * sum(PolynomF::as.polylist(
-        lapply(X   = seq.int(along.with = mypoly.factors),
+        lapply(X   = seq_along(mypoly.factors),
                FUN = function(.index) {
                    .coef[.index] * prod(mypoly.factors[-.index])
                })
