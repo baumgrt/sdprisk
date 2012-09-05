@@ -35,34 +35,35 @@ fftRuinprob <- function(process, interval, maxreserve, n, use.splines = FALSE) {
                   by         = interval,
                   length.out = n + 1L)
 
-    a <- diff(pexp(q    = .x,
-                   rate = .zeta))
+    if (is.finite(.zeta)) {
+        a.fft <- fft(diff(pexp(q    = .x,
+                               rate = .zeta)))
+    } else {
+        a.fft <- rep.int(1.0 + 0.0i, n)
+    }
 
-    b <- diff(sapply(X   = .x,
-                     FUN = .claims$cdf.tailarea))
+    b.fft <- fft(diff(sapply(X   = .x,
+                             FUN = .claims$cdf.tailarea)))
 
-    a.fft <- fft(a)
-    w     <- Re(fft(z       = .p * a.fft / (1 - .q * a.fft * fft(b)),
+    w     <- Re(fft(z       = .p * a.fft / (1 - .q * a.fft * b.fft),
                     inverse = TRUE) / n)
 
-    .x <- .x[-(n + 1L)]
+    .x  <- .x[-(n + 1L)]
+    .y  <- rev(cumsum(rev(w)))
+
+    if (!is.finite(.zeta)) {
+        .y[1L] <- .q
+        .y1    <- rep.int(0.0, n)
+    } else {
+        .y1    <- w / (.zeta * .p * interval)
+    }
 
     if (use.splines) {
-        psi   <- splinefun(x = .x,
-                           y = rev(cumsum(rev(w))))
-
-        psi.1 <- splinefun(x = .x,
-                           y = w / (.zeta * .p * interval))
+        psi   <- splinefun(.x, .y)
+        psi.1 <- splinefun(.x, .y1)
     } else {
-        psi   <- approxfun(x      = .x,
-                           y      = rev(cumsum(rev(w))),
-                           method = 'linear',
-                           rule   = 2L)
-
-        psi.1 <- approxfun(x      = .x,
-                           y      = w / (.zeta * .p * interval),
-                           method = 'linear',
-                           rule   = 2L)
+        psi   <- approxfun(.x, .y, rule = 2L)
+        psi.1 <- approxfun(.x, .y, rule = 2L)
     }
 
     return(
