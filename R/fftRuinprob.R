@@ -65,7 +65,7 @@ fftRuinprob <- function(process, interval, maxreserve, n, use.splines = FALSE) {
         psi   <- splinefun(.x, .y)
         psi.1 <- splinefun(.x, .y1)
     } else {
-        psi   <- approxfun(.x, .y, rule = 2L)
+        psi   <- approxfun(.x, .y,  rule = 2L)
         psi.1 <- approxfun(.x, .y1, rule = 2L)
     }
 
