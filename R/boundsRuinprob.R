@@ -40,7 +40,7 @@ boundsRuinprob <- function(process, interval, maxreserve, richardson = TRUE, use
                                         by         = interval,
                                         length.out = .n),
                           FUN = function(.y) {
-                              1 - mycdf(.y)
+                              1.0 - mycdf(.y)
                           }) * interval / .mu
         } else {
             stop('Claim CDF or mean claim size not available. Please refer to the help.',
@@ -95,7 +95,7 @@ boundsRuinprob <- function(process, interval, maxreserve, richardson = TRUE, use
     diff1 <- -diff(psi.x) / (interval * .zeta * .p)
 
     if (richardson) {
-        diff3 <- -diff(psi.x, lag = 3) / (3 * interval * .zeta * .p)
+        diff3 <- -diff(psi.x, lag = 3L) / (3.0 * interval * .zeta * .p)
         diff1 <- rowSums(cbind(
             c(1.0, rep.int( 1.125, .n - 3L)) * diff1[1L - .n],  #  9 / 8
             c(0.0, rep.int(-0.125, .n - 3L)) * c(0.0, diff3)    # -1 / 8
@@ -114,18 +114,14 @@ boundsRuinprob <- function(process, interval, maxreserve, richardson = TRUE, use
                            rule   = 2L)
     }
 
-    return(
-        structure(
-            list(psi       = psi,
-                 psi.1     = psi.1,
-                 psi.2     = function(x) { psi(x) - psi.1(x) },
-                 psi.lower = psi.lower,
-                 psi.upper = psi.upper),
-            compmethod  = 'bounds',
-            riskproc    = process,
-            parameters  = list(interval   = interval,
-                               maxreserve = maxreserve),
-            diagnostics = list(rp = rp)
-        )
-    )
+    return(structure(list(psi       = psi,
+                          psi.1     = psi.1,
+                          psi.2     = function(x) { psi(x) - psi.1(x) },
+                          psi.lower = psi.lower,
+                          psi.upper = psi.upper),
+                     compmethod  = 'bounds',
+                     riskproc    = process,
+                     parameters  = list(interval   = interval,
+                                        maxreserve = maxreserve),
+                     diagnostics = list(rp = rp)))
 }

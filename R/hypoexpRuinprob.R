@@ -34,7 +34,7 @@ hypoexpRuinprob <- function(process) {
                             ..rates / (..rates - ..r)
                         }),
                   rep.int(1.0, length(.r))),
-        b = rep.int(1, length(.r))
+        b = rep.int(1.0, length(.r))
     )
 
     .const1 <- .r * .const / (.p * .zeta)

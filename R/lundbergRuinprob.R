@@ -8,10 +8,8 @@ lundbergRuinprob <- function(process, use.factor = FALSE) {
 
     .const <- 1.0
     if (use.factor) {
-        try({
-                .pdf <- process$claims$pdf            
-            },
-            silent = TRUE)
+        .pdf <- tryCatch(expr  = process$claims$pdf,
+                         error = function(.error) NULL)
 
         if (!is.null(.pdf)) {
             .const <- get('p', process) / (.adjcoef * (get('q', process) / mean(process$claim) *
