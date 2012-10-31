@@ -9,15 +9,17 @@ fftRuinprob <- function(process, interval, maxreserve, n, use.splines = FALSE) {
         stop('At least two parameters of ', sQuote('interval'), ', ',
              sQuote('maxreserve'), ' or ', sQuote('n'), ' are required.')
     } else {
-        if (missing(n)) {
+        if (.misspar[3L]) {
             n <- nextn(maxreserve / interval)
         }
 
-        if (missing(maxreserve)) {
+        if (.misspar[2L]) {
+            n          <- nextn(n)
             maxreserve <- n * interval
         }
 
-        if (missing(interval)) {
+        if (.misspar[1L]) {
+            n        <- nextn(n)
             interval <- maxreserve / n
         }
 
@@ -42,11 +44,12 @@ fftRuinprob <- function(process, interval, maxreserve, n, use.splines = FALSE) {
         a.fft <- rep.int(1.0 + 0.0i, n)
     }
 
-    b.fft <- fft(diff(sapply(X   = .x,
-                             FUN = .claims$cdf.tailarea)))
+    b.fft <- fft(diff(vapply(X         = .x,
+                             FUN       = .claims$cdf.tailarea,
+                             FUN.VALUE = numeric(1L))))
 
-    w     <- Re(fft(z       = .p * a.fft / (1 - .q * a.fft * b.fft),
-                    inverse = TRUE) / n)
+    w <- Re(fft(z       = .p * a.fft / (1 - .q * a.fft * b.fft),
+                inverse = TRUE) / n)
 
     .x  <- .x[-(n + 1L)]
     .y  <- rev(cumsum(rev(w)))
