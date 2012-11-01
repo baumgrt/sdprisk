@@ -13,10 +13,10 @@ adjcoef <- function(process) {
             .r <- attr(ruinprob(process, method = 'hypoexp'), 'diagnostics')$r
             .adjcoef <- min(Re(.r[which(mapply(isTRUE, Map(all.equal, Im(.r), 0.0)) & Re(.r) > 0.0)]))
         } else {
-            .freq <- get('freq', process)
-            .premium <- get('premium', process)
+            .freq     <- get('freq', process)
+            .premium  <- get('premium', process)
             .variance <- get('variance', process)
-            .claims <- get('claims', process)
+            .claims   <- get('claims', process)
             .mgfMaxAggregateLoss <-  function(.x) {
                  .freq * .claims$mgf(.x) + 0.5 * .variance * .x^2.0 - .premium * .x - .freq
             }
@@ -25,14 +25,14 @@ adjcoef <- function(process) {
                 .adjcoef <- max(rootSolve::uniroot.all(
                     f     = .mgfMaxAggregateLoss,
                     lower = .Machine$double.eps^0.25,
-                    upper = 1e+8,
+                    upper = 1.0e+8,
                 ))
                 # Find the smallest non-zero root with high accuracy
                 .adjcoef <- min(rootSolve::uniroot.all(
                     f     = .mgfMaxAggregateLoss,
                     lower = .Machine$double.eps^0.25,
                     upper = .adjcoef + 1.0,
-                    n     = 1e+5
+                    n     = 1.0e+5
                 ))
             }, silent = TRUE)
 
