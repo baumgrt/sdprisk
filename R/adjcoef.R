@@ -11,7 +11,7 @@ adjcoef <- function(process) {
     } else {
         if (is.hypoexp(process)) {
             .r <- attr(ruinprob(process, method = 'hypoexp'), 'diagnostics')$r
-            .adjcoef <- min(Re(.r[which(isTRUE(all.equal(Im(.r), 0.0)) & Re(.r) > 0.0)]))
+            .adjcoef <- min(Re(.r[which(mapply(isTRUE, Map(all.equal, Im(.r), 0.0)) & Re(.r) > 0.0)]))
         } else {
             .freq <- get('freq', process)
             .premium <- get('premium', process)
