@@ -45,6 +45,7 @@ myprocess <- riskproc(
 
 ## Compute the adjustment coefficient
 adjcoef(myprocess)
+}
 
 \keyword{utilities}
 
