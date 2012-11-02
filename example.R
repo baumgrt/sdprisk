@@ -9,21 +9,21 @@ for (filename in dir(path = './R', pattern = "[^example].*\\.R")) {
 }
 
 ## Compile the library if it is missing or out of date, then load it.
-mylib <- paste('./src/rpbounds', .Platform$dynlib.ext, sep = '')
-mysrc <- paste('./src/rpbounds', '.c', sep = '')
-if (!file.exists(mylib) | file.info(mylib)$mtime < file.info(mysrc)$mtime) {
-    if (is.loaded('rpbounds')) {
-        dyn.unload(mylib)
-    }
-    if (.Platform$OS.type == 'windows') {
-        shell(paste('R CMD SHLIB', mysrc))
-    } else {
-        system(paste('R CMD SHLIB', mysrc))
-    }
-}
-if (!is.loaded('rpbounds')) {
-    dyn.load(mylib)
-}
+# mylib <- paste('./src/rpbounds', .Platform$dynlib.ext, sep = '')
+# mysrc <- paste('./src/rpbounds', '.c', sep = '')
+# if (!file.exists(mylib) | file.info(mylib)$mtime < file.info(mysrc)$mtime) {
+#     if (is.loaded('rpbounds')) {
+#         dyn.unload(mylib)
+#     }
+#     if (.Platform$OS.type == 'windows') {
+#         shell(paste('R CMD SHLIB', mysrc))
+#     } else {
+#         system(paste('R CMD SHLIB', mysrc))
+#     }
+# }
+# if (!is.loaded('rpbounds')) {
+#     dyn.load(mylib)
+# }
 
 ## Define a 'riskproc' object containing a compound Poisson risk process
 ## with diffusion with hypo-exponentially(1, 10) distributed claims,
@@ -66,12 +66,12 @@ psi.s.star <- ruinprob(process = myprocess,
                        method  = 'saddlepoint',
                        jensen  = TRUE)
 
-psi.b <- ruinprob(process     = myprocess,
-                  method      = 'bounds',
-                  richardson  = TRUE,
-                  interval    = 0.01,
-                  maxreserve  = 10.0,
-                  use.splines = FALSE)
+# psi.b <- ruinprob(process     = myprocess,
+#                   method      = 'bounds',
+#                   richardson  = TRUE,
+#                   interval    = 0.01,
+#                   maxreserve  = 10.0,
+#                   use.splines = FALSE)
 
 ## Plot some stuff
 # par(mai = c(0.55, 0.55, 0.05, 0.05), las = 1)
@@ -94,7 +94,8 @@ psi.b <- ruinprob(process     = myprocess,
 
 ## Unload the library again (so that it can be recompiled in the
 ## meantime) and do some clean-up.
-if (is.loaded('rpbounds')) {
-    dyn.unload(mylib)
-}
-rm(filename, mylib, mysrc)
+# if (is.loaded('rpbounds')) {
+#     dyn.unload(mylib)
+# }
+# rm(mylib, mysrc)
+rm(filename)

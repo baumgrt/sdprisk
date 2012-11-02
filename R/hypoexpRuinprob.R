@@ -1,10 +1,10 @@
 hypoexpRuinprob <- function(process) {
-    stopifnot(is.hypoexp(process))
-
     .p      <- get('p',      process)
     .q      <- get('q',      process)
     .zeta   <- get('zeta',   process)
     .claims <- get('claims', process)
+
+    stopifnot(is.hypoexp(.claims))
 
     .coef   <- get('hypoexp', .claims)$coef
     .rates  <- get('hypoexp', .claims)$rates

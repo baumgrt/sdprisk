@@ -1,50 +1,51 @@
-saddlepointVaru <- function(process, type = 2) {
-    .adjcoef <- adjcoef(process)
-    .KL.d1 <- get('KL.d1', process)
-    .KL.d2 <- get('KL.d2', process)
-    .zv <- get('zv', process)
-    .vx <- get('vx', process)
+saddlepointVaru <- function(process, type = 2L) {
 
     switch(type,
-           { # TYPE 1 (switching back and forth between the monetary domain and the frequency domain)
-            .phi <- function(x, prob, i) {
-                if (i == 0) {
-                    return(stats::qexp(p = prob, rate = .adjcoef, lower.tail = FALSE))
+        { # TYPE 1 (switching back and forth between the monetary domain and the frequency
+          # domain)
+            vx  <- get('vx', process)
+            phi <- function(x, prob, i) {
+                if (i == 0L) {
+                    return(stats::qexp(prob, adjcoef(process), lower.tail = FALSE))
                 } else {
-                    v <- .vx(x, vmax = .adjcoef - .Machine$double.eps^(2/3))
-                    return(x + (stats::qnorm(prob)^2 - .zv(v)^2) / (2 * v))
+                    v <- vx(x)
+                    return(x + 0.5 * (stats::qnorm(prob)^2.0 - v$z^2.0) / v$v)
                 }
             }
-            .varu <- function(prob, n = 4) {
-                stopifnot(n >= 0)
-                for(i in 0:n) {
-                    x <- .phi(x, prob, i)
+            varu <- function(prob, n = 4L) {
+                stopifnot(n >= 0L)
+                for(i in 0L:n) {
+                    x <- phi(x, prob, i)
                 }
                 return(x)
             }
         },
         { # TYPE 2 (iteration in the frequency domain)
-            .phi <- function(x, prob, i) {
-                if (i == 0) {
-                    return(.adjcoef * (1 + 1 / log(prob)))
+            zv    <- get('zv', process)
+            KL.d1 <- get('KL.d1', process)
+            KL.d2 <- get('KL.d2', process)
+
+            phi <- function(v, prob, i) {
+                if (i == 0L) {
+                    return(adjcoef(process) * (1.0 + 1.0 / log(prob)))
                 } else {
-                    if (i == 1) {
-                        .div <- 2 * stats::qexp(p = prob, rate = .adjcoef, lower.tail = FALSE)
+                    if (i == 1L) {
+                        div <- stats::qexp(prob, adjcoef(process), lower.tail = FALSE)
                     } else {
-                        .div <- 2 * x * .KL.d2(x)
+                        div <- v * KL.d2(v)
                     }
-                    return(x + (stats::qnorm(prob)^2 - .zv(x)^2) / .div)
+                    return(v + 0.5 * (stats::qnorm(prob)^2.0 - zv(v)^2.0) / div)
                 }
             }
-            .varu <- function(prob, n = 4) {
-                stopifnot(n >= 0)
-                for(i in 0:n) {
-                    x <- .phi(x, prob, i)
+            varu <- function(prob, n = 4L) {
+                stopifnot(n >= 0L)
+                for(i in 0L:n) {
+                    v <- phi(v, prob, i)
                 }
-                return(structure(.KL.d1(x), saddlepoint = x))
+                return(structure(KL.d1(v), saddlepoint = v))
             }
         }
     )
 
-    return(.varu)
+    return(varu)
 }
