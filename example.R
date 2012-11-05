@@ -58,9 +58,15 @@ psi.fft <- ruinprob(process    = myprocess,
                     interval   = 0.01,
                     maxreserve = 40.96)
 
-psi.s <- ruinprob(process = myprocess,
-                  method  = 'saddlepoint',
-                  jensen  = FALSE)
+psi.s <- ruinprob(process   = myprocess,
+                  method    = 'saddlepoint',
+                  jensen    = FALSE,
+                  normalize = FALSE)
+
+psi.sn <- ruinprob(process   = myprocess,
+                   method    = 'saddlepoint',
+                   jensen    = FALSE,
+                   normalize = TRUE)
 
 psi.s.star <- ruinprob(process = myprocess,
                        method  = 'saddlepoint',
