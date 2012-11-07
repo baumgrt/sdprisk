@@ -3,7 +3,10 @@ is.hypoexp <- function(x) {
 }
 
 is.hypoexp.default <- function(x) {
-    'hypoexp' %in% names(as.list(x))
+    if (!is.list(x)) {
+        x <- as.list(x)
+    }
+    'hypoexp' %in% names(x)
 }
 
 is.hypoexp.claiminfo <- function(x) {
@@ -11,5 +14,5 @@ is.hypoexp.claiminfo <- function(x) {
 }
 
 is.hypoexp.riskproc <- function(x) {
-    is.hypoexp(get('claims', x))
+    is.hypoexp(x[['claims']])
 }
