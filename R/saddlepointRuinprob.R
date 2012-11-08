@@ -1,12 +1,12 @@
 saddlepointRuinprob <- function(process, jensen = FALSE, normalize = FALSE) {
     stopifnot(is.logical(jensen), is.logical(normalize))
 
-    p     <- get('p',      process)
-    zeta  <- get('zeta',   process)
+    p     <- get('p',     process)
+    zeta  <- get('zeta',  process)
     KL    <- get('KL',    process)
     KL.d1 <- get('KL.d1', process)
     KL.d2 <- get('KL.d2', process)
-    vx    <- get('vx', process)
+    vx    <- get('vx',    process)
 
 #     rv <- get('rv', process)
 #     sv <- get('sv', process)
