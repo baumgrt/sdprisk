@@ -56,7 +56,9 @@ saddlepointRuinprob <- function(process, jensen = FALSE, normalize = FALSE) {
 
         psi.1 <- function(x) {
             v <- vx(x)
-            res <- dnorm(v$r) * v$v / (v$s * p * zeta * corrconst)
+            ## dnorm(0.0) == 1.0 / sqrt(2 * pi)
+            res <- exp(v$value) * dnorm(0.0) / (sqrt(v$hessian) * p * zeta * corrconst)
+#             res <- dnorm(v$r) * v$v / (v$s * p * zeta * corrconst)
             res[mapply(isTRUE, Map(all.equal, x, 0.0))] <- 1.0
             return(res)
         }

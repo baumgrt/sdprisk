@@ -118,12 +118,19 @@ riskproc <- function(claims, premium, freq, variance) {
                                        method  = 'BFGS',
                                        hessian = TRUE))
 
-            v <- vapply(res, `[[`, numeric(1L), 'par')
-            r <- sign(v) * sqrt(-2.0 * vapply(res, `[[`, numeric(1L), 'value'))
-            s <- v * sqrt(vapply(res, `[[`, numeric(1L), 'hessian'))
-            z <- r + log(s / r) / r
+            v       <- vapply(res, `[[`, numeric(1L), 'par')
+            value   <- vapply(res, `[[`, numeric(1L), 'value')
+            hessian <- vapply(res, `[[`, numeric(1L), 'hessian')
+            r       <- sign(v) * sqrt(-2.0 * value)
+            s       <- v * sqrt(hessian)
+            z       <- r + log(s / r) / r
 
-            return(list(v = v, r = r, s = s, z = z))
+            return(list(v       = v,
+                        r       = r,
+                        s       = s,
+                        z       = z,
+                        value   = value,
+                        hessian = hessian))
         }
 
         rv <- function(v) {
