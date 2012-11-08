@@ -1,23 +1,21 @@
 saddlepointRuinprob <- function(process, jensen = FALSE, normalize = FALSE) {
     stopifnot(is.logical(jensen), is.logical(normalize))
 
-    p     <- get('p',     process)
-    zeta  <- get('zeta',  process)
-    KL    <- get('KL',    process)
-    KL.d1 <- get('KL.d1', process)
-    KL.d2 <- get('KL.d2', process)
-    vx    <- get('vx',    process)
-
-#     rv <- get('rv', process)
-#     sv <- get('sv', process)
-#     zv <- get('zv', process)
+    p     <- process[['p']]
+    zeta  <- process[['zeta']]
+    vx    <- process[['vx']]
 
     if (!jensen && normalize) {
+#         rv    <- process[['rv']]
+        KL    <- process[['KL']]
+        KL.d1 <- process[['KL.d1']]
+        KL.d2 <- process[['KL.d2']]
+
         corrconst <- integrate(
             f = function(v) {
-                # exp(KL(v) - v * KL.d1(v)) * KL.d2(v) / sqrt(2.0 * pi * KL.d2(v))
-                # dnorm(rv(v)) * sqrt(KL.d2(v))
-                dnorm(sign(v) * sqrt(2.0 * (v * KL.d1(v) - KL(v)))) * sqrt(KL.d2(v))
+                exp(KL(v) - v * KL.d1(v)) * KL.d2(v) / sqrt(2.0 * pi * KL.d2(v))
+#                 dnorm(rv(v)) * sqrt(KL.d2(v))
+#                 dnorm(sign(v) * sqrt(2.0 * (v * KL.d1(v) - KL(v)))) * sqrt(KL.d2(v))
             },
             lower = -Inf,
             upper = adjcoef(process) - .Machine$double.eps^(2.0 / 3.0)

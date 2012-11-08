@@ -3,15 +3,15 @@ riskproc <- function(claims, premium, freq, variance) {
               is.numeric(variance), variance >= 0, "mu" %in% names(claims),
               is.claiminfo(claims))
 
-    .mu   <- mean(claims)
-    .p    <- 1.0 - freq * .mu / premium
-    .q    <- freq * .mu / premium
-    .beta <- premium / (freq * .mu) - 1.0
-    .zeta <- 2.0 * premium / variance
+    mu   <- mean(claims)
+    p    <- 1.0 - freq * mu / premium
+    q    <- freq * mu / premium
+#     beta <- premium / (freq * mu) - 1.0
+    zeta <- 2.0 * premium / variance
 
     if (is.hypoexp(claims)) {
-        .r <- attr(hypoexpRuinprob(list(p = .p, q = .q, zeta = .zeta, claims = claims)), 'diagnostics')$r
-        adjcoef <- min(Re(.r[which(mapply(isTRUE, Map(all.equal, Im(.r), 0.0)) & Re(.r) > 0.0)]))
+        r <- attr(hypoexpRuinprob(list(p = p, q = q, zeta = zeta, claims = claims)), 'diagnostics')$r
+        adjcoef <- min(Re(r[which(vapply(Map(all.equal, Im(r), 0.0), isTRUE, logical(1L)) & Re(r) > 0.0)]))
     } else {
         mgfMaxAggregateLoss <-  function(x) {
             freq * claims$mgf(x) + 0.5 * variance * x^2.0 - premium * x - freq
@@ -35,7 +35,7 @@ riskproc <- function(claims, premium, freq, variance) {
 
         KL <- function(x) {
             is.na(x) <- (x > adjcoef)
-            res <- .p * x / (x - x^2.0 / .zeta + .q / .mu * (1.0 - mgf(x)))
+            res <- p * x / (x - x^2.0 / zeta + q / mu * (1.0 - mgf(x)))
             res[which(x == 0.0)] <- 1.0
             return(log(res))
         }
@@ -48,11 +48,11 @@ riskproc <- function(claims, premium, freq, variance) {
                 mgf.x    <- mgf(x)
                 mgf.d1.x <- mgf.d1(x)
 
-                res <- (x^2.0 * .mu + .q * .zeta - .q * .zeta * mgf.x + x * mgf.d1.x * .q
-                        * .zeta) / (x * .zeta * .mu - x^2.0 * .mu + .q * .zeta - .q * .zeta *
+                res <- (x^2.0 * mu + q * zeta - q * zeta * mgf.x + x * mgf.d1.x * q
+                        * zeta) / (x * zeta * mu - x^2.0 * mu + q * zeta - q * zeta *
                         mgf.x) / x
 
-                mynan      <- !is.finite(res)
+                mynan      <- !is.finite(res) & !is.na(res)
                 res[mynan] <- numDeriv::grad(KL, x[mynan])
                 return(unlist(res))
             }
@@ -66,19 +66,19 @@ riskproc <- function(claims, premium, freq, variance) {
                     mgf.d1.x <- mgf.d1(x)
                     mgf.d2.x <- mgf.d2(x)
 
-                    res <- (-(-2.0 * x * .zeta^2.0 * .mu * .q * mgf.x + 2.0 * x^2.0 * .zeta^2.0
-                             * .mu * mgf.d1.x * .q + 4.0 * x^2.0 * .mu * .q * .zeta * mgf.x
-                             - 4.0 * x^3.0 * .mu * mgf.d1.x * .q * .zeta - 2.0 * .q^2.0
-                             * .zeta^2.0 * mgf.x + .q^2.0 * .zeta^2.0 * mgf.x^2.0 - mgf.d2.x
-                             * .q * .zeta^2.0 * x^3.0 * .mu + mgf.d2.x * .q * .zeta * x^4.0
-                             * .mu + x^2.0 * mgf.d2.x * .q^2.0 * .zeta^2.0 * mgf.x + 2.0
-                             * x * .zeta^2.0 * .mu * .q - 4.0 * x^2.0 * .mu * .q * .zeta
-                             - x^2.0 * mgf.d1.x^2.0 * .q^2.0 * .zeta^2.0 - x^2.0 * mgf.d2.x
-                             * .q^2.0 * .zeta^2.0 - x^4.0 * .mu^2.0 + .q^2.0 * .zeta^2.0)
-                            / ( - x * .zeta * .mu + x^2.0 * .mu - .q * .zeta + .q * .zeta
+                    res <- (-(-2.0 * x * zeta^2.0 * mu * q * mgf.x + 2.0 * x^2.0 * zeta^2.0
+                              * mu * mgf.d1.x * q + 4.0 * x^2.0 * mu * q * zeta * mgf.x - 4.0
+                              * x^3.0 * mu * mgf.d1.x * q * zeta - 2.0 * q^2.0 * zeta^2.0
+                              * mgf.x + q^2.0 * zeta^2.0 * mgf.x^2.0 - mgf.d2.x * q * zeta^2.0
+                              * x^3.0 * mu + mgf.d2.x * q * zeta * x^4.0 * mu + x^2.0
+                              * mgf.d2.x * q^2.0 * zeta^2.0 * mgf.x + 2.0 * x * zeta^2.0 * mu
+                              * q - 4.0 * x^2.0 * mu * q * zeta - x^2.0 * mgf.d1.x^2.0 * q^2.0
+                              * zeta^2.0 - x^2.0 * mgf.d2.x * q^2.0 * zeta^2.0 - x^4.0
+                              * mu^2.0 + q^2.0 * zeta^2.0)
+                            / ( - x * zeta * mu + x^2.0 * mu - q * zeta + q * zeta
                                * mgf.x)^2.0 / x^2.0)
 
-                    mynan      <- !is.finite(res)
+                    mynan      <- !is.finite(res) & !is.na(res)
                     res[mynan] <- numDeriv::grad(KL.d1, x[mynan])
                     return(unlist(res))
                 }
@@ -99,16 +99,6 @@ riskproc <- function(claims, premium, freq, variance) {
     if (!is.null(KL)) {
 
         vx <- function(x, vmin = -1e+64, vmax = adjcoef - .Machine$double.eps^(2.0 / 3.0)) {
-            ## Note:  We can't use Map() here because there is already an argument named 'f'
-            ## that is passed as '...'
-#             return(vapply(mapply(FUN      = stats::uniroot,
-#                                  arg      = x,
-#                                  MoreArgs = list(f        = function(y, arg) KL.d1(y) - arg,
-#                                                  interval = c(vmin, vmax)),
-#                                  SIMPLIFY = FALSE),
-#                           FUN       = `[[`,
-#                           FUN.VALUE = numeric(1L),
-#                           'root'))
 
             res <- Map(f        = stats::optim,
                        arg      = x,
@@ -121,9 +111,10 @@ riskproc <- function(claims, premium, freq, variance) {
             v       <- vapply(res, `[[`, numeric(1L), 'par')
             value   <- vapply(res, `[[`, numeric(1L), 'value')
             hessian <- vapply(res, `[[`, numeric(1L), 'hessian')
-            r       <- sign(v) * sqrt(-2.0 * value)
-            s       <- v * sqrt(hessian)
-            z       <- r + log(s / r) / r
+
+            r <- sign(v) * sqrt(-2.0 * value)
+            s <- v * sqrt(hessian)
+            z <- r + log(s / r) / r
 
             return(list(v       = v,
                         r       = r,
@@ -153,10 +144,11 @@ riskproc <- function(claims, premium, freq, variance) {
              freq      = freq,
              variance  = variance,
              diffusion = (variance != 0.0),
-             p         = .p,
-             q         = .q,
-             beta      = .beta,
-             zeta      = .zeta,
+             p         = p,
+             q         = q,
+#              beta      = beta,
+             beta      = premium / (freq * mu) - 1.0,
+             zeta      = zeta,
              KL        = KL,
              KL.d1     = KL.d1,
              KL.d2     = KL.d2,

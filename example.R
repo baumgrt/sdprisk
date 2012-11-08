@@ -30,12 +30,10 @@ for (filename in dir(path = './R', pattern = "[^example].*\\.R")) {
 ## a premium rate of 2, a claim frequency of 1 and a diffusion
 ## volatility of sqrt(0.4).  Note that all objects necessary for the
 ## subsequent calculations are stored within this 'riskproc' object.
-myprocess <- riskproc(
-    claims   = claiminfo(hypoexp = list(rates = c(1.0, 10.0))),
-    premium  = 2.0,
-    freq     = 1.0,
-    variance = 0.4
-)
+myprocess <- riskproc(claims   = claiminfo(hypoexp = list(rates = c(1.0, 10.0))),
+                      premium  = 2.0,
+                      freq     = 1.0,
+                      variance = 0.4)
 
 ## Uncomment this in order to force 'boundsRuinprob()' to compute
 ## a rough approximation to the integrated tail area distribution

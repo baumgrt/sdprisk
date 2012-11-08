@@ -1,5 +1,5 @@
 adjcoef <- function(process) {
     stopifnot(is.riskproc(process))
-    tryCatch(expr  = get('adjcoef', process),
-             error = function(.err) NA_real_)
+    tryCatch(expr  = process[['adjcoef']],
+             error = function(e) NA_real_)
 }
