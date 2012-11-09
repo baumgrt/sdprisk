@@ -3,7 +3,7 @@ saddlepointVaru <- function(process, type = 2L) {
     switch(type,
         { # TYPE 1 (switching back and forth between the monetary domain and the frequency
           # domain)
-            vx  <- get('vx', process)
+            vx  <- process[['vx']]
             phi <- function(x, prob, i) {
                 if (i == 0L) {
                     return(stats::qexp(prob, adjcoef(process), lower.tail = FALSE))
@@ -21,9 +21,9 @@ saddlepointVaru <- function(process, type = 2L) {
             }
         },
         { # TYPE 2 (iteration in the frequency domain)
-            zv    <- get('zv', process)
-            KL.d1 <- get('KL.d1', process)
-            KL.d2 <- get('KL.d2', process)
+            zv    <- process[['zv']]
+            KL.d1 <- process[['KL.d1']]
+            KL.d2 <- process[['KL.d2']]
 
             phi <- function(v, prob, i) {
                 if (i == 0L) {

@@ -14,15 +14,15 @@ hypoexpVaru <- function(process) {
             ## side, and use this a upper bound for the interval to be considered for the
             ## VaRu.
 
-            res <- mapply(FUN      = uniroot,
-                          upper    = -4.0 * log(prob) / adjcoef(process),
-                          .prob    = prob,
-                          MoreArgs = list(f = function(reserve, .prob) {
-                                              psi(reserve) - .prob
-                                          },
-                                          lower = 0.0))
-
-            return(unname(unlist(res['root',])))
+            vapply(X         = mapply(FUN      = uniroot,
+                                      upper    = -4.0 * log(prob) / adjcoef(process),
+                                      .prob    = prob,
+                                      MoreArgs = list(f     = function(x, .prob) psi(x) - .prob,
+                                                      lower = 0.0),
+                                      SIMPLIFY = FALSE),
+                   FUN       = `[[`,
+                   FUN.VALUE = numeric(1L),
+                   index     = 'root')
         }
     }
 

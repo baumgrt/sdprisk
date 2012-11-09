@@ -15,10 +15,11 @@ boundsRuinprob <- function(process, interval, maxreserve, richardson = TRUE, use
     mytailarea <- claims[['cdf.tailarea']]
 
     if (!is.null(mytailarea)) {
-        h2l <- diff(sapply(X   = seq.int(from       = 0.0,
-                                         by         = interval,
-                                         length.out = n + 1L),
-                           FUN = mytailarea))
+        h2l <- diff(vapply(X         = seq.int(from       = 0.0,
+                                               by         = interval,
+                                               length.out = n + 1L),
+                           FUN       = mytailarea,
+                           FUN.VALUE = numeric(1L)))
     } else {
         warning('Integrated tail area distribution function not supplied.\n',
                 'Trying to use a rough approximation based on the CDF.\n',
@@ -29,10 +30,11 @@ boundsRuinprob <- function(process, interval, maxreserve, richardson = TRUE, use
         mycdf <- claims[['cdf']]
 
         if (is.finite(mu) & !is.null(mycdf)) {
-            h2l <- (1.0 - sapply(X   = seq.int(from       = interval,
-                                               by         = interval,
-                                               length.out = n),
-                                 FUN = mycdf)) * interval / mu
+            h2l <- (1.0 - vapply(X         = seq.int(from       = interval,
+                                                     by         = interval,
+                                                     length.out = n),
+                                 FUN       = mycdf,
+                                 FUN.VALUE = numeric(1L))) * interval / mu
         } else {
             stop('Claim CDF or mean claim size not available. Please refer to the help.',
                  call. = FALSE)

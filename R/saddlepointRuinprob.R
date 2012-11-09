@@ -5,6 +5,14 @@ saddlepointRuinprob <- function(process, jensen = FALSE, normalize = FALSE) {
     zeta  <- process[['zeta']]
     vx    <- process[['vx']]
 
+    whichzero <- function(x) {
+        vapply(X         = Map(f       = all.equal,
+                               target  = x,
+                               current = 0.0),
+               FUN       = isTRUE,
+               FUN.VALUE = logical(1L))
+    }
+
     if (!jensen && normalize) {
 #         rv    <- process[['rv']]
         KL    <- process[['KL']]
@@ -27,28 +35,28 @@ saddlepointRuinprob <- function(process, jensen = FALSE, normalize = FALSE) {
     if (jensen) { ## Jensen (1992)
         psi <- function(x) {
             res <- pnorm(vx(x)$z, lower.tail = FALSE)
-            res[mapply(isTRUE, Map(all.equal, x, 0.0))] <- 1.0
+            res[whichzero(x)] <- 1.0
             return(res)
         }
 
         psi.1 <- function(x) {
             v <- vx(x)
             res <- pnorm(v$z - log(1.0 - v$v / zeta / p) / v$r) - pnorm(v$z)
-            res[mapply(isTRUE, Map(all.equal, x, 0.0))] <- 1.0
+            res[whichzero(x)] <- 1.0
             return(res)
         }
 
         psi.2 <- function(x) {
             v <- vx(x)
             res <- pnorm(v$z - log(1.0 - v$v / zeta / p) / v$r, lower.tail = FALSE)
-            res[mapply(isTRUE, Map(all.equal, x, 0.0))] <- 0.0
+            res[whichzero(x)] <- 0.0
             return(res)
         }
     } else { # Lugannani and Rice (1980), Daniels (1954)
         psi <- function(x) {
             v <- vx(x)
             res <- pnorm(v$r, lower.tail = FALSE) - dnorm(v$r) * (1.0 / v$r - 1.0 / v$s)
-            res[mapply(isTRUE, Map(all.equal, x, 0.0))] <- 1.0
+            res[whichzero(x)] <- 1.0
             return(res)
         }
 
@@ -57,14 +65,14 @@ saddlepointRuinprob <- function(process, jensen = FALSE, normalize = FALSE) {
             ## dnorm(0.0) == 1.0 / sqrt(2 * pi)
             res <- exp(v$value) * dnorm(0.0) / (sqrt(v$hessian) * p * zeta * corrconst)
 #             res <- dnorm(v$r) * v$v / (v$s * p * zeta * corrconst)
-            res[mapply(isTRUE, Map(all.equal, x, 0.0))] <- 1.0
+            res[whichzero(x)] <- 1.0
             return(res)
         }
 
         psi.2 <- function(x) {
             v <- vx(x)
             res <- pnorm(v$r, lower.tail = FALSE) - dnorm(v$r) * (1.0 / v$r - 1.0 / v$s * (1.0 - v$v / (p * zeta * corrconst)))
-            res[mapply(isTRUE, Map(all.equal, x, 0.0))] <- 0.0
+            res[whichzero(x)] <- 0.0
             return(res)
         }
     }

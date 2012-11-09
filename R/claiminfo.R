@@ -3,7 +3,7 @@ claiminfo <- function(...) {
 
     if (length(arglist) == 1L && is.riskproc(arglist[[1L]])) {
         ## If we have a riskproc object, just return its claiminfo part
-        return(get('claims', arglist[[1L]]))
+        return(arglist[[1L]][['claims']])
     } else {
         if ('hypoexp' %in% names(arglist) && is.numeric(arglist[['hypoexp']][['rates']])) {
 
