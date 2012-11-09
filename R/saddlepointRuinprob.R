@@ -1,14 +1,12 @@
 saddlepointRuinprob <- function(process, jensen = FALSE, normalize = FALSE) {
     stopifnot(is.logical(jensen), is.logical(normalize))
 
-    p     <- process[['p']]
-    zeta  <- process[['zeta']]
-    vx    <- process[['vx']]
+    p    <- process[['p']]
+    zeta <- process[['zeta']]
+    vx   <- process[['vx']]
 
     whichzero <- function(x) {
-        vapply(X         = Map(f       = all.equal,
-                               target  = x,
-                               current = 0.0),
+        vapply(X         = Map(all.equal, x, 0.0),
                FUN       = isTRUE,
                FUN.VALUE = logical(1L))
     }
@@ -39,11 +37,21 @@ saddlepointRuinprob <- function(process, jensen = FALSE, normalize = FALSE) {
             return(res)
         }
 
+        psi.v <- function(v) {
+            pnorm(process[['zv']](v), lower.tail = FALSE)
+        }
+
         psi.1 <- function(x) {
             v <- vx(x)
             res <- pnorm(v$z - log(1.0 - v$v / zeta / p) / v$r) - pnorm(v$z)
             res[whichzero(x)] <- 1.0
             return(res)
+        }
+
+        psi.1.v <- function(v) {
+            z <- process[['zv']](v)
+            r <- process[['rv']](v)
+            pnorm(z - log(1.0 - v / zeta / p) / r) - pnorm(z)
         }
 
         psi.2 <- function(x) {
@@ -52,12 +60,24 @@ saddlepointRuinprob <- function(process, jensen = FALSE, normalize = FALSE) {
             res[whichzero(x)] <- 0.0
             return(res)
         }
+
+        psi.2.v <- function(v) {
+            z <- process[['zv']](v)
+            r <- process[['rv']](v)
+            pnorm(z - log(1.0 - v / zeta / p) / r, lower.tail = FALSE)
+        }
     } else { # Lugannani and Rice (1980), Daniels (1954)
         psi <- function(x) {
             v <- vx(x)
             res <- pnorm(v$r, lower.tail = FALSE) - dnorm(v$r) * (1.0 / v$r - 1.0 / v$s)
             res[whichzero(x)] <- 1.0
             return(res)
+        }
+
+        psi.v <- function(v) {
+            r <- process[['rv']](v)
+            s <- process[['sv']](v)
+            pnorm(r, lower.tail = FALSE) - dnorm(r) * (1.0 / r - 1.0 / s)
         }
 
         psi.1 <- function(x) {
@@ -69,24 +89,33 @@ saddlepointRuinprob <- function(process, jensen = FALSE, normalize = FALSE) {
             return(res)
         }
 
+        psi.1.v <- function(v) {
+            dnorm(process[['rv']](v)) * v / (process[['sv']](v) * p * zeta * corrconst)
+        }
+
         psi.2 <- function(x) {
             v <- vx(x)
             res <- pnorm(v$r, lower.tail = FALSE) - dnorm(v$r) * (1.0 / v$r - 1.0 / v$s * (1.0 - v$v / (p * zeta * corrconst)))
             res[whichzero(x)] <- 0.0
             return(res)
         }
+
+        psi.2.v <- function(v) {
+            r <- process[['rv']](v)
+            s <- process[['sv']](v)
+            pnorm(r, lower.tail = FALSE) - dnorm(r) * (1.0 / r - 1.0 / s * (1.0 - v / (p * zeta * corrconst)))
+        }
     }
 
-    return(
-        structure(
-            list(psi   = psi,
-                 psi.1 = psi.1,
-                 psi.2 = psi.2),
-            compmethod  = 'saddlepoint',
-            riskproc    = process,
-            parameters  = list(jensen    = jensen,
-                               normalize = normalize),
-            diagnostics = list(corrconst = corrconst)
-        )
-    )
+    return(structure(list(psi     = psi,
+                          psi.1   = psi.1,
+                          psi.2   = psi.2),
+                     compmethod  = 'saddlepoint',
+                     riskproc    = process,
+                     parameters  = list(jensen    = jensen,
+                                        normalize = normalize),
+                     diagnostics = list(corrconst = corrconst,
+                                        psi.v     = psi.v,
+                                        psi.1.v   = psi.1.v,
+                                        psi.2.v   = psi.2.v)))
 }

@@ -9,8 +9,9 @@ saddlepointTvaru <- function(process, type = c('tail', 'density'), ...) {
         quant  <- myvaru(prob, n)
         intmin <- attr(quant, 'saddlepoint')
         quant  <- as.vector(quant)
+        p.len  <- length(prob)
         aux    <- lower.tri(x    = matrix(data = NA_real_,
-                                          ncol = (p.len <- length(prob)),
+                                          ncol = p.len,
                                           nrow = p.len),
                             diag = TRUE)
 
