@@ -19,7 +19,8 @@ saddlepointRuinprob <- function(process, jensen = FALSE, normalize = FALSE) {
 
         corrconst <- integrate(
             f = function(v) {
-                exp(KL(v) - v * KL.d1(v)) * KL.d2(v) / sqrt(2.0 * pi * KL.d2(v))
+#                 exp(KL(v) - v * KL.d1(v)) * KL.d2(v) / sqrt(2.0 * pi * KL.d2(v))
+                exp(KL(v) - v * KL.d1(v)) * sqrt(KL.d2(v)) * dnorm(0.0)
 #                 dnorm(rv(v)) * sqrt(KL.d2(v))
 #                 dnorm(sign(v) * sqrt(2.0 * (v * KL.d1(v) - KL(v)))) * sqrt(KL.d2(v))
             },
