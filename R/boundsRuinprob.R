@@ -57,34 +57,36 @@ boundsRuinprob <- function(process, interval, maxreserve, richardson = TRUE, use
              h2u        = as.double(c(0.0, h2l)),
              q          = as.double(q),
              n          = as.integer(n),
-             fl         = double(n),
-             fu         = double(n),
-             lowerbound = double(n),
-             upperbound = double(n))
+             fl         = double(n + 3L),
+             fu         = double(n + 3L),
+             lowerbound = double(n + 3L),
+             upperbound = double(n + 3L))
+
+    ns <- seq_len(n)
 
     x <- seq.int(from       = 0.0,
-                  by         = interval,
-                  along.with = rp$lowerbound)
+                 by         = interval,
+                 along.with = rp$lowerbound[ns])
 
     psi.lower <- stepfun(x     = x,
-                         y     = c(rp$lowerbound, 0.0),
+                         y     = c(rp$lowerbound[ns], 0.0),
                          right = TRUE)
 
     psi.upper <- stepfun(x     = x,
-                         y     = c(1.0, rp$upperbound),
+                         y     = c(1.0, rp$upperbound[ns]),
                          right = FALSE)
 
     if (use.splines) {
         psi <- splinefun(x = x,
-                         y = 0.5 * (rp$lowerbound + rp$upperbound))
+                         y = 0.5 * (rp$lowerbound + rp$upperbound)[ns])
     } else {
         psi <- approxfun(x      = x,
-                         y      = 0.5 * (rp$lowerbound + rp$upperbound),
+                         y      = 0.5 * (rp$lowerbound + rp$upperbound)[ns],
                          method = 'linear',
                          rule   = 2L)
     }
 
-    psi.x <- 0.5 * (rp$lowerbound + rp$upperbound)
+    psi.x <- 0.5 * (rp$lowerbound + rp$upperbound)[ns]
     diff1 <- -diff(psi.x) / (interval * zeta * p)
 
     if (richardson) {
@@ -93,14 +95,16 @@ boundsRuinprob <- function(process, interval, maxreserve, richardson = TRUE, use
                                c(0.0, rep.int(-0.125, n - 3L)) * c(0.0, diff3)))   # -1 / 8
     }
 
-    x.1 <- c(0.0, x[1L:(n - 3L)] + 0.5 * interval)
+    ns <- seq_len(n - 3L)
+
+    x.1 <- c(0.0, x[ns] + 0.5 * interval)
 
     if (use.splines) {
         psi.1 <- splinefun(x = x.1,
-                           y = c(1.0, diff1[1L:(n - 3L)]))
+                           y = c(1.0, diff1[ns]))
     } else {
         psi.1 <- approxfun(x      = x.1,
-                           y      = c(1.0, diff1[1L:(n - 3L)]),
+                           y      = c(1.0, diff1[ns]),
                            method = 'linear',
                            rule   = 2L)
     }
