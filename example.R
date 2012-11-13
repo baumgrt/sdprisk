@@ -77,7 +77,6 @@ psi.b <- ruinprob(process     = myprocess,
                   maxreserve  = 10.0,
                   use.splines = FALSE)
 
-
 ## Plot some stuff
 # par(mai = c(0.55, 0.55, 0.05, 0.05), las = 1)
 # plot(0, 0, type = 'n', ylim = c(0, 1), xlim = c(0, 2.5), main = NA, xlab = NA, ylab = NA)
