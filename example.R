@@ -11,19 +11,12 @@ for (filename in dir(path = './R', pattern = "[^example].*\\.R")) {
 ## Compile the library if it is missing or out of date, then load it.
 mylib <- paste('./src/rpbounds', .Platform$dynlib.ext, sep = '')
 mysrc <- paste('./src/rpbounds', '.c', sep = '')
-if (!file.exists(mylib) | file.info(mylib)$mtime < file.info(mysrc)$mtime) {
-    if (is.loaded('rpbounds')) {
-        dyn.unload(mylib)
-    }
-    if (.Platform$OS.type == 'windows') {
-        shell(paste('R CMD SHLIB', mysrc))
-    } else {
-        system(paste('R CMD SHLIB', mysrc))
-    }
+tryCatch(expr  = dyn.unload(mylib),
+         error = function(.e) invisible(NULL))
+if (!file.exists(mylib) || file.info(mylib)$mtime < file.info(mysrc)$mtime) {
+    system(paste('R CMD SHLIB -c', mysrc))
 }
-if (!is.loaded('rpbounds')) {
-    dyn.load(mylib)
-}
+dyn.load(mylib)
 
 ## Define a 'riskproc' object containing a compound Poisson risk process
 ## with diffusion with hypo-exponentially(1, 10) distributed claims,
@@ -51,24 +44,24 @@ psi <- ruinprob(process = myprocess,
 ## Use the other methods to compute an approximation to the probability
 ## of ruin.
 
-# psi.fft <- ruinprob(process    = myprocess,
-#                     method     = 'fft',
-#                     interval   = 0.01,
-#                     maxreserve = 40.96)
+psi.fft <- ruinprob(process    = myprocess,
+                    method     = 'fft',
+                    interval   = 0.01,
+                    maxreserve = 40.96)
 
-# psi.s <- ruinprob(process   = myprocess,
-#                   method    = 'saddlepoint',
-#                   jensen    = FALSE,
-#                   normalize = FALSE)
+psi.s <- ruinprob(process   = myprocess,
+                  method    = 'saddlepoint',
+                  jensen    = FALSE,
+                  normalize = FALSE)
 
-# psi.sn <- ruinprob(process   = myprocess,
-#                    method    = 'saddlepoint',
-#                    jensen    = FALSE,
-#                    normalize = TRUE)
+psi.sn <- ruinprob(process   = myprocess,
+                   method    = 'saddlepoint',
+                   jensen    = FALSE,
+                   normalize = TRUE)
 
-# psi.s.star <- ruinprob(process = myprocess,
-#                        method  = 'saddlepoint',
-#                        jensen  = TRUE)
+psi.s.star <- ruinprob(process = myprocess,
+                       method  = 'saddlepoint',
+                       jensen  = TRUE)
 
 psi.b <- ruinprob(process     = myprocess,
                   method      = 'bounds',
@@ -77,29 +70,8 @@ psi.b <- ruinprob(process     = myprocess,
                   maxreserve  = 10.0,
                   use.splines = FALSE)
 
-## Plot some stuff
-# par(mai = c(0.55, 0.55, 0.05, 0.05), las = 1)
-# plot(0, 0, type = 'n', ylim = c(0, 1), xlim = c(0, 2.5), main = NA, xlab = NA, ylab = NA)
-# 
-# x <- seq.int(0, attr(psi.b, 'parameters')$maxreserve, attr(psi.b, 'parameters')$interval)
-# x1 <- (x - attr(psi.b, 'parameters')$interval / 2)[-1]
-# 
-# curve(psi$psi(x),   col = 'red', lwd = 2, from = 0, to = 2.5, lty = 1, add = TRUE)
-# curve(psi$psi.1(x), col = 'red', lwd = 2, from = 0, to = 2.5, lty = 2, add = TRUE)
-# 
-# plot(psi.b$psi.lower, col = 1, pch = 16, add = TRUE)
-# plot(psi.b$psi.upper, col = 1, pch = 16, add = TRUE)
-# points(x1, psi.b$psi(x1), type = 'p', pch = 17, col = 'blue')
-# 
-# curve(psi.b$psi.1(x), col = 'blue', lty = 2, add = TRUE)
-# points(x1, psi.b$psi.1(x1), col = 'blue', pch = 17)
-# 
-# box()
-
 ## Unload the library again (so that it can be recompiled in the
 ## meantime) and do some clean-up.
-if (is.loaded('rpbounds')) {
-    dyn.unload(mylib)
-}
-rm(mylib, mysrc)
-rm(filename)
+tryCatch(expr  = dyn.unload(mylib),
+         error = function(.e) invisible(NULL))
+rm(mylib, mysrc, filename)
