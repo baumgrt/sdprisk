@@ -31,8 +31,6 @@ myprocess <- riskproc(claims   = claiminfo(hypoexp = list(rates = c(1.0, 10.0)))
 ## Uncomment this in order to force 'boundsRuinprob()' to compute
 ## a rough approximation to the integrated tail area distribution
 ## function.
-## NOTE:  This does not yet work correctly.
-## TO DO: Fix the algorithm using the method of bounds. 
 # myprocess$claims$cdf.tailarea <- NULL
 
 ## In case of hypo-exponentially distributed claim amounts, we are able
@@ -66,7 +64,7 @@ psi.s.star <- ruinprob(process = myprocess,
 psi.b <- ruinprob(process     = myprocess,
                   method      = 'bounds',
                   richardson  = TRUE,
-                  interval    = 0.001,
+                  interval    = 0.01,
                   maxreserve  = 10.0,
                   use.splines = FALSE)
 
