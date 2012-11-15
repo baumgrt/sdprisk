@@ -40,6 +40,10 @@ riskproc <- function(claims, premium, freq, variance) {
             return(log(res))
         }
 
+        KL.osc <- function(x) {
+            log1p(x * exp(KL(x)) / p / zeta)
+        }
+
         if (is.function(mgf.d1)) {
 
             KL.d1 <- function(x) {
@@ -152,6 +156,7 @@ riskproc <- function(claims, premium, freq, variance) {
              KL        = KL,
              KL.d1     = KL.d1,
              KL.d2     = KL.d2,
+             KL.osc    = KL.osc,
              vx        = vx,
              rv        = rv,
              sv        = sv,
