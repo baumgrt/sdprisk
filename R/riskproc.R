@@ -102,7 +102,7 @@ riskproc <- function(claims, premium, freq, variance) {
 
     if (!is.null(KL)) {
 
-        vx <- function(x, vmin = -1e+64, vmax = adjcoef - .Machine$double.eps^(2.0 / 3.0)) {
+        vx <- function(x, vmin = -1.0e+64, vmax = adjcoef - .Machine$double.eps^0.65) {
 
             res <- Map(f        = stats::optim,
                        arg      = x,
