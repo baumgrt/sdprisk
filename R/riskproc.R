@@ -42,7 +42,7 @@ riskproc <- function(claims, premium, freq, variance) {
         }
 
         KL.osc <- function(x) {
-            log1p(x * exp(KL(x)) / p / zeta)
+            log1p(x * exp(KL(x)) / (p * zeta))
         }
 
         if (is.function(mgf.d1)) {
