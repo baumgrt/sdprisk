@@ -35,6 +35,7 @@ riskproc <- function(claims, premium, freq, variance) {
 
         KL <- function(x) {
             is.na(x) <- (x > adjcoef)
+            is.na(x) <- vapply(Map(all.equal, x, rep.int(adjcoef, length(x))), isTRUE, logical(1L))
             res <- p * x / (x - x^2.0 / zeta + q / mu * (1.0 - mgf(x)))
             res[which(x == 0.0)] <- 1.0
             return(log(res))

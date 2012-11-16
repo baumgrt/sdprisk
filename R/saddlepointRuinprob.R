@@ -6,7 +6,7 @@ saddlepointRuinprob <- function(process, jensen = FALSE, normalize = FALSE) {
     vx   <- process[['vx']]
 
     whichzero <- function(x) {
-        vapply(X         = Map(all.equal, x, 0.0),
+        vapply(X         = Map(all.equal, x, repl.int(0.0, length(x))),
                FUN       = isTRUE,
                FUN.VALUE = logical(1L))
     }
