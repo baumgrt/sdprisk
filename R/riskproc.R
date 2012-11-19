@@ -45,6 +45,14 @@ riskproc <- function(claims, premium, freq, variance) {
             log1p(x * exp(KL(x)) / (p * zeta))
         }
 
+        ML.osc <- function(x) {
+            is.na(x) <- (x > adjcoef)
+            is.na(x) <- vapply(Map(all.equal, x, rep.int(adjcoef, length(x))), isTRUE, logical(1L))
+            res <- x^2.0 / (zeta * x - x^2.0 + zeta * q / mu * (1.0 - mgf(x))) + 1.0
+            res[which(x == 0.0)] <- 1.0
+            return(res)
+        }
+
         if (is.function(mgf.d1)) {
 
             KL.d1 <- function(x) {
@@ -158,6 +166,7 @@ riskproc <- function(claims, premium, freq, variance) {
              KL.d1     = KL.d1,
              KL.d2     = KL.d2,
              KL.osc    = KL.osc,
+             ML.osc    = ML.osc,
              vx        = vx,
              rv        = rv,
              sv        = sv,
