@@ -85,7 +85,8 @@ saddlepointRuinprob <- function(process, jensen = FALSE, normalize = FALSE) {
         }
 
         psi.1.v <- function(v) {
-            dnorm(process[['rv']](v)) * v / (process[['sv']](v) * p * zeta * corrconst)
+            exp(process[['KL']](v) - v * process[['KL.d1']](v)) / sqrt(process[['KL.d2']](v) * p * zeta * corrconst) * dnorm(0.0)
+#             dnorm(process[['rv']](v)) * v / (process[['sv']](v) * p * zeta * corrconst)
         }
 
         psi.2 <- function(x) {

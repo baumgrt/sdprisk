@@ -6,7 +6,6 @@ riskproc <- function(claims, premium, freq, variance) {
     mu   <- mean(claims)
     p    <- 1.0 - freq * mu / premium
     q    <- freq * mu / premium
-#     beta <- premium / (freq * mu) - 1.0
     zeta <- 2.0 * premium / variance
 
     if (is.hypoexp(claims)) {
@@ -161,7 +160,6 @@ riskproc <- function(claims, premium, freq, variance) {
              diffusion = (variance != 0.0),
              p         = p,
              q         = q,
-#              beta      = beta,
              beta      = premium / (freq * mu) - 1.0,
              zeta      = zeta,
              KL        = KL,
