@@ -11,7 +11,7 @@ riskproc <- function(claims, premium, freq, variance) {
 
     if (is.hypoexp(claims)) {
         r <- attr(hypoexpRuinprob(list(p = p, q = q, zeta = zeta, claims = claims)), 'diagnostics')$r
-        adjcoef <- min(Re(r[which(vapply(Map(all.equal, Im(r), 0.0), isTRUE, logical(1L)) & Re(r) > 0.0)]))
+        adjcoef <- min(Re(r[which(almost.equal(Im(r), 0.0) & Re(r) > 0.0)]))
     } else {
         mgfMaxAggregateLoss <-  function(x) {
             freq * claims$mgf(x) + 0.5 * variance * x^2.0 - premium * x - freq
@@ -35,7 +35,7 @@ riskproc <- function(claims, premium, freq, variance) {
 
         KL <- function(x) {
             is.na(x) <- (x > adjcoef)
-            is.na(x) <- vapply(Map(all.equal, x, rep.int(adjcoef, length(x))), isTRUE, logical(1L))
+            is.na(x) <- almost.equal(x, adjcoef)
             res <- p * x / (x - x^2.0 / zeta + q / mu * (1.0 - mgf(x)))
             res[which(x == 0.0)] <- 1.0
             return(log(res))
@@ -47,7 +47,7 @@ riskproc <- function(claims, premium, freq, variance) {
 
         ML.osc <- function(x) {
             is.na(x) <- (x > adjcoef)
-            is.na(x) <- vapply(Map(all.equal, x, rep.int(adjcoef, length(x))), isTRUE, logical(1L))
+            is.na(x) <- almost.equal(x, adjcoef)
             res <- x^2.0 / (zeta * x - x^2.0 + zeta * q / mu * (1.0 - mgf(x))) + 1.0
             res[which(x == 0.0)] <- 1.0
             return(res)
@@ -57,6 +57,7 @@ riskproc <- function(claims, premium, freq, variance) {
 
             KL.d1 <- function(x) {
                 is.na(x) <- (x > adjcoef)
+                is.na(x) <- almost.equal(x, adjcoef)
 
                 mgf.x    <- mgf(x)
                 mgf.d1.x <- mgf.d1(x)
@@ -74,6 +75,7 @@ riskproc <- function(claims, premium, freq, variance) {
 
                 KL.d2 <- function(x) {
                     is.na(x) <- (x > adjcoef)
+                    is.na(x) <- almost.equal(x, adjcoef)
 
                     mgf.x    <- mgf(x)
                     mgf.d1.x <- mgf.d1(x)
