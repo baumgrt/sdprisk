@@ -36,7 +36,7 @@ riskproc <- function(claims, premium, freq, variance) {
             is.na(x) <- (x > adjcoef)
             is.na(x) <- almost.equal(x, adjcoef)
             res <- p * x / (x - x^2.0 / zeta + q / mu * (1.0 - mgf(x)))
-            res[which(x == 0.0)] <- 1.0
+            res[which(almost.equal(x, 0.0))] <- 1.0
             return(log(res))
         }
 
@@ -48,7 +48,7 @@ riskproc <- function(claims, premium, freq, variance) {
             is.na(x) <- (x > adjcoef)
             is.na(x) <- almost.equal(x, adjcoef)
             res <- x^2.0 / (zeta * x - x^2.0 + zeta * q / mu * (1.0 - mgf(x))) + 1.0
-            res[which(x == 0.0)] <- 1.0
+            res[which(almost.equal(x, 0.0))] <- 1.0
             return(res)
         }
 
@@ -65,7 +65,7 @@ riskproc <- function(claims, premium, freq, variance) {
                         * zeta) / (x * zeta * mu - x^2.0 * mu + q * zeta - q * zeta *
                         mgf.x) / x
 
-                mynan      <- !is.finite(res) & !is.na(res)
+                mynan      <- (is.infinite(res) | is.nan(res) | almost.equal(x, 0.0))
                 res[mynan] <- numDeriv::grad(KL, x[mynan])
                 return(unlist(res))
             }
@@ -92,7 +92,7 @@ riskproc <- function(claims, premium, freq, variance) {
                             / ( - x * zeta * mu + x^2.0 * mu - q * zeta + q * zeta
                                * mgf.x)^2.0 / x^2.0)
 
-                    mynan      <- !is.finite(res) & !is.na(res)
+                    mynan      <- (is.infinite(res) | is.nan(res) | almost.equal(x, 0.0))
                     res[mynan] <- numDeriv::grad(KL.d1, x[mynan])
                     return(unlist(res))
                 }
