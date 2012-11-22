@@ -1,4 +1,4 @@
-saddlepointRuinprob <- function(process, jensen = FALSE, normalize = FALSE) {
+saddlepointRuinprob <- function(process, jensen = FALSE, normalize = TRUE) {
     stopifnot(is.logical(jensen), is.logical(normalize))
 
     p    <- process[['p']]
