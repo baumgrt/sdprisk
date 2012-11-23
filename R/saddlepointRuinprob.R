@@ -5,18 +5,14 @@ saddlepointRuinprob <- function(process, jensen = FALSE, normalize = TRUE) {
     zeta <- process[['zeta']]
     vx   <- process[['vx']]
 
-    if (!jensen && normalize) {
-#         rv    <- process[['rv']]
-        KL    <- process[['KL']]
-        KL.d1 <- process[['KL.d1']]
-        KL.d2 <- process[['KL.d2']]
+    KL    <- process[['KL']]
+    KL.d1 <- process[['KL.d1']]
+    KL.d2 <- process[['KL.d2']]
 
+    if (normalize) {
         corrconst <- integrate(
             f = function(v) {
-#                 exp(KL(v) - v * KL.d1(v)) * KL.d2(v) / sqrt(2.0 * pi * KL.d2(v))
                 exp(KL(v) - v * KL.d1(v)) * sqrt(KL.d2(v)) * dnorm(0.0)
-#                 dnorm(rv(v)) * sqrt(KL.d2(v))
-#                 dnorm(sign(v) * sqrt(2.0 * (v * KL.d1(v) - KL(v)))) * sqrt(KL.d2(v))
             },
             lower = -Inf,
             upper = adjcoef(process) - .Machine$double.eps^(2.0 / 3.0)
@@ -24,6 +20,8 @@ saddlepointRuinprob <- function(process, jensen = FALSE, normalize = TRUE) {
     } else {
         corrconst <- 1.0
     }
+
+    ## NOTE:  dnorm(0.0) == 1.0 / sqrt(2 * pi)
 
     if (jensen) { ## Jensen (1992)
         psi <- function(x) {
@@ -38,7 +36,7 @@ saddlepointRuinprob <- function(process, jensen = FALSE, normalize = TRUE) {
 
         psi.1 <- function(x) {
             v <- vx(x)
-            res <- pnorm(v$z - log(1.0 - v$v / zeta / p) / v$r) - pnorm(v$z)
+            res <- pnorm(v$z - log(1.0 - v$v / (zeta * p * corrconst)) / v$r) - pnorm(v$z)
             res[almost.equal(x, 0.0)] <- 1.0
             return(res)
         }
@@ -46,12 +44,12 @@ saddlepointRuinprob <- function(process, jensen = FALSE, normalize = TRUE) {
         psi.1.v <- function(v) {
             z <- process[['zv']](v)
             r <- process[['rv']](v)
-            pnorm(z - log(1.0 - v / zeta / p) / r) - pnorm(z)
+            pnorm(z - log(1.0 - v / (zeta * p * corrconst)) / r) - pnorm(z)
         }
 
         psi.2 <- function(x) {
             v <- vx(x)
-            res <- pnorm(v$z - log(1.0 - v$v / zeta / p) / v$r, lower.tail = FALSE)
+            res <- pnorm(v$z - log(1.0 - v$v / (zeta * p * corrconst)) / v$r, lower.tail = FALSE)
             res[almost.equal(x, 0.0)] <- 0.0
             return(res)
         }
@@ -59,7 +57,7 @@ saddlepointRuinprob <- function(process, jensen = FALSE, normalize = TRUE) {
         psi.2.v <- function(v) {
             z <- process[['zv']](v)
             r <- process[['rv']](v)
-            pnorm(z - log(1.0 - v / zeta / p) / r, lower.tail = FALSE)
+            pnorm(z - log(1.0 - v / (zeta * p * corrconst)) / r, lower.tail = FALSE)
         }
     } else { # Lugannani and Rice (1980), Daniels (1954)
         psi <- function(x) {
@@ -77,16 +75,13 @@ saddlepointRuinprob <- function(process, jensen = FALSE, normalize = TRUE) {
 
         psi.1 <- function(x) {
             v <- vx(x)
-            ## dnorm(0.0) == 1.0 / sqrt(2 * pi)
             res <- exp(v$value) * dnorm(0.0) / (sqrt(v$hessian) * p * zeta * corrconst)
-#             res <- dnorm(v$r) * v$v / (v$s * p * zeta * corrconst)
             res[almost.equal(x, 0.0)] <- 1.0
             return(res)
         }
 
         psi.1.v <- function(v) {
-            exp(process[['KL']](v) - v * process[['KL.d1']](v)) / sqrt(process[['KL.d2']](v) * p * zeta * corrconst) * dnorm(0.0)
-#             dnorm(process[['rv']](v)) * v / (process[['sv']](v) * p * zeta * corrconst)
+            exp(KL(v) - v * KL.d1(v)) / sqrt(KL.d2(v) * p * zeta * corrconst) * dnorm(0.0)
         }
 
         psi.2 <- function(x) {
