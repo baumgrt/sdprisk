@@ -35,7 +35,7 @@ adjcoef(process)
 }
 
 \examples{
-## Setting up a risk process with hypo-exponentially distrubuted claims
+## Setting up a risk process with hypo-exponentially distributed claims
 myprocess <- riskproc(
     claims   = claiminfo(hypoexp = list(rates = c(1, 10))),
     premium  = 2,
@@ -43,7 +43,7 @@ myprocess <- riskproc(
     variance = 0.4
 )
 
-## Compute the adjustment coefficient
+## Return the adjustment coefficient
 adjcoef(myprocess)
 }
 
