@@ -25,24 +25,24 @@ saddlepointVaru <- function(process, type = 2L) {
             KL.d1 <- process[['KL.d1']]
             KL.d2 <- process[['KL.d2']]
 
-            phi <- function(v, prob, i) {
+            phi <- function(x, prob, i) {
                 if (i == 0L) {
                     return(adjcoef(process) * (1.0 + 1.0 / log(prob)))
                 } else {
                     if (i == 1L) {
                         div <- stats::qexp(prob, adjcoef(process), lower.tail = FALSE)
                     } else {
-                        div <- v * KL.d2(v)
+                        div <- x * KL.d2(x)
                     }
-                    return(v + 0.5 * (stats::qnorm(prob)^2.0 - zv(v)^2.0) / div)
+                    return(x + 0.5 * (stats::qnorm(prob)^2.0 - zv(x)^2.0) / div)
                 }
             }
             varu <- function(prob, n = 4L) {
                 stopifnot(n >= 0L)
                 for(i in 0L:n) {
-                    v <- phi(v, prob, i)
+                    x <- phi(x, prob, i)
                 }
-                return(structure(KL.d1(v), saddlepoint = v))
+                return(structure(KL.d1(x), saddlepoint = x))
             }
         }
     )
