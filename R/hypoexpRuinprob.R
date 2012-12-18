@@ -35,10 +35,10 @@ hypoexpRuinprob <- function(process) {
         }
     }
 
-    return(structure(list(psi   = genexp(const,  r, 1.0),
-                          psi.1 = genexp(const1, r, 1.0),
-                          psi.2 = genexp(const2, r, 1.0),
-                          dens  = genexp(const * r, r, Inf)),
+    return(structure(.Data       = list(psi   = genexp(const,  r, 1.0),
+                                        psi.1 = genexp(const1, r, 1.0),
+                                        psi.2 = genexp(const2, r, 1.0),
+                                        dens  = genexp(const * r, r, Inf)),
                      compmethod  = 'hypoexp',
                      riskproc    = process,
                      parameters  = list(NULL),
