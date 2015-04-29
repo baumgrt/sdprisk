@@ -16,13 +16,13 @@ Authors@R: c(person(given  = 'Benjamin',
                     email  = 'szugat@statistik.tu-dortmund.de',
                     role   = c('ctb')))
 Maintainer: Benjamin Baumgartner <benjamin@baumgrt.com>
-Description: This package provides saddlepoint approximations to some measures
-    of risk based on the compound Poisson risk process that is perturbed by
-    a Brownian motion.  It also includes various approximation methods for the
-    probability of ruin.  Furthermore, exact values of both the risk measures
-    as well as the probability of ruin are available if the individual claims
-    follow a hypo-exponential distribution (i. e., if it can be represented as
-    a sum of independent exponentially distributed random variables with
-    different rate parameters).
+Description: The main purpose of this package is to provide saddlepoint
+    approximations to some measures of risk, based on the compound Poisson risk
+    process that is perturbed by a Brownian motion.  Various approximation
+    methods for the probability of ruin are also included.  Furthermore, exact
+    values of both the risk measures as well as the probability of ruin are
+    available if the individual claims follow a hypo-exponential distribution
+    (i. e., if it can be represented as a sum of independent exponentially
+    distributed random variables with different rate parameters).
 License: AGPL-3
 Imports: numDeriv, PolynomF, rootSolve
