@@ -10,17 +10,31 @@
 #' @return p-quantile from the hypo-exponential distribution
 #' @author Sebastian Szugat \email{szugat@@statistik.tu-dortmund.de}
 
-qhypoexp <- Vectorize(function(p, rate, interval = c(0.0, 1.0e+10)) {
-    stopifnot(all(p >= 0.0), all(p <= 1.0), all(is.finite(rate)))
+qhypoexp <- function(p, rate, interval = c(0.0, 1.0e+10)) {
+    stopifnot(all(is.finite(rate)))
+
+    invalid.p <- (p < 0 | p > 1)
+
+    if (any(invalid.p)) {
+        warning(paste('Some elements of', sQuote('p'), 'are outside of the unit interval.'))
+        is.na(p) <- invalid.p
+    }
 
     H <- function(x, p) {
         phypoexp(q = x, rate = rate) - p
     }
 
-    uniroot(f         = H,
-            interval  = interval,
-            p         = p,
-            extendInt = 'upX',
-            tol       = .Machine$double.eps^0.5)$root
+    auxfun <- function(p) {
+        tryCatch(expr  = uniroot(f         = H,
+                                 interval  = interval,
+                                 p         = p,
+                                 extendInt = 'upX',
+                                 tol       = .Machine$double.eps^0.5)$root,
+                 error = function(err) NA_real_)
+    }
 
-}, vectorize.args = 'p')
+    vapply(X         = p,
+           FUN       = auxfun,
+           FUN.VALUE = numeric(1L))
+
+}
