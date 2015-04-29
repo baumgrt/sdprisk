@@ -36,6 +36,7 @@ mgfhypoexp(x, rate = 1, difforder = 0)
         as \eqn{\log(p)}{log(p)}.}
     \item{tailarea}{logical; if \code{TRUE}, probabilities are given for the
         integrated tail area distribution.}
+    \item{interval}{Passed to \code{\link[stats]{uniroot}}).}
 }
 
 \details{
