@@ -1,6 +1,6 @@
 Package: sdprisk
 Type: Package
-Version: 1.1-1
+Version: 1.1-2
 Date: 2015-04-30
 Title: Measures of Risk for the Compound Poisson Risk Process with Diffusion
 Authors@R: c(person(given  = 'Benjamin',
