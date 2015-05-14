@@ -82,7 +82,7 @@ mgfhypoexp(x, rate = 1, difforder = 0)
 rhypoexp(10, c(3, 5))
 
 ## Mean
-mu <- mgfhypoexp(0, c(3, 5), difforder = 1)
+mgfhypoexp(0, c(3, 5), difforder = 1)
 
 ## Variance
 mgfhypoexp(0, c(3, 5), difforder = 2) - mu^2
