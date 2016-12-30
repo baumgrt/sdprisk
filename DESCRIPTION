@@ -24,6 +24,6 @@ Description: Based on the compound Poisson risk process that is perturbed by
     a hypo-exponential distribution (i. e., if it can be represented as a sum
     of independent exponentially distributed random variables with different
     rate parameters). For more details see Gatto and Baumgartner (2014)
-    <doi:10.1007/s11009-012-9316-5>
+    <doi:10.1007/s11009-012-9316-5>.
 License: AGPL-3
 Imports: numDeriv, PolynomF, rootSolve, utils, stats
