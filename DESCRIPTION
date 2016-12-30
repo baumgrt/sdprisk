@@ -1,7 +1,7 @@
 Package: sdprisk
 Type: Package
-Version: 1.1-3
-Date: 2015-05-14
+Version: 1.1-4
+Date: 2016-12-30
 Title: Measures of Risk for the Compound Poisson Risk Process with Diffusion
 Authors@R: c(person(given  = 'Benjamin',
                     family = 'Baumgartner',
@@ -25,4 +25,4 @@ Description: The main purpose of this package is to provide saddlepoint
     (i. e., if it can be represented as a sum of independent exponentially
     distributed random variables with different rate parameters).
 License: AGPL-3
-Imports: numDeriv, PolynomF, rootSolve
+Imports: numDeriv, PolynomF, rootSolve, utils, stats
